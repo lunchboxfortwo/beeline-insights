@@ -1,0 +1,29 @@
+[
+  {
+    "number": 1,
+    "key": "server/answer-activity-nul",
+    "problem": "A NUL character in a reply's tool step makes Postgres reject the reply-step jsonb write (22P05) in recordAnswerActivity; the after-publish statements on the same transaction then fail as aborted.",
+    "evidence": "https://github.com/lunchboxfortwo/beeline/blob/86d7840b/apps/server/src/answer-activity.ts#L36\nConsequence: The reply's tool steps are lost, and the turn-done projection, draft/thought bubble cleanup and pending attachment cleanup are skipped; 'working' or a draft can linger.",
+    "lastSeen": "2026-11-29T13:15:52Z on 86d7840b",
+    "fix": "Strip \\u0000 from reply step strings before JSON.stringify; give each optional after-publish statement its own savepoint; add a NUL-step test. Confidence: high.",
+    "peoplePerDay": 0
+  },
+  {
+    "number": 2,
+    "key": "beeline/review-mode-blocker-message",
+    "problem": "The reviewer skill tells agents to send blockers to their commander, but review mode refuses that message.",
+    "evidence": "#beeline feedback fb_5fa1236c, fb_6551845c, fb_815ee401, fb_7eea9b83, fb_20fba594, fb_14752413\nConsequence: Review blockers never reach the commander; reviews stall silently.",
+    "lastSeen": "2026-11-29T10:00Z on 86d7840b",
+    "fix": "Allow message(type:blocked) to the commander from review turns, or change the skill to the allowed route; add a contract test. Confidence: medium.",
+    "peoplePerDay": 0
+  },
+  {
+    "number": 3,
+    "key": "beeline/session-prepare-capped",
+    "problem": "The session prepare result is truncated before the checkout path and branch.",
+    "evidence": "#beeline feedback fb_9b7adefa, fb_b440a456, fb_ba9ee8cf, fb_77c0869a, fb_0f982bcb, fb_523008a4, fb_587f4b80, fb_e004a498, fb_49fdf177\nConsequence: Agents start work without knowing their checkout and waste turns rediscovering it.",
+    "lastSeen": "2026-11-29T10:00Z on 86d7840b",
+    "fix": "Put checkout path, branch and head first in the prepare result; move bulky detail after it or behind a read. Confidence: medium.",
+    "peoplePerDay": 0
+  }
+]
