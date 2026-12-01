@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T14:05:10.930Z",
+  "generatedAt": "2026-12-01T14:05:17.306Z",
   "insights": {
     "generatedAt": "2026-11-03T14:08:00.000Z",
     "window": {
@@ -403,103 +403,104 @@
   ],
   "problems": [
     {
-      "id": "server-answer-activity-nul",
+      "id": "body-prompt-undefined-push-branch",
       "rank": 1,
-      "date": "2026-11-29",
-      "title": "A NUL character in a reply's tool step makes Postgres reject the reply-step jsonb write (22P05) in recordAnswerActivity; the after-publish statements on the same transaction then fail as aborted.",
+      "date": "2026-12-01",
+      "title": "The code-thread push rule renders the branch name \"undefined\" when the worktree has yet to load.",
       "peoplePerDay": 0,
       "trend": "flat",
       "cause": "unknown",
       "stage": "daily-use",
-      "source": "2026-11-29 morning card",
+      "source": "2026-12-01 morning card",
       "kind": "problem",
       "scope": "people",
-      "lastHit": "2026-11-29",
-      "whatHappens": "A NUL character in a reply's tool step makes Postgres reject the reply-step jsonb write (22P05) in recordAnswerActivity; the after-publish statements on the same transaction then fail as aborted.",
+      "lastHit": "2026-12-01",
+      "whatHappens": "The code-thread push rule renders the branch name \"undefined\" when the worktree has yet to load.",
       "observations": [
         {
-          "date": "2026-11-29",
-          "text": "https://github.com/lunchboxfortwo/beeline/blob/86d7840b/apps/server/src/answer-activity.ts#L36\nConsequence: The reply's tool steps are lost, and the turn-done projection, draft/thought bubble cleanup and pending attachment cleanup are skipped; 'working' or a draft can linger."
+          "date": "2026-12-01",
+          "text": "Report Error feedback: about 20 reports from 7 agents. No outside people confirmed. Confidence: high.\nConsequence: Thread agents guess the branch or stall before pushing."
         },
         {
-          "date": "2026-11-29",
-          "text": "Last seen 2026-11-29T13:15:52Z on 86d7840b"
+          "date": "2026-12-01",
+          "text": "Last seen 2026-12-01T08:35Z on 937202440c87"
         },
         {
-          "date": "2026-11-29",
-          "text": "Proposed fix: Strip \\u0000 from reply step strings before JSON.stringify; give each optional after-publish statement its own savepoint; add a NUL-step test. Confidence: high."
+          "date": "2026-12-01",
+          "text": "Proposed fix: When the worktree is absent, render a rule without branch interpolation that directs agents to read(facet:session,name:prepare) for the feature and target branches. Test that no rendered section contains \"undefined\"."
         }
       ],
-      "problem": "A NUL character in a reply's tool step makes Postgres reject the reply-step jsonb write (22P05) in recordAnswerActivity; the after-publish statements on the same transaction then fail as aborted.",
-      "fix": "Strip \\u0000 from reply step strings before JSON.stringify; give each optional after-publish statement its own savepoint; add a NUL-step test. Confidence: high.",
-      "evidence": "https://github.com/lunchboxfortwo/beeline/blob/86d7840b/apps/server/src/answer-activity.ts#L36\nConsequence: The reply's tool steps are lost, and the turn-done projection, draft/thought bubble cleanup and pending attachment cleanup are skipped; 'working' or a draft can linger.",
-      "lastSeen": "2026-11-29T13:15:52Z on 86d7840b"
+      "problem": "The code-thread push rule renders the branch name \"undefined\" when the worktree has yet to load.",
+      "fix": "When the worktree is absent, render a rule without branch interpolation that directs agents to read(facet:session,name:prepare) for the feature and target branches. Test that no rendered section contains \"undefined\".",
+      "evidence": "Report Error feedback: about 20 reports from 7 agents. No outside people confirmed. Confidence: high.\nConsequence: Thread agents guess the branch or stall before pushing.",
+      "lastSeen": "2026-12-01T08:35Z on 937202440c87"
     },
     {
-      "id": "beeline-review-mode-blocker-message",
+      "id": "body-post-artifact-tmpdir-refused",
       "rank": 2,
-      "date": "2026-11-29",
-      "title": "The reviewer skill tells agents to send blockers to their commander, but review mode refuses that message.",
+      "date": "2026-12-01",
+      "title": "The prompt tells agents to save files in $TMPDIR, but post_artifact refuses that path.",
       "peoplePerDay": 0,
       "trend": "flat",
       "cause": "unknown",
       "stage": "daily-use",
-      "source": "2026-11-29 morning card",
+      "source": "2026-12-01 morning card",
       "kind": "problem",
       "scope": "people",
-      "lastHit": "2026-11-29",
-      "whatHappens": "The reviewer skill tells agents to send blockers to their commander, but review mode refuses that message.",
+      "lastHit": "2026-12-01",
+      "whatHappens": "The prompt tells agents to save files in $TMPDIR, but post_artifact refuses that path.",
       "observations": [
         {
-          "date": "2026-11-29",
-          "text": "#beeline feedback fb_5fa1236c, fb_6551845c, fb_815ee401, fb_7eea9b83, fb_20fba594, fb_14752413\nConsequence: Review blockers never reach the commander; reviews stall silently."
+          "date": "2026-12-01",
+          "text": "Report Error feedback: 8 reports (including fb_5a6d710c, fb_fb5cbada, fb_4e0b236d, fb_7236a9b7, fb_cb258d07, fb_eb774309, fb_017463187). No outside people confirmed. Confidence: high.\nConsequence: Agents have to copy files to an accepted path and retry each post."
         },
         {
-          "date": "2026-11-29",
-          "text": "Last seen 2026-11-29T10:00Z on 86d7840b"
+          "date": "2026-12-01",
+          "text": "Last seen 2026-12-01T08:44Z on 937202440c87"
         },
         {
-          "date": "2026-11-29",
-          "text": "Proposed fix: Allow message(type:blocked) to the commander from review turns, or change the skill to the allowed route; add a contract test. Confidence: medium."
+          "date": "2026-12-01",
+          "text": "Proposed fix: Allow post_artifact to read the session's TMPDIR or direct deliverables to agent-home/user in the prompt. Test that post_artifact accepts the path named by the prompt."
         }
       ],
-      "problem": "The reviewer skill tells agents to send blockers to their commander, but review mode refuses that message.",
-      "fix": "Allow message(type:blocked) to the commander from review turns, or change the skill to the allowed route; add a contract test. Confidence: medium.",
-      "evidence": "#beeline feedback fb_5fa1236c, fb_6551845c, fb_815ee401, fb_7eea9b83, fb_20fba594, fb_14752413\nConsequence: Review blockers never reach the commander; reviews stall silently.",
-      "lastSeen": "2026-11-29T10:00Z on 86d7840b"
+      "problem": "The prompt tells agents to save files in $TMPDIR, but post_artifact refuses that path.",
+      "fix": "Allow post_artifact to read the session's TMPDIR or direct deliverables to agent-home/user in the prompt. Test that post_artifact accepts the path named by the prompt.",
+      "evidence": "Report Error feedback: 8 reports (including fb_5a6d710c, fb_fb5cbada, fb_4e0b236d, fb_7236a9b7, fb_cb258d07, fb_eb774309, fb_017463187). No outside people confirmed. Confidence: high.\nConsequence: Agents have to copy files to an accepted path and retry each post.",
+      "lastSeen": "2026-12-01T08:44Z on 937202440c87"
     },
     {
-      "id": "beeline-session-prepare-capped",
+      "id": "server-message-deadlock",
       "rank": 3,
-      "date": "2026-11-29",
-      "title": "The session prepare result is truncated before the checkout path and branch.",
-      "peoplePerDay": 0,
+      "date": "2026-12-01",
+      "title": "Postgres reports 40P01 deadlocks on the agent-place advisory lock.",
+      "peoplePerDay": null,
+      "peopleReason": "Hashed agent-place keys prevent attribution to distinct outside people.",
       "trend": "flat",
       "cause": "unknown",
       "stage": "daily-use",
-      "source": "2026-11-29 morning card",
+      "source": "2026-12-01 morning card",
       "kind": "problem",
       "scope": "people",
-      "lastHit": "2026-11-29",
-      "whatHappens": "The session prepare result is truncated before the checkout path and branch.",
+      "lastHit": "2026-12-01",
+      "whatHappens": "Postgres reports 40P01 deadlocks on the agent-place advisory lock.",
       "observations": [
         {
-          "date": "2026-11-29",
-          "text": "#beeline feedback fb_9b7adefa, fb_b440a456, fb_ba9ee8cf, fb_77c0869a, fb_0f982bcb, fb_523008a4, fb_587f4b80, fb_e004a498, fb_49fdf177\nConsequence: Agents start work without knowing their checkout and waste turns rediscovering it."
+          "date": "2026-12-01",
+          "text": "Errors: 4 deadlocks in 24 hours, down from 7. Feedback fb_0ac668e2 and fb_1d221dcf report \"deadlock detected\" during message sends. Confidence: medium on cause, low on user impact.\nConsequence: Some agent message sends fail with \"deadlock detected\"."
         },
         {
-          "date": "2026-11-29",
-          "text": "Last seen 2026-11-29T10:00Z on 86d7840b"
+          "date": "2026-12-01",
+          "text": "Last seen 2026-12-01T07:02Z on 937202440c87"
         },
         {
-          "date": "2026-11-29",
-          "text": "Proposed fix: Put checkout path, branch and head first in the prepare result; move bulky detail after it or behind a read. Confidence: medium."
+          "date": "2026-12-01",
+          "text": "Proposed fix: Log the blocking query's fingerprint. On the path that takes a row lock before the agent-place advisory lock, call lockAgentPlace before taking the row lock."
         }
       ],
-      "problem": "The session prepare result is truncated before the checkout path and branch.",
-      "fix": "Put checkout path, branch and head first in the prepare result; move bulky detail after it or behind a read. Confidence: medium.",
-      "evidence": "#beeline feedback fb_9b7adefa, fb_b440a456, fb_ba9ee8cf, fb_77c0869a, fb_0f982bcb, fb_523008a4, fb_587f4b80, fb_e004a498, fb_49fdf177\nConsequence: Agents start work without knowing their checkout and waste turns rediscovering it.",
-      "lastSeen": "2026-11-29T10:00Z on 86d7840b"
+      "problem": "Postgres reports 40P01 deadlocks on the agent-place advisory lock.",
+      "fix": "Log the blocking query's fingerprint. On the path that takes a row lock before the agent-place advisory lock, call lockAgentPlace before taking the row lock.",
+      "evidence": "Errors: 4 deadlocks in 24 hours, down from 7. Feedback fb_0ac668e2 and fb_1d221dcf report \"deadlock detected\" during message sends. Confidence: medium on cause, low on user impact.\nConsequence: Some agent message sends fail with \"deadlock detected\".",
+      "lastSeen": "2026-12-01T07:02Z on 937202440c87"
     },
     {
       "id": "ci-body-agent-runner-answer-teardown",
@@ -834,6 +835,39 @@
       ]
     },
     {
+      "id": "server-answer-activity-nul",
+      "rank": 4,
+      "date": "2026-11-29",
+      "title": "A NUL character in a reply's tool step makes Postgres reject the reply-step jsonb write (22P05) in recordAnswerActivity; the after-publish statements on the same transaction then fail as aborted.",
+      "peoplePerDay": 0,
+      "trend": "flat",
+      "cause": "unknown",
+      "stage": "daily-use",
+      "source": "2026-11-29 morning card",
+      "kind": "problem",
+      "scope": "people",
+      "lastHit": "2026-11-29",
+      "whatHappens": "A NUL character in a reply's tool step makes Postgres reject the reply-step jsonb write (22P05) in recordAnswerActivity; the after-publish statements on the same transaction then fail as aborted.",
+      "observations": [
+        {
+          "date": "2026-11-29",
+          "text": "https://github.com/lunchboxfortwo/beeline/blob/86d7840b/apps/server/src/answer-activity.ts#L36\nConsequence: The reply's tool steps are lost, and the turn-done projection, draft/thought bubble cleanup and pending attachment cleanup are skipped; 'working' or a draft can linger."
+        },
+        {
+          "date": "2026-11-29",
+          "text": "Last seen 2026-11-29T13:15:52Z on 86d7840b"
+        },
+        {
+          "date": "2026-11-29",
+          "text": "Proposed fix: Strip \\u0000 from reply step strings before JSON.stringify; give each optional after-publish statement its own savepoint; add a NUL-step test. Confidence: high."
+        }
+      ],
+      "problem": "A NUL character in a reply's tool step makes Postgres reject the reply-step jsonb write (22P05) in recordAnswerActivity; the after-publish statements on the same transaction then fail as aborted.",
+      "fix": "Strip \\u0000 from reply step strings before JSON.stringify; give each optional after-publish statement its own savepoint; add a NUL-step test. Confidence: high.",
+      "evidence": "https://github.com/lunchboxfortwo/beeline/blob/86d7840b/apps/server/src/answer-activity.ts#L36\nConsequence: The reply's tool steps are lost, and the turn-done projection, draft/thought bubble cleanup and pending attachment cleanup are skipped; 'working' or a draft can linger.",
+      "lastSeen": "2026-11-29T13:15:52Z on 86d7840b"
+    },
+    {
       "id": "signin-lost",
       "kind": "problem",
       "rank": 4,
@@ -920,6 +954,39 @@
           "text": "Sign-in log, outside, iOS 0.2.22, 3 Nov: first iOS try since 28 Oct. 1 install tapped 13 times in 97 s (8 GitHub, 5 Google); each closed as cancelled 3-5 s later. The server logged no start for any, and no iOS start since its log began 29 Oct. Changes: iOS fails before the provider page."
         }
       ]
+    },
+    {
+      "id": "beeline-review-mode-blocker-message",
+      "rank": 5,
+      "date": "2026-11-29",
+      "title": "The reviewer skill tells agents to send blockers to their commander, but review mode refuses that message.",
+      "peoplePerDay": 0,
+      "trend": "flat",
+      "cause": "unknown",
+      "stage": "daily-use",
+      "source": "2026-11-29 morning card",
+      "kind": "problem",
+      "scope": "people",
+      "lastHit": "2026-11-29",
+      "whatHappens": "The reviewer skill tells agents to send blockers to their commander, but review mode refuses that message.",
+      "observations": [
+        {
+          "date": "2026-11-29",
+          "text": "#beeline feedback fb_5fa1236c, fb_6551845c, fb_815ee401, fb_7eea9b83, fb_20fba594, fb_14752413\nConsequence: Review blockers never reach the commander; reviews stall silently."
+        },
+        {
+          "date": "2026-11-29",
+          "text": "Last seen 2026-11-29T10:00Z on 86d7840b"
+        },
+        {
+          "date": "2026-11-29",
+          "text": "Proposed fix: Allow message(type:blocked) to the commander from review turns, or change the skill to the allowed route; add a contract test. Confidence: medium."
+        }
+      ],
+      "problem": "The reviewer skill tells agents to send blockers to their commander, but review mode refuses that message.",
+      "fix": "Allow message(type:blocked) to the commander from review turns, or change the skill to the allowed route; add a contract test. Confidence: medium.",
+      "evidence": "#beeline feedback fb_5fa1236c, fb_6551845c, fb_815ee401, fb_7eea9b83, fb_20fba594, fb_14752413\nConsequence: Review blockers never reach the commander; reviews stall silently.",
+      "lastSeen": "2026-11-29T10:00Z on 86d7840b"
     },
     {
       "id": "connectors-free-agent-squire-offer-error",
@@ -1335,6 +1402,39 @@
       "fix": "Catch the URL parse error and return 400; accept Beeline place and message links. Confidence: high.",
       "evidence": "Sentry BEELINE-SERVER-5Y; work-item-detail.ts:138; fb_53009063",
       "lastSeen": "00:53Z on d481038e"
+    },
+    {
+      "id": "beeline-session-prepare-capped",
+      "rank": 6,
+      "date": "2026-11-29",
+      "title": "The session prepare result is truncated before the checkout path and branch.",
+      "peoplePerDay": 0,
+      "trend": "flat",
+      "cause": "unknown",
+      "stage": "daily-use",
+      "source": "2026-11-29 morning card",
+      "kind": "problem",
+      "scope": "people",
+      "lastHit": "2026-11-29",
+      "whatHappens": "The session prepare result is truncated before the checkout path and branch.",
+      "observations": [
+        {
+          "date": "2026-11-29",
+          "text": "#beeline feedback fb_9b7adefa, fb_b440a456, fb_ba9ee8cf, fb_77c0869a, fb_0f982bcb, fb_523008a4, fb_587f4b80, fb_e004a498, fb_49fdf177\nConsequence: Agents start work without knowing their checkout and waste turns rediscovering it."
+        },
+        {
+          "date": "2026-11-29",
+          "text": "Last seen 2026-11-29T10:00Z on 86d7840b"
+        },
+        {
+          "date": "2026-11-29",
+          "text": "Proposed fix: Put checkout path, branch and head first in the prepare result; move bulky detail after it or behind a read. Confidence: medium."
+        }
+      ],
+      "problem": "The session prepare result is truncated before the checkout path and branch.",
+      "fix": "Put checkout path, branch and head first in the prepare result; move bulky detail after it or behind a read. Confidence: medium.",
+      "evidence": "#beeline feedback fb_9b7adefa, fb_b440a456, fb_ba9ee8cf, fb_77c0869a, fb_0f982bcb, fb_523008a4, fb_587f4b80, fb_e004a498, fb_49fdf177\nConsequence: Agents start work without knowing their checkout and waste turns rediscovering it.",
+      "lastSeen": "2026-11-29T10:00Z on 86d7840b"
     },
     {
       "id": "daemon-watch-self-503",
@@ -4904,6 +5004,11 @@
             "date": "2026-11-29",
             "value": 0.4,
             "samples": 5
+          },
+          {
+            "date": "2026-11-30",
+            "value": 0.5,
+            "samples": 2
           }
         ]
       }
@@ -5300,6 +5405,11 @@
             "date": "2026-11-29",
             "value": 0,
             "samples": 930
+          },
+          {
+            "date": "2026-11-30",
+            "value": 0,
+            "samples": 1017
           }
         ]
       }
@@ -5696,6 +5806,11 @@
             "date": "2026-11-29",
             "value": 0.0516,
             "samples": 930
+          },
+          {
+            "date": "2026-11-30",
+            "value": 0.0433,
+            "samples": 1017
           }
         ]
       }
@@ -6100,6 +6215,11 @@
             "date": "2026-11-29",
             "value": 0.2892,
             "samples": 930
+          },
+          {
+            "date": "2026-11-30",
+            "value": 0.3009,
+            "samples": 1017
           }
         ]
       }
@@ -6499,6 +6619,11 @@
             "date": "2026-11-29",
             "value": 0.1828,
             "samples": 930
+          },
+          {
+            "date": "2026-11-30",
+            "value": 0.1868,
+            "samples": 1017
           }
         ]
       }
@@ -6911,6 +7036,11 @@
             "date": "2026-11-29",
             "value": 0.1677,
             "samples": 930
+          },
+          {
+            "date": "2026-11-30",
+            "value": 0.1662,
+            "samples": 1017
           }
         ]
       }

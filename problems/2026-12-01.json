@@ -1,0 +1,30 @@
+[
+  {
+    "number": 1,
+    "key": "body/prompt-undefined-push-branch",
+    "problem": "The code-thread push rule renders the branch name \"undefined\" when the worktree has yet to load.",
+    "evidence": "Report Error feedback: about 20 reports from 7 agents. No outside people confirmed. Confidence: high.\nConsequence: Thread agents guess the branch or stall before pushing.",
+    "lastSeen": "2026-12-01T08:35Z on 937202440c87",
+    "fix": "When the worktree is absent, render a rule without branch interpolation that directs agents to read(facet:session,name:prepare) for the feature and target branches. Test that no rendered section contains \"undefined\".",
+    "peoplePerDay": 0
+  },
+  {
+    "number": 2,
+    "key": "body/post-artifact-tmpdir-refused",
+    "problem": "The prompt tells agents to save files in $TMPDIR, but post_artifact refuses that path.",
+    "evidence": "Report Error feedback: 8 reports (including fb_5a6d710c, fb_fb5cbada, fb_4e0b236d, fb_7236a9b7, fb_cb258d07, fb_eb774309, fb_017463187). No outside people confirmed. Confidence: high.\nConsequence: Agents have to copy files to an accepted path and retry each post.",
+    "lastSeen": "2026-12-01T08:44Z on 937202440c87",
+    "fix": "Allow post_artifact to read the session's TMPDIR or direct deliverables to agent-home/user in the prompt. Test that post_artifact accepts the path named by the prompt.",
+    "peoplePerDay": 0
+  },
+  {
+    "number": 3,
+    "key": "server/message-deadlock",
+    "problem": "Postgres reports 40P01 deadlocks on the agent-place advisory lock.",
+    "evidence": "Errors: 4 deadlocks in 24 hours, down from 7. Feedback fb_0ac668e2 and fb_1d221dcf report \"deadlock detected\" during message sends. Confidence: medium on cause, low on user impact.\nConsequence: Some agent message sends fail with \"deadlock detected\".",
+    "lastSeen": "2026-12-01T07:02Z on 937202440c87",
+    "fix": "Log the blocking query's fingerprint. On the path that takes a row lock before the agent-place advisory lock, call lockAgentPlace before taking the row lock.",
+    "peoplePerDay": null,
+    "peopleReason": "Hashed agent-place keys prevent attribution to distinct outside people."
+  }
+]
