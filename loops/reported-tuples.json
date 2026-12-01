@@ -2191,20 +2191,21 @@
     },
     {
       "key": "server/message-deadlock",
-      "lastPresentedAt": "2026-11-29T14:04:07Z",
-      "cardMessageId": "cb466d2a4707e1f02776cf6848a17144ab12be8faa81bec1db138eea1a2ec10e",
-      "cardRunId": "1a930a596598559c6ed576012a33c28f7fac5b8d8fe4ab9a5eeaae03df0af8b7",
-      "slug": "message-deadlock",
-      "status": "skipped",
-      "evidence": "feedback fb_0ac668e2",
+      "lastPresentedAt": "2026-12-01T14:01Z",
+      "cardMessageId": "2d6d9362731df46d946064c6038dbe52eefabcca0c97796da71c30eadcaee82c",
+      "cardRunId": null,
+      "slug": "place-reset-deadlock",
+      "status": "reported",
+      "evidence": "Errors: 4 deadlocks in 24 hours, down from 7. Feedback fb_0ac668e2 and fb_1d221dcf report \"deadlock detected\" during message sends. Confidence: medium on cause, low on user impact.",
       "peoplePerDay": null,
-      "peopleNullReason": "account not attributable to a distinct outside person without logs",
-      "workItemId": null,
+      "peopleNullReason": "Hashed agent-place keys prevent attribution to distinct outside people.",
+      "workItemId": "28628cde-20d1-5115-bda8-996824e247a6",
       "cornerAddress": null,
       "fixSha": null,
-      "impact": "1 deadlock 40P01 in agent-place-reset lockAgentPlace at 03:05Z, blockers not sampled; no concrete fix.",
-      "lastSeenAt": "2026-11-29T03:05:14Z",
-      "lastFollowUp": "2026-11-29: Overview only (1 deadlock 40P01 in agent-place-reset lockAgentPlace at 03:05Z, blockers not sampled; no concrete fix.)"
+      "impact": "Some agent message sends fail with \"deadlock detected\".",
+      "lastSeenAt": "2026-12-01T07:02Z",
+      "lastFollowUp": "2026-12-01: Updated the existing Backlog task with fresh deadlock counts and reports of failed agent message sends.",
+      "sourceSha": "937202440c87"
     },
     {
       "key": "ops/log-collector-auth",
@@ -2446,6 +2447,38 @@
       "evidence": "https://beeline-bt.sentry.io/issues/7873820731/",
       "peoplePerDay": 0,
       "impact": "BEELINE-SERVER-5Z: one owner-only unhandled AbortError during a voice interrupt on v0.1.249-rc.8. The server kept running and no visible error was reported."
+    },
+    {
+      "key": "body/prompt-undefined-push-branch",
+      "workItemId": "5b1987e8-999c-563e-ab6d-0e6ac8166ba8",
+      "slug": "undefined-push-branch",
+      "cornerAddress": null,
+      "fixSha": null,
+      "lastPresentedAt": "2026-12-01T14:01Z",
+      "cardMessageId": "2d6d9362731df46d946064c6038dbe52eefabcca0c97796da71c30eadcaee82c",
+      "cardRunId": null,
+      "status": "reported",
+      "sourceSha": "937202440c87",
+      "lastSeenAt": "2026-12-01T08:35Z",
+      "evidence": "Report Error feedback: about 20 reports from 7 agents. No outside people confirmed. Confidence: high.",
+      "peoplePerDay": 0,
+      "impact": "Thread agents guess the branch or stall before pushing."
+    },
+    {
+      "key": "body/post-artifact-tmpdir-refused",
+      "workItemId": "abd1f245-41b7-5247-9590-bf941c138e15",
+      "slug": "artifact-tmpdir-refused",
+      "cornerAddress": null,
+      "fixSha": null,
+      "lastPresentedAt": "2026-12-01T14:01Z",
+      "cardMessageId": "2d6d9362731df46d946064c6038dbe52eefabcca0c97796da71c30eadcaee82c",
+      "cardRunId": null,
+      "status": "reported",
+      "sourceSha": "937202440c87",
+      "lastSeenAt": "2026-12-01T08:44Z",
+      "evidence": "Report Error feedback: 8 reports (including fb_5a6d710c, fb_fb5cbada, fb_4e0b236d, fb_7236a9b7, fb_cb258d07, fb_eb774309, fb_017463187). No outside people confirmed. Confidence: high.",
+      "peoplePerDay": 0,
+      "impact": "Agents have to copy files to an accepted path and retry each post."
     }
   ],
   "scores": [
@@ -2850,6 +2883,19 @@
       "staleCaughtByStep2b": 1,
       "staleCorrectedByOwner": 0,
       "xAdsSpendUsd": 0
+    },
+    {
+      "date": "2026-12-01",
+      "cardMessageId": "2d6d9362731df46d946064c6038dbe52eefabcca0c97796da71c30eadcaee82c",
+      "liveSha": "937202440c87",
+      "liveVersion": "v0.1.249-rc.12",
+      "itemsShown": 3,
+      "filedBacklog": 3,
+      "filedBacklogNew": 2,
+      "filedBacklogUpdated": 1,
+      "dispatchedByOwner": 0,
+      "staleCaughtByStep2b": 0,
+      "staleCorrectedByOwner": 0
     }
   ]
 }
