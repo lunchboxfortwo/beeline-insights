@@ -2203,7 +2203,7 @@
       "cornerAddress": "28628cde-20d1-5115-bda8-996824e247a6",
       "fixSha": null,
       "impact": "Some agent message sends fail with \"deadlock detected\".",
-      "lastSeenAt": "2026-12-01T07:02Z",
+      "lastSeenAt": "2026-12-01T22:04:41Z",
       "lastFollowUp": "2026-12-01: Updated the existing Backlog task with fresh deadlock counts and reports of failed agent message sends.",
       "sourceSha": "937202440c87"
     },
@@ -2459,7 +2459,7 @@
       "cardRunId": null,
       "status": "in-fix",
       "sourceSha": "937202440c87",
-      "lastSeenAt": "2026-12-01T08:35Z",
+      "lastSeenAt": "2026-12-02T08:36:26Z",
       "evidence": "Report Error feedback: about 20 reports from 7 agents. No outside people confirmed. Confidence: high.",
       "peoplePerDay": 0,
       "impact": "Thread agents guess the branch or stall before pushing."
@@ -2475,10 +2475,43 @@
       "cardRunId": null,
       "status": "in-fix",
       "sourceSha": "937202440c87",
-      "lastSeenAt": "2026-12-01T08:44Z",
+      "lastSeenAt": "2026-12-02T09:25:20Z",
       "evidence": "Report Error feedback: 8 reports (including fb_5a6d710c, fb_fb5cbada, fb_4e0b236d, fb_7236a9b7, fb_cb258d07, fb_eb774309, fb_017463187). No outside people confirmed. Confidence: high.",
       "peoplePerDay": 0,
       "impact": "Agents have to copy files to an accepted path and retry each post."
+    },
+    {
+      "key": "server/lifecycle-report-memory-miss",
+      "workItemId": "a2c97ac2-36b8-5226-9275-2c880cf92356",
+      "slug": "lifecycle-report-memory",
+      "cornerAddress": null,
+      "fixSha": null,
+      "lastPresentedAt": "2026-12-02T14:02Z",
+      "cardMessageId": "54dfb6ba1a2cab9bf3ab99936f50b239e008d056d4ad561b4b93c8a29374a580",
+      "cardRunId": "bf5bf1b200b96053b96d85fd0fc3e46c60f82ca186173ba65ba49fa5382e1c0a",
+      "status": "reported",
+      "sourceSha": "937202440c87",
+      "lastSeenAt": "2026-12-02T09:59Z",
+      "evidence": "Errors: 65 server log lines in 24 hours. Daily counts since November 28 were 5, 90, 59, and 65. The production database confirmed all 65 misses were self-rooted report commands. Four agent feedback reports corroborated the issue. Agent turns only. Confidence: high.",
+      "peoplePerDay": 0,
+      "impact": "Agents act on merge and review reports without saved Workspace memory."
+    },
+    {
+      "key": "ci/body/proc-stat-reap-race",
+      "workItemId": "97d5e7e0-2141-5b0c-aeb6-e38d07918089",
+      "slug": "handle-reaped-process",
+      "cornerAddress": null,
+      "fixSha": null,
+      "lastPresentedAt": "2026-12-02T14:02Z",
+      "cardMessageId": "54dfb6ba1a2cab9bf3ab99936f50b239e008d056d4ad561b4b93c8a29374a580",
+      "cardRunId": "bf5bf1b200b96053b96d85fd0fc3e46c60f82ca186173ba65ba49fa5382e1c0a",
+      "status": "reported",
+      "sourceSha": "6cbb377db",
+      "lastSeenAt": "2026-12-02T08:42:46Z",
+      "evidence": "CI: https://github.com/lunchboxfortwo/beeline/actions/runs/46843436770/job/143329597242 failed. Retry job 143337685339 passed on the same head. Confidence: high. Passing retry: https://github.com/lunchboxfortwo/beeline/actions/runs/46843436770/job/143337685339.",
+      "peoplePerDay": null,
+      "peopleNullReason": "CI-only impact. This test failure has no outside user path.",
+      "impact": "The race turns CI red and requires a retry."
     }
   ],
   "scores": [
@@ -2896,6 +2929,21 @@
       "dispatchedByOwner": 3,
       "staleCaughtByStep2b": 0,
       "staleCorrectedByOwner": 0
+    },
+    {
+      "date": "2026-12-02",
+      "cardMessageId": "54dfb6ba1a2cab9bf3ab99936f50b239e008d056d4ad561b4b93c8a29374a580",
+      "gateRunId": "bf5bf1b200b96053b96d85fd0fc3e46c60f82ca186173ba65ba49fa5382e1c0a",
+      "liveSha": "937202440c87",
+      "liveVersion": "v0.1.249-rc.12",
+      "publishedRelease": "v0.1.249-rc.9 (a8adc95e)",
+      "mainSha": "5d80d69a",
+      "itemsShown": 2,
+      "filedBacklog": 2,
+      "filedBacklogNew": 2,
+      "filedBacklogUpdated": 0,
+      "dispatchedByOwner": 0,
+      "staleCaughtByStep2b": 0
     }
   ]
 }

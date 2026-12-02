@@ -1,0 +1,21 @@
+[
+  {
+    "number": 1,
+    "key": "server/lifecycle-report-memory-miss",
+    "problem": "Merge and review-pass reports wake agents with “institutional memory did not load.”",
+    "evidence": "Errors: 65 server log lines in 24 hours. Daily counts since November 28 were 5, 90, 59, and 65. The production database confirmed all 65 misses were self-rooted report commands. Four agent feedback reports corroborated the issue. Agent turns only. Confidence: high.\nConsequence: Agents act on merge and review reports without saved Workspace memory.",
+    "lastSeen": "2026-12-02T09:59Z on 937202440c87",
+    "fix": "Let resourceRequester resolve authority for self-rooted report commands in resource-requester.ts:43–51 and log the error caught by attachQueuedInstitutionalContext.",
+    "peoplePerDay": 0
+  },
+  {
+    "number": 2,
+    "key": "ci/body/proc-stat-reap-race",
+    "problem": "The Helper ownership test throws ESRCH if a process is reaped between its liveness probe and /proc stat read.",
+    "evidence": "CI: https://github.com/lunchboxfortwo/beeline/actions/runs/46843436770/job/143329597242 failed. Retry job 143337685339 passed on the same head. Confidence: high.\nConsequence: The race turns CI red and requires a retry.\nRelease run 46891374264 (06285b4c0) failed BODY SUITE with Git “not a working tree” in workspace-checkout.prepare.test.ts:238 (issue #379). Fix in progress in prune-abandoned-worktree. Live remains v0.1.249-rc.12 (93720244).",
+    "lastSeen": "2026-12-02T08:42:46Z on PR head 6cbb377db",
+    "fix": "Treat ESRCH and ENOENT from the stat read as process exit. Keep the zombie and live-process assertions.",
+    "peoplePerDay": null,
+    "peopleReason": "CI-only impact. This test failure has no outside user path."
+  }
+]
