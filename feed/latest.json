@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T14:05:41.148Z",
+  "generatedAt": "2026-12-03T14:07:11.575Z",
   "insights": {
     "generatedAt": "2026-11-03T14:08:00.000Z",
     "window": {
@@ -403,79 +403,79 @@
   ],
   "problems": [
     {
-      "id": "server-lifecycle-report-memory-miss",
+      "id": "latency-server-push-read-clear-badge",
       "rank": 1,
-      "date": "2026-12-02",
-      "title": "Merge and review-pass reports wake agents with “institutional memory did not load.”",
+      "date": "2026-12-03",
+      "title": "The iOS badge reconciliation query regularly takes more than a second.",
+      "peoplePerDay": null,
+      "peopleReason": "Slow-query records do not identify distinct outside people.",
+      "trend": "flat",
+      "cause": "unknown",
+      "stage": "daily-use",
+      "source": "2026-12-03 morning card",
+      "kind": "problem",
+      "scope": "people",
+      "lastHit": "2026-12-03",
+      "whatHappens": "The iOS badge reconciliation query regularly takes more than a second.",
+      "observations": [
+        {
+          "date": "2026-12-03",
+          "text": "Errors/Latency: fingerprint dc2dad7f70fa1037 ran slow 30,320 times in 24 h (1,313 ms median, 1,430 ms p95, 10,476 ms max). Onset 2026-12-02T08:31Z, with no deploy. Growing data likely changed the plan. The proposed bound switched the estimated plan to a Room-scoped index scan. Confidence: high for"
+        },
+        {
+          "date": "2026-12-03",
+          "text": "attribution, medium for runtime gain.\nConsequence: Push read-clears and badge updates take over a second and add database load."
+        },
+        {
+          "date": "2026-12-03",
+          "text": "Last seen 2026-12-03T09:26:48Z on 937202440c87"
+        },
+        {
+          "date": "2026-12-03",
+          "text": "Proposed fix: Add an equivalent created_at lower bound beside the exact unread tuple cursor. Preserve the cursor and unread predicates so the query can use a Room-scoped index scan."
+        }
+      ],
+      "problem": "The iOS badge reconciliation query regularly takes more than a second.",
+      "fix": "Add an equivalent created_at lower bound beside the exact unread tuple cursor. Preserve the cursor and unread predicates so the query can use a Room-scoped index scan.",
+      "evidence": "Errors/Latency: fingerprint dc2dad7f70fa1037 ran slow 30,320 times in 24 h (1,313 ms median, 1,430 ms p95, 10,476 ms max). Onset 2026-12-02T08:31Z, with no deploy. Growing data likely changed the plan. The proposed bound switched the estimated plan to a Room-scoped index scan. Confidence: high for attribution, medium for runtime gain.\nConsequence: Push read-clears and badge updates take over a second and add database load.",
+      "lastSeen": "2026-12-03T09:26:48Z on 937202440c87"
+    },
+    {
+      "id": "tools-message-ask-option-word-cap",
+      "rank": 2,
+      "date": "2026-12-03",
+      "title": "The message tool rejects Needs-you options longer than three words without documenting the limit in its description.",
       "peoplePerDay": 0,
       "trend": "flat",
       "cause": "unknown",
       "stage": "daily-use",
-      "source": "2026-12-02 morning card",
+      "source": "2026-12-03 morning card",
       "kind": "problem",
       "scope": "people",
-      "lastHit": "2026-12-02",
-      "whatHappens": "Merge and review-pass reports wake agents with “institutional memory did not load.”",
+      "lastHit": "2026-12-03",
+      "whatHappens": "The message tool rejects Needs-you options longer than three words without documenting the limit in its description.",
       "observations": [
         {
-          "date": "2026-12-02",
-          "text": "Errors: 65 server log lines in 24 hours. Daily counts since November 28 were 5, 90, 59, and 65. The production database confirmed all 65 misses were self-rooted report commands. Four agent feedback reports corroborated the issue. Agent turns only. Confidence: high.\nConsequence: Agents act on merge"
+          "date": "2026-12-03",
+          "text": "Report Error feedback: 4 reports from 3 agents in 24 h. Confidence: high.\nConsequence: Agents must retry refused Needs-you escalations.\nRelease at card time: owner paused the nightly. Production and store held for PR #387 (skip-converged-migrations, issue #384). Live v0.1.249-rc.12 (93720244); main"
         },
         {
-          "date": "2026-12-02",
-          "text": "and review reports without saved Workspace memory."
+          "date": "2026-12-03",
+          "text": "69261290 was 67 commits ahead. Server log collector stopped at 2026-12-03T09:37Z. Coverage gap under investigation."
         },
         {
-          "date": "2026-12-02",
-          "text": "Last seen 2026-12-02T09:59Z on 937202440c87"
+          "date": "2026-12-03",
+          "text": "Last seen 2026-12-03T07:02:48Z on 937202440c87 (Helper rc.18)"
         },
         {
-          "date": "2026-12-02",
-          "text": "Proposed fix: Let resourceRequester resolve authority for self-rooted report commands in resource-requester.ts:43–51 and log the error caught by attachQueuedInstitutionalContext."
+          "date": "2026-12-03",
+          "text": "Proposed fix: State the one-to-three-word option label limit in the message tool description."
         }
       ],
-      "problem": "Merge and review-pass reports wake agents with “institutional memory did not load.”",
-      "fix": "Let resourceRequester resolve authority for self-rooted report commands in resource-requester.ts:43–51 and log the error caught by attachQueuedInstitutionalContext.",
-      "evidence": "Errors: 65 server log lines in 24 hours. Daily counts since November 28 were 5, 90, 59, and 65. The production database confirmed all 65 misses were self-rooted report commands. Four agent feedback reports corroborated the issue. Agent turns only. Confidence: high.\nConsequence: Agents act on merge and review reports without saved Workspace memory.",
-      "lastSeen": "2026-12-02T09:59Z on 937202440c87"
-    },
-    {
-      "id": "ci-body-proc-stat-reap-race",
-      "rank": 2,
-      "date": "2026-12-02",
-      "title": "The Helper ownership test throws ESRCH if a process is reaped between its liveness probe and /proc stat read.",
-      "peoplePerDay": null,
-      "peopleReason": "CI-only impact. This test failure has no outside user path.",
-      "trend": "flat",
-      "cause": "unknown",
-      "stage": "daily-use",
-      "source": "2026-12-02 morning card",
-      "kind": "problem",
-      "scope": "people",
-      "lastHit": "2026-12-02",
-      "whatHappens": "The Helper ownership test throws ESRCH if a process is reaped between its liveness probe and /proc stat read.",
-      "observations": [
-        {
-          "date": "2026-12-02",
-          "text": "CI: https://github.com/lunchboxfortwo/beeline/actions/runs/46843436770/job/143329597242 failed. Retry job 143337685339 passed on the same head. Confidence: high.\nConsequence: The race turns CI red and requires a retry.\nRelease run 46891374264 (06285b4c0) failed BODY SUITE with Git “not a working"
-        },
-        {
-          "date": "2026-12-02",
-          "text": "tree” in workspace-checkout.prepare.test.ts:238 (issue #379). Fix in progress in prune-abandoned-worktree. Live remains v0.1.249-rc.12 (93720244)."
-        },
-        {
-          "date": "2026-12-02",
-          "text": "Last seen 2026-12-02T08:42:46Z on PR head 6cbb377db"
-        },
-        {
-          "date": "2026-12-02",
-          "text": "Proposed fix: Treat ESRCH and ENOENT from the stat read as process exit. Keep the zombie and live-process assertions."
-        }
-      ],
-      "problem": "The Helper ownership test throws ESRCH if a process is reaped between its liveness probe and /proc stat read.",
-      "fix": "Treat ESRCH and ENOENT from the stat read as process exit. Keep the zombie and live-process assertions.",
-      "evidence": "CI: https://github.com/lunchboxfortwo/beeline/actions/runs/46843436770/job/143329597242 failed. Retry job 143337685339 passed on the same head. Confidence: high.\nConsequence: The race turns CI red and requires a retry.\nRelease run 46891374264 (06285b4c0) failed BODY SUITE with Git “not a working tree” in workspace-checkout.prepare.test.ts:238 (issue #379). Fix in progress in prune-abandoned-worktree. Live remains v0.1.249-rc.12 (93720244).",
-      "lastSeen": "2026-12-02T08:42:46Z on PR head 6cbb377db"
+      "problem": "The message tool rejects Needs-you options longer than three words without documenting the limit in its description.",
+      "fix": "State the one-to-three-word option label limit in the message tool description.",
+      "evidence": "Report Error feedback: 4 reports from 3 agents in 24 h. Confidence: high.\nConsequence: Agents must retry refused Needs-you escalations.\nRelease at card time: owner paused the nightly. Production and store held for PR #387 (skip-converged-migrations, issue #384). Live v0.1.249-rc.12 (93720244); main 69261290 was 67 commits ahead. Server log collector stopped at 2026-12-03T09:37Z. Coverage gap under investigation.",
+      "lastSeen": "2026-12-03T07:02:48Z on 937202440c87 (Helper rc.18)"
     },
     {
       "id": "body-prompt-undefined-push-branch",
@@ -876,6 +876,43 @@
       "lastSeen": "2026-11-29T13:15:52Z on 86d7840b"
     },
     {
+      "id": "server-lifecycle-report-memory-miss",
+      "rank": 3,
+      "date": "2026-12-02",
+      "title": "Merge and review-pass reports wake agents with “institutional memory did not load.”",
+      "peoplePerDay": 0,
+      "trend": "flat",
+      "cause": "unknown",
+      "stage": "daily-use",
+      "source": "2026-12-02 morning card",
+      "kind": "problem",
+      "scope": "people",
+      "lastHit": "2026-12-02",
+      "whatHappens": "Merge and review-pass reports wake agents with “institutional memory did not load.”",
+      "observations": [
+        {
+          "date": "2026-12-02",
+          "text": "Errors: 65 server log lines in 24 hours. Daily counts since November 28 were 5, 90, 59, and 65. The production database confirmed all 65 misses were self-rooted report commands. Four agent feedback reports corroborated the issue. Agent turns only. Confidence: high.\nConsequence: Agents act on merge"
+        },
+        {
+          "date": "2026-12-02",
+          "text": "and review reports without saved Workspace memory."
+        },
+        {
+          "date": "2026-12-02",
+          "text": "Last seen 2026-12-02T09:59Z on 937202440c87"
+        },
+        {
+          "date": "2026-12-02",
+          "text": "Proposed fix: Let resourceRequester resolve authority for self-rooted report commands in resource-requester.ts:43–51 and log the error caught by attachQueuedInstitutionalContext."
+        }
+      ],
+      "problem": "Merge and review-pass reports wake agents with “institutional memory did not load.”",
+      "fix": "Let resourceRequester resolve authority for self-rooted report commands in resource-requester.ts:43–51 and log the error caught by attachQueuedInstitutionalContext.",
+      "evidence": "Errors: 65 server log lines in 24 hours. Daily counts since November 28 were 5, 90, 59, and 65. The production database confirmed all 65 misses were self-rooted report commands. Four agent feedback reports corroborated the issue. Agent turns only. Confidence: high.\nConsequence: Agents act on merge and review reports without saved Workspace memory.",
+      "lastSeen": "2026-12-02T09:59Z on 937202440c87"
+    },
+    {
       "id": "signin-lost",
       "kind": "problem",
       "rank": 3,
@@ -1028,6 +1065,44 @@
       "fix": "Allow post_artifact to read the session's TMPDIR or direct deliverables to agent-home/user in the prompt. Test that post_artifact accepts the path named by the prompt.",
       "evidence": "Report Error feedback: 8 reports (including fb_5a6d710c, fb_fb5cbada, fb_4e0b236d, fb_7236a9b7, fb_cb258d07, fb_eb774309, fb_017463187). No outside people confirmed. Confidence: high.\nConsequence: Agents have to copy files to an accepted path and retry each post.",
       "lastSeen": "2026-12-01T08:44Z on 937202440c87"
+    },
+    {
+      "id": "ci-body-proc-stat-reap-race",
+      "rank": 4,
+      "date": "2026-12-02",
+      "title": "The Helper ownership test throws ESRCH if a process is reaped between its liveness probe and /proc stat read.",
+      "peoplePerDay": null,
+      "peopleReason": "CI-only impact. This test failure has no outside user path.",
+      "trend": "flat",
+      "cause": "unknown",
+      "stage": "daily-use",
+      "source": "2026-12-02 morning card",
+      "kind": "problem",
+      "scope": "people",
+      "lastHit": "2026-12-02",
+      "whatHappens": "The Helper ownership test throws ESRCH if a process is reaped between its liveness probe and /proc stat read.",
+      "observations": [
+        {
+          "date": "2026-12-02",
+          "text": "CI: https://github.com/lunchboxfortwo/beeline/actions/runs/46843436770/job/143329597242 failed. Retry job 143337685339 passed on the same head. Confidence: high.\nConsequence: The race turns CI red and requires a retry.\nRelease run 46891374264 (06285b4c0) failed BODY SUITE with Git “not a working"
+        },
+        {
+          "date": "2026-12-02",
+          "text": "tree” in workspace-checkout.prepare.test.ts:238 (issue #379). Fix in progress in prune-abandoned-worktree. Live remains v0.1.249-rc.12 (93720244)."
+        },
+        {
+          "date": "2026-12-02",
+          "text": "Last seen 2026-12-02T08:42:46Z on PR head 6cbb377db"
+        },
+        {
+          "date": "2026-12-02",
+          "text": "Proposed fix: Treat ESRCH and ENOENT from the stat read as process exit. Keep the zombie and live-process assertions."
+        }
+      ],
+      "problem": "The Helper ownership test throws ESRCH if a process is reaped between its liveness probe and /proc stat read.",
+      "fix": "Treat ESRCH and ENOENT from the stat read as process exit. Keep the zombie and live-process assertions.",
+      "evidence": "CI: https://github.com/lunchboxfortwo/beeline/actions/runs/46843436770/job/143329597242 failed. Retry job 143337685339 passed on the same head. Confidence: high.\nConsequence: The race turns CI red and requires a retry.\nRelease run 46891374264 (06285b4c0) failed BODY SUITE with Git “not a working tree” in workspace-checkout.prepare.test.ts:238 (issue #379). Fix in progress in prune-abandoned-worktree. Live remains v0.1.249-rc.12 (93720244).",
+      "lastSeen": "2026-12-02T08:42:46Z on PR head 6cbb377db"
     },
     {
       "id": "connectors-free-agent-squire-offer-error",
@@ -5089,6 +5164,11 @@
             "date": "2026-12-01",
             "value": 0,
             "samples": 1
+          },
+          {
+            "date": "2026-12-02",
+            "value": 0,
+            "samples": 1
           }
         ]
       }
@@ -5495,6 +5575,11 @@
             "date": "2026-12-01",
             "value": 0,
             "samples": 1076
+          },
+          {
+            "date": "2026-12-02",
+            "value": 0,
+            "samples": 1039
           }
         ]
       }
@@ -5901,6 +5986,11 @@
             "date": "2026-12-01",
             "value": 0.0409,
             "samples": 1076
+          },
+          {
+            "date": "2026-12-02",
+            "value": 0.0289,
+            "samples": 1039
           }
         ]
       }
@@ -6315,6 +6405,11 @@
             "date": "2026-12-01",
             "value": 0.2918,
             "samples": 1076
+          },
+          {
+            "date": "2026-12-02",
+            "value": 0.2955,
+            "samples": 1039
           }
         ]
       }
@@ -6724,6 +6819,11 @@
             "date": "2026-12-01",
             "value": 0.1812,
             "samples": 1076
+          },
+          {
+            "date": "2026-12-02",
+            "value": 0.1896,
+            "samples": 1039
           }
         ]
       }
@@ -7146,6 +7246,11 @@
             "date": "2026-12-01",
             "value": 0.1784,
             "samples": 1076
+          },
+          {
+            "date": "2026-12-02",
+            "value": 0.1723,
+            "samples": 1039
           }
         ]
       }

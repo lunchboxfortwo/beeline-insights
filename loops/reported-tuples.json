@@ -2203,8 +2203,8 @@
       "cornerAddress": "28628cde-20d1-5115-bda8-996824e247a6",
       "fixSha": null,
       "impact": "Some agent message sends fail with \"deadlock detected\".",
-      "lastSeenAt": "2026-12-01T22:04:41Z",
-      "lastFollowUp": "2026-12-01: Updated the existing Backlog task with fresh deadlock counts and reports of failed agent message sends.",
+      "lastSeenAt": "2026-12-03T04:31:20Z",
+      "lastFollowUp": "2026-12-03: Fix merged in #356, still awaiting release. Overnight server logs recorded five deadlocks, and two agents reported failed blocker sends.",
       "sourceSha": "937202440c87"
     },
     {
@@ -2491,10 +2491,11 @@
       "cardRunId": "bf5bf1b200b96053b96d85fd0fc3e46c60f82ca186173ba65ba49fa5382e1c0a",
       "status": "reported",
       "sourceSha": "937202440c87",
-      "lastSeenAt": "2026-12-02T09:59Z",
+      "lastSeenAt": "2026-12-03T07:06:47Z",
       "evidence": "Errors: 65 server log lines in 24 hours. Daily counts since November 28 were 5, 90, 59, and 65. The production database confirmed all 65 misses were self-rooted report commands. Four agent feedback reports corroborated the issue. Agent turns only. Confidence: high.",
       "peoplePerDay": 0,
-      "impact": "Agents act on merge and review reports without saved Workspace memory."
+      "impact": "Agents act on merge and review reports without saved Workspace memory.",
+      "lastFollowUp": "2026-12-03: Fix merged in #382, still awaiting release. Overnight server logs recorded 30 memory misses, down from 65."
     },
     {
       "key": "ci/body/proc-stat-reap-race",
@@ -2506,12 +2507,61 @@
       "cardMessageId": "54dfb6ba1a2cab9bf3ab99936f50b239e008d056d4ad561b4b93c8a29374a580",
       "cardRunId": "bf5bf1b200b96053b96d85fd0fc3e46c60f82ca186173ba65ba49fa5382e1c0a",
       "status": "reported",
-      "sourceSha": "6cbb377db",
-      "lastSeenAt": "2026-12-02T08:42:46Z",
+      "sourceSha": "e183efb04b",
+      "lastSeenAt": "2026-12-02T11:34:03Z",
       "evidence": "CI: https://github.com/lunchboxfortwo/beeline/actions/runs/46843436770/job/143329597242 failed. Retry job 143337685339 passed on the same head. Confidence: high. Passing retry: https://github.com/lunchboxfortwo/beeline/actions/runs/46843436770/job/143337685339.",
       "peoplePerDay": null,
       "peopleNullReason": "CI-only impact. This test failure has no outside user path.",
-      "impact": "The race turns CI red and requires a retry."
+      "impact": "The race turns CI red and requires a retry.",
+      "lastFollowUp": "2026-12-03: Fix merged in #381, still awaiting release. Newest failure and passing retry were on the same head. https://github.com/lunchboxfortwo/beeline/actions/runs/46872107383/job/143428682700"
+    },
+    {
+      "key": "latency/server/push-read-clear-badge",
+      "workItemId": "472f92a3-91e1-5ea3-8eaf-2951ffb40b44",
+      "slug": "push-badge-query",
+      "cornerAddress": null,
+      "fixSha": null,
+      "lastPresentedAt": "2026-12-03T14:02Z",
+      "cardMessageId": "6e795e09c4f61dcb13ca3933c29327192eea0245790c9ca40bf50f6059de0d34",
+      "cardRunId": "3a4ca93d9b625a6ad4aaf32143e746bba0e9af89a03f290148e45c0bba595f38",
+      "status": "reported",
+      "sourceSha": "937202440c87",
+      "lastSeenAt": "2026-12-03T09:26:48Z",
+      "evidence": "Errors/Latency: server logs counted 30,320 slow executions in 24 hours for SQL fingerprint dc2dad7f70fa1037. Median 1,313 ms, p95 1,430 ms, max 10,476 ms. The increase began at 2026-12-02T08:31Z without a deploy, making data growth the likely trigger. The production estimate switched to one Room-scoped index scan with the proposed bound. Confidence: high for attribution, medium for runtime gain. Source: #beeline Tasks, push-badge-query. https://github.com/lunchboxfortwo/beeline/blob/937202440c87d357c4a6a2508615dd9378d02c20/apps/server/src/push-outbox.ts#L157-L166",
+      "peoplePerDay": null,
+      "peopleNullReason": "Slow-query records do not identify distinct outside people.",
+      "impact": "Push read-clears and badge updates take over a second and add load to PostgreSQL."
+    },
+    {
+      "key": "tools/message-ask-option-word-cap",
+      "workItemId": "7a000699-bc8c-5dca-9111-a530fb3ba020",
+      "slug": "ask-option-words",
+      "cornerAddress": null,
+      "fixSha": null,
+      "lastPresentedAt": "2026-12-03T14:02Z",
+      "cardMessageId": "6e795e09c4f61dcb13ca3933c29327192eea0245790c9ca40bf50f6059de0d34",
+      "cardRunId": "3a4ca93d9b625a6ad4aaf32143e746bba0e9af89a03f290148e45c0bba595f38",
+      "status": "reported",
+      "sourceSha": "937202440c87",
+      "lastSeenAt": "2026-12-03T07:02:48Z",
+      "evidence": "Report Error feedback: four reports from three agents in 24 hours on Helper v0.1.249-rc.18. The option pattern accepts one to three words. Confidence: high. Source: #beeline Tasks, ask-option-words.",
+      "peoplePerDay": 0,
+      "impact": "Agents' first Needs-you escalation is refused and must be retried."
+    },
+    {
+      "key": "ci/body/checkout-worktree-retry",
+      "workItemId": "9ce3b2e2-1cc7-4e9d-a765-966ff5c0ad6e",
+      "slug": "prune-abandoned-worktree",
+      "cornerAddress": "9ce3b2e2-1cc7-4e9d-a765-966ff5c0ad6e",
+      "fixSha": "a63eed9e8",
+      "status": "in-fix",
+      "evidence": "CI: the release candidate failed BODY SUITE when a checkout retry hit an abandoned Git worktree registration. Confidence: high. https://github.com/lunchboxfortwo/beeline/actions/runs/46891374264/job/143496473617",
+      "peoplePerDay": null,
+      "peopleNullReason": "The release delay has no measured outside-person count.",
+      "impact": "Checkout recovery stopped before installing files and blocked release checks.",
+      "lastSeenAt": "2026-12-02T13:29:10Z",
+      "sourceSha": "06285b4c0",
+      "lastFollowUp": "2026-12-03: Fix merged in #380, still awaiting the Helper release. The exact test passed on main, and the next release candidate passed Body."
     }
   ],
   "scores": [
@@ -2942,6 +2992,21 @@
       "filedBacklog": 2,
       "filedBacklogNew": 2,
       "filedBacklogUpdated": 0,
+      "dispatchedByOwner": 0,
+      "staleCaughtByStep2b": 0
+    },
+    {
+      "date": "2026-12-03",
+      "cardMessageId": "6e795e09c4f61dcb13ca3933c29327192eea0245790c9ca40bf50f6059de0d34",
+      "gateRunId": "3a4ca93d9b625a6ad4aaf32143e746bba0e9af89a03f290148e45c0bba595f38",
+      "liveSha": "937202440c87",
+      "liveVersion": "v0.1.249-rc.12",
+      "publishedRelease": "v0.1.249-rc.9 (a8adc95e)",
+      "mainSha": "69261290",
+      "itemsShown": 2,
+      "filedBacklog": 2,
+      "filedBacklogNew": 1,
+      "filedBacklogUpdated": 1,
       "dispatchedByOwner": 0,
       "staleCaughtByStep2b": 0
     }
