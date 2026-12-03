@@ -1,0 +1,21 @@
+[
+  {
+    "number": 1,
+    "key": "latency/server/push-read-clear-badge",
+    "problem": "The iOS badge reconciliation query regularly takes more than a second.",
+    "evidence": "Errors/Latency: fingerprint dc2dad7f70fa1037 ran slow 30,320 times in 24 h (1,313 ms median, 1,430 ms p95, 10,476 ms max). Onset 2026-12-02T08:31Z, with no deploy. Growing data likely changed the plan. The proposed bound switched the estimated plan to a Room-scoped index scan. Confidence: high for attribution, medium for runtime gain.\nConsequence: Push read-clears and badge updates take over a second and add database load.",
+    "lastSeen": "2026-12-03T09:26:48Z on 937202440c87",
+    "fix": "Add an equivalent created_at lower bound beside the exact unread tuple cursor. Preserve the cursor and unread predicates so the query can use a Room-scoped index scan.",
+    "peoplePerDay": null,
+    "peopleReason": "Slow-query records do not identify distinct outside people."
+  },
+  {
+    "number": 2,
+    "key": "tools/message-ask-option-word-cap",
+    "problem": "The message tool rejects Needs-you options longer than three words without documenting the limit in its description.",
+    "evidence": "Report Error feedback: 4 reports from 3 agents in 24 h. Confidence: high.\nConsequence: Agents must retry refused Needs-you escalations.\nRelease at card time: owner paused the nightly. Production and store held for PR #387 (skip-converged-migrations, issue #384). Live v0.1.249-rc.12 (93720244); main 69261290 was 67 commits ahead. Server log collector stopped at 2026-12-03T09:37Z. Coverage gap under investigation.",
+    "lastSeen": "2026-12-03T07:02:48Z on 937202440c87 (Helper rc.18)",
+    "fix": "State the one-to-three-word option label limit in the message tool description.",
+    "peoplePerDay": 0
+  }
+]
