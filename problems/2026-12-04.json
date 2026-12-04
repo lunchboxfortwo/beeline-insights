@@ -1,0 +1,57 @@
+[
+  {
+    "number": 1,
+    "key": "sentry/server/phone-leave-corner",
+    "problem": "The phone offers Leave chat on threads and sends a chat-only request.",
+    "evidence": "Errors (Sentry): BEELINE-SERVER-61. phoneLeaveRoom calls phoneRequireTopLevelRoom, which throws \"room lifecycle cannot target a corner\". Confidence is high for the operation and medium for the exact phone entry point.\nhttps://beeline-bt.sentry.io/issues/7881133852/\nConsequence: Leaving a thread from the phone fails with a server error.",
+    "lastSeen": "2026-12-03T19:52:38Z on 801daa0f",
+    "fix": "Hide Leave on threads in ChatInfoScreen and the chat-list swipe action. Return a client error (4xx) if leaveRoom targets a thread.",
+    "peoplePerDay": 0
+  },
+  {
+    "number": 2,
+    "key": "feedback/review-scratch-cleanup-refused",
+    "problem": "The command guard refuses recursive removal of a review turn’s own scratch directories.",
+    "evidence": "Report Error feedback: 25 reports in 24 hours, including 23 from one reviewer. Confidence is high for the pattern and medium for where to fix it.\nConsequence: Review turns stall during scratch cleanup.",
+    "lastSeen": "2026-12-04T09:23Z on 801daa0f (Helper rc.21)",
+    "fix": "Update the review workflow to clean up its own scratch directories using a method the command guard supports.",
+    "peoplePerDay": 0
+  },
+  {
+    "number": 3,
+    "key": "body/session-scratch-paths",
+    "problem": "Thread sessions have a read-only /var/tmp, a TMPDIR inside a Git checkout, or a restrictive umask.",
+    "evidence": "Report Error feedback: 12 reports from six agents. The temp-directory fix in #232 did not cover these cases. Confidence: high.\nConsequence: Body and Grunt tests fail in thread sessions.",
+    "lastSeen": "2026-12-04T06:09Z on 801daa0f (Helper rc.21)",
+    "fix": "Give thread sessions a writable scratch location outside the Git checkout and set a umask compatible with the test fixtures.",
+    "peoplePerDay": 0
+  },
+  {
+    "number": 4,
+    "key": "corner/stale-head-notice",
+    "problem": "Threads receive failed-check, merge-conflict and approval notices for a superseded PR head.",
+    "evidence": "Report Error feedback: six reports on rc.21. The merge-conflict wake fix in #370 did not cover superseded heads. Confidence: high.\nhttps://github.com/lunchboxfortwo/beeline/pull/370\nConsequence: Agents act on notices that describe an older pull request commit.",
+    "lastSeen": "2026-12-04T06:10Z on 801daa0f",
+    "fix": "Check the current pull request head at delivery and drop notices for superseded heads.",
+    "peoplePerDay": 0
+  },
+  {
+    "number": 5,
+    "key": "tools/wake-update-event",
+    "problem": "The wake schema allows event updates that the tool rejects, and the create receipt says a paused event is active.",
+    "evidence": "Report Error feedback: three reports from one agent on rc.21. One create response had paused=true while its receipt said active. Confidence: medium.\nConsequence: Agents cannot edit event wakes and can misread their paused state.",
+    "lastSeen": "2026-12-03T20:21Z on 801daa0f",
+    "fix": "Accept schema-valid event triggers on wake updates and make the create receipt reflect the actual paused state.",
+    "peoplePerDay": 0
+  },
+  {
+    "number": 6,
+    "key": "latency/web-live",
+    "problem": "Room open, new DM and new thread taps still exceed the web latency budget.",
+    "evidence": "Latency: live Chrome p95 was 200.9 ms for Room open, 196.4 ms for new DM and 216.6 ms for new thread (150 ms budget). Attachment send passed at 114.9 ms after #342.\nConsequence: These web interactions remain slower than the tap budget.\nRelease: rc.21 (801daa0f) reached production 2026-12-03T17:06Z. No overnight release. Nightly paused and releases on hold by Claude’s order. Main (81eb4b31) was 23 commits ahead. A store release is needed after #427 removed a native module.",
+    "lastSeen": "2026-12-04T09:52:09Z on 801daa0f",
+    "fix": "Continue the in-progress fix by tracing Room reads and thread creation through server execution, the WebSocket and the first visible frame.",
+    "peoplePerDay": null,
+    "peopleReason": "Synthetic tests do not measure distinct outside people."
+  }
+]

@@ -1031,7 +1031,7 @@
     },
     {
       "key": "review/no-verdict-green-pr",
-      "status": "reported",
+      "status": "shipped",
       "cornerAddress": null,
       "fixSha": null,
       "lastPresentedAt": "2026-11-11T14:10:00Z",
@@ -1039,7 +1039,8 @@
       "sourceSha": "18463a81ce4a2f97f390e715c9468a92ae962692",
       "impact": "7 agent reports",
       "evidence": "feedback_items 11 Nov",
-      "cardMessageId": "1952be11e013143b25d651f54ab66d0fee7fcb1d5bd330af5f9d66874692ea46"
+      "cardMessageId": "1952be11e013143b25d651f54ab66d0fee7fcb1d5bd330af5f9d66874692ea46",
+      "lastFollowUp": "2026-12-04: Shipped in v0.1.249-rc.21 (801daa0f). Reviewers receive their review role and approval rights when woken. The overnight report found no reviewer-approval reports since rc.21 went live. https://github.com/lunchboxfortwo/beeline/pull/383 https://github.com/lunchboxfortwo/beeline/pull/396"
     },
     {
       "key": "review/stale-wake-context",
@@ -2195,7 +2196,7 @@
       "cardMessageId": "2d6d9362731df46d946064c6038dbe52eefabcca0c97796da71c30eadcaee82c",
       "cardRunId": null,
       "slug": "place-reset-deadlock",
-      "status": "in-fix",
+      "status": "shipped",
       "evidence": "Errors: 4 deadlocks in 24 hours, down from 7. Feedback fb_0ac668e2 and fb_1d221dcf report \"deadlock detected\" during message sends. Confidence: medium on cause, low on user impact.",
       "peoplePerDay": null,
       "peopleNullReason": "Hashed agent-place keys prevent attribution to distinct outside people.",
@@ -2204,7 +2205,7 @@
       "fixSha": null,
       "impact": "Some agent message sends fail with \"deadlock detected\".",
       "lastSeenAt": "2026-12-03T04:31:20Z",
-      "lastFollowUp": "2026-12-03: Fix merged in #356, still awaiting release. Overnight server logs recorded five deadlocks, and two agents reported failed blocker sends.",
+      "lastFollowUp": "2026-12-04: Shipped in v0.1.249-rc.21 (801daa0f). The overnight report found no deadlocks since rc.21 went live. https://github.com/lunchboxfortwo/beeline/pull/356",
       "sourceSha": "937202440c87"
     },
     {
@@ -2346,17 +2347,21 @@
     },
     {
       "key": "latency/web-live",
-      "workItemId": null,
+      "workItemId": "f0966d4e-91af-4ad4-9cc2-606ee4649b8e",
       "slug": "tap-latency",
       "cornerAddress": "f0966d4e-91af-4ad4-9cc2-606ee4649b8e",
       "fixSha": null,
-      "lastPresentedAt": "2026-11-29T14:04:07Z",
-      "cardMessageId": "cb466d2a4707e1f02776cf6848a17144ab12be8faa81bec1db138eea1a2ec10e",
-      "cardRunId": "1a930a596598559c6ed576012a33c28f7fac5b8d8fe4ab9a5eeaae03df0af8b7",
+      "lastPresentedAt": "2026-12-04T14:02Z",
+      "cardMessageId": "67a8568e0626e8373f637144c503506342f7928ac77f781ca170fcfd1a477321",
+      "cardRunId": "5e935aa35e6251964bc7a477af4fc0785f9f29bac785707004e320c201c15a26",
       "status": "in-fix",
-      "lastSeenAt": "2026-11-29T09:47:36Z",
-      "impact": "Breach with no concrete fix yet; next diagnostic is a source-mapped startup trace on the root route.",
-      "lastFollowUp": "2026-11-29: Overview only (Breach with no concrete fix yet; next diagnostic is a source-mapped startup trace on the root route.)"
+      "lastSeenAt": "2026-12-04T09:52:09Z",
+      "impact": "These web interactions remain slower than the tap budget.",
+      "lastFollowUp": "2026-12-04: Attachment send meets budget on live. Continue tracing Room read and thread creation through server, WebSocket and first visible frame.",
+      "sourceSha": "801daa0f",
+      "evidence": "Latency: live Chrome p95 was 200.9 ms for Room open, 196.4 ms for new DM and 216.6 ms for new thread (150 ms budget). Attachment send passed at 114.9 ms after #342. Both batches missed the budget after #401 shipped. All 45 cold routes missed, with Workspace Settings slowest at 1,028.1 ms p95. Capture: #beeline/issues-triage, message 8e63e80e. Confidence: high for the synthetic benchmark. Source: #beeline Tasks, tap-latency.",
+      "peoplePerDay": null,
+      "peopleNullReason": "Synthetic tests do not measure distinct outside people."
     },
     {
       "key": "ci/hosted-flakes-receiver-legacy-bridge",
@@ -2562,6 +2567,115 @@
       "lastSeenAt": "2026-12-02T13:29:10Z",
       "sourceSha": "06285b4c0",
       "lastFollowUp": "2026-12-03: Fix merged in #380, still awaiting the Helper release. The exact test passed on main, and the next release candidate passed Body."
+    },
+    {
+      "key": "sentry/server/phone-leave-corner",
+      "workItemId": "16e2e7c0-6dda-5d92-bdde-b69a1baa1216",
+      "slug": "thread-leave-action",
+      "cornerAddress": null,
+      "fixSha": null,
+      "lastPresentedAt": "2026-12-04T14:02Z",
+      "cardMessageId": "67a8568e0626e8373f637144c503506342f7928ac77f781ca170fcfd1a477321",
+      "cardRunId": "5e935aa35e6251964bc7a477af4fc0785f9f29bac785707004e320c201c15a26",
+      "status": "reported",
+      "sourceSha": "801daa0f",
+      "lastSeenAt": "2026-12-03T19:52:38Z",
+      "evidence": "Errors (Sentry): BEELINE-SERVER-61. phoneLeaveRoom calls phoneRequireTopLevelRoom, which throws \"room lifecycle cannot target a corner\". Confidence is high for the operation and medium for the exact phone entry point. https://beeline-bt.sentry.io/issues/7881133852/ Source: #beeline Tasks, thread-leave-action.",
+      "peoplePerDay": 0,
+      "impact": "Leaving a thread from the phone fails with a server error."
+    },
+    {
+      "key": "feedback/review-scratch-cleanup-refused",
+      "workItemId": "f37e4283-e2c6-5a04-86f8-4104be9dd8b0",
+      "slug": "review-scratch-cleanup",
+      "cornerAddress": null,
+      "fixSha": null,
+      "lastPresentedAt": "2026-12-04T14:02Z",
+      "cardMessageId": "67a8568e0626e8373f637144c503506342f7928ac77f781ca170fcfd1a477321",
+      "cardRunId": "5e935aa35e6251964bc7a477af4fc0785f9f29bac785707004e320c201c15a26",
+      "status": "reported",
+      "sourceSha": "801daa0f",
+      "lastSeenAt": "2026-12-04T09:23Z",
+      "evidence": "Report Error feedback: 25 reports in 24 hours, including 23 from one reviewer. Confidence is high for the pattern and medium for where to fix it. Source: #beeline Tasks, review-scratch-cleanup.",
+      "peoplePerDay": 0,
+      "impact": "Review turns stall during scratch cleanup."
+    },
+    {
+      "key": "body/session-scratch-paths",
+      "workItemId": "171b6f1e-baa2-5584-989b-779504abcf3d",
+      "slug": "session-scratch-paths",
+      "cornerAddress": null,
+      "fixSha": null,
+      "lastPresentedAt": "2026-12-04T14:02Z",
+      "cardMessageId": "67a8568e0626e8373f637144c503506342f7928ac77f781ca170fcfd1a477321",
+      "cardRunId": "5e935aa35e6251964bc7a477af4fc0785f9f29bac785707004e320c201c15a26",
+      "status": "reported",
+      "sourceSha": "801daa0f",
+      "lastSeenAt": "2026-12-04T06:09Z",
+      "evidence": "Report Error feedback: 12 reports from six agents. The temp-directory fix in #232 did not cover these cases. Confidence: high. Source: #beeline Tasks, session-scratch-paths.",
+      "peoplePerDay": 0,
+      "impact": "Body and Grunt tests fail in thread sessions."
+    },
+    {
+      "key": "corner/stale-head-notice",
+      "workItemId": "5fa15431-b638-5cb7-bc60-180956ec38f9",
+      "slug": "stale-head-notices",
+      "cornerAddress": null,
+      "fixSha": null,
+      "lastPresentedAt": "2026-12-04T14:02Z",
+      "cardMessageId": "67a8568e0626e8373f637144c503506342f7928ac77f781ca170fcfd1a477321",
+      "cardRunId": "5e935aa35e6251964bc7a477af4fc0785f9f29bac785707004e320c201c15a26",
+      "status": "reported",
+      "sourceSha": "801daa0f",
+      "lastSeenAt": "2026-12-04T06:10Z",
+      "evidence": "Report Error feedback: six reports on rc.21. The merge-conflict wake fix in #370 did not cover superseded heads. Confidence: high. https://github.com/lunchboxfortwo/beeline/pull/370 Source: #beeline Tasks, stale-head-notices.",
+      "peoplePerDay": 0,
+      "impact": "Agents act on notices that describe an older pull request commit."
+    },
+    {
+      "key": "tools/wake-update-event",
+      "workItemId": "0803c62b-08e2-5843-8182-45651b3128d8",
+      "slug": "wake-update-event",
+      "cornerAddress": null,
+      "fixSha": null,
+      "lastPresentedAt": "2026-12-04T14:02Z",
+      "cardMessageId": "67a8568e0626e8373f637144c503506342f7928ac77f781ca170fcfd1a477321",
+      "cardRunId": "5e935aa35e6251964bc7a477af4fc0785f9f29bac785707004e320c201c15a26",
+      "status": "reported",
+      "sourceSha": "801daa0f",
+      "lastSeenAt": "2026-12-03T20:21Z",
+      "evidence": "Report Error feedback: three reports from one agent on rc.21. One create response had paused=true while its receipt said active. Confidence: medium. Source: #beeline Tasks, wake-update-event.",
+      "peoplePerDay": 0,
+      "impact": "Agents cannot edit event wakes and can misread their paused state."
+    },
+    {
+      "key": "ci/server/package-token-budget",
+      "lastPresentedAt": "2026-12-04T14:02Z",
+      "cardMessageId": "67a8568e0626e8373f637144c503506342f7928ac77f781ca170fcfd1a477321",
+      "cardRunId": "5e935aa35e6251964bc7a477af4fc0785f9f29bac785707004e320c201c15a26",
+      "slug": "server-token-budget",
+      "lastSeenAt": "2026-12-03T14:41:47Z",
+      "sourceSha": "eaa4b5fdd",
+      "evidence": "Release and Nightly typecheck exceeded the server source token budget. The successor and live release gate passed. https://github.com/lunchboxfortwo/beeline/actions/runs/47129384749/job/144334605879",
+      "impact": "Typecheck failures blocked release delivery.",
+      "peoplePerDay": null,
+      "peopleNullReason": "No outside-person count was measured for the release delay.",
+      "status": "shipped",
+      "lastFollowUp": "2026-12-04: Shipped in v0.1.249-rc.21 (801daa0f). Shared signed identity checks brought typecheck back under the existing ceiling. https://github.com/lunchboxfortwo/beeline/pull/408"
+    },
+    {
+      "key": "release/server/skip-converged-migrations",
+      "lastPresentedAt": "2026-12-04T14:02Z",
+      "cardMessageId": "67a8568e0626e8373f637144c503506342f7928ac77f781ca170fcfd1a477321",
+      "cardRunId": "5e935aa35e6251964bc7a477af4fc0785f9f29bac785707004e320c201c15a26",
+      "slug": "skip-converged-migrations",
+      "cornerAddress": "f034ba28-896a-421b-8f6e-488951c122d1",
+      "fixSha": "eaa4b5fddd",
+      "sourceSha": "0d9f457c56653cc8ff3af95ba74c225283251734",
+      "evidence": "Production release run 46907681940 failed in server migration with lock timeout 55P03 while recreating an unchanged constraint. https://github.com/lunchboxfortwo/beeline/issues/384",
+      "impact": "Unnecessary migration locks blocked the production server release.",
+      "status": "shipped",
+      "lastFollowUp": "2026-12-04: Shipped in v0.1.249-rc.21 (801daa0f). The release skips schema work that has already converged. https://github.com/lunchboxfortwo/beeline/pull/387"
     }
   ],
   "scores": [
@@ -3009,6 +3123,24 @@
       "filedBacklogUpdated": 1,
       "dispatchedByOwner": 0,
       "staleCaughtByStep2b": 0
+    },
+    {
+      "date": "2026-12-04",
+      "cardMessageId": "67a8568e0626e8373f637144c503506342f7928ac77f781ca170fcfd1a477321",
+      "gateRunId": "5e935aa35e6251964bc7a477af4fc0785f9f29bac785707004e320c201c15a26",
+      "liveSha": "801daa0f",
+      "liveVersion": "v0.1.249-rc.21",
+      "publishedRelease": "v0.1.249-rc.21 (801daa0f)",
+      "mainSha": "81eb4b31",
+      "itemsShown": 6,
+      "filedBacklog": 6,
+      "filedBacklogNew": 5,
+      "filedBacklogUpdated": 1,
+      "dispatchedByOwner": 0,
+      "staleCaughtByStep2b": 0,
+      "scoreNotes": [
+        "The morning card filed one new Backlog item. Overnight Errors filed four. The tap-latency item was updated in place."
+      ]
     }
   ]
 }
