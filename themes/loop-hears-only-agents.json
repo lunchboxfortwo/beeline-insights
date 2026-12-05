@@ -106,6 +106,10 @@
     {
       "text": "Of 21 people who signed up in the 7 days to 2026-11-18, 4 sent a message within 24 hours and 0 came back the next day (0%).",
       "source": "feedback"
+    },
+    {
+      "source": "snapshot",
+      "text": "The 7-day signup cohort through 2026-12-03 had no eligible signups, so there is no next-day return rate for the 2026-12-04 measurement. The previous cohort had 1 signup and 0 next-day returns."
     }
   ],
   "against": [
@@ -477,6 +481,11 @@
         "date": "2026-12-03",
         "value": 0,
         "samples": 1
+      },
+      {
+        "date": "2026-12-04",
+        "value": null,
+        "samples": 0
       }
     ]
   }

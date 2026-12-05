@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T14:08:23.460Z",
+  "generatedAt": "2026-12-05T14:07:02.295Z",
   "insights": {
     "generatedAt": "2026-11-03T14:08:00.000Z",
     "window": {
@@ -403,211 +403,208 @@
   ],
   "problems": [
     {
-      "id": "sentry-server-phone-leave-corner",
+      "id": "beeline-session-prepare-capped-2026-12-05",
       "rank": 1,
-      "date": "2026-12-04",
-      "title": "The phone offers Leave chat on threads and sends a chat-only request.",
+      "date": "2026-12-05",
+      "title": "Agents lose their checkout status when session and workspace preparation results exceed the tool output cap.",
       "peoplePerDay": 0,
+      "peopleReason": "Agent tooling only. No outside people were affected.",
       "trend": "flat",
       "cause": "unknown",
       "stage": "daily-use",
-      "source": "2026-12-04 morning card",
+      "source": "2026-12-05 morning card",
       "kind": "problem",
       "scope": "people",
-      "lastHit": "2026-12-04",
-      "whatHappens": "The phone offers Leave chat on threads and sends a chat-only request.",
+      "lastHit": "2026-12-05",
+      "whatHappens": "Agents lose their checkout status when session and workspace preparation results exceed the tool output cap.",
       "observations": [
         {
-          "date": "2026-12-04",
-          "text": "Errors (Sentry): BEELINE-SERVER-61. phoneLeaveRoom calls phoneRequireTopLevelRoom, which throws \"room lifecycle cannot target a corner\". Confidence is high for the operation and medium for the exact phone entry point.\nhttps://beeline-bt.sentry.io/issues/7881133852/\nConsequence: Leaving a thread from"
+          "date": "2026-12-05",
+          "text": "Report Error feedback: 17 reports from 2 agents in 24 hours, including 8 on the live release. The issue returned after the fix in adcbd0f1 shipped."
         },
         {
-          "date": "2026-12-04",
-          "text": "the phone fails with a server error."
+          "date": "2026-12-05",
+          "text": "Last seen 2026-12-05T04:18Z on f449f030f"
         },
         {
-          "date": "2026-12-04",
-          "text": "Last seen 2026-12-03T19:52:38Z on 801daa0f"
-        },
-        {
-          "date": "2026-12-04",
-          "text": "Proposed fix: Hide Leave on threads in ChatInfoScreen and the chat-list swipe action. Return a client error (4xx) if leaveRoom targets a thread."
+          "date": "2026-12-05",
+          "text": "Proposed fix: Return a compact preparation receipt and move grant history and full session context out of the result."
         }
       ],
-      "problem": "The phone offers Leave chat on threads and sends a chat-only request.",
-      "fix": "Hide Leave on threads in ChatInfoScreen and the chat-list swipe action. Return a client error (4xx) if leaveRoom targets a thread.",
-      "evidence": "Errors (Sentry): BEELINE-SERVER-61. phoneLeaveRoom calls phoneRequireTopLevelRoom, which throws \"room lifecycle cannot target a corner\". Confidence is high for the operation and medium for the exact phone entry point.\nhttps://beeline-bt.sentry.io/issues/7881133852/\nConsequence: Leaving a thread from the phone fails with a server error.",
-      "lastSeen": "2026-12-03T19:52:38Z on 801daa0f"
+      "problem": "Agents lose their checkout status when session and workspace preparation results exceed the tool output cap.",
+      "fix": "Return a compact preparation receipt and move grant history and full session context out of the result.",
+      "evidence": "Report Error feedback: 17 reports from 2 agents in 24 hours, including 8 on the live release. The issue returned after the fix in adcbd0f1 shipped.",
+      "lastSeen": "2026-12-05T04:18Z on f449f030f"
     },
     {
-      "id": "feedback-review-scratch-cleanup-refused",
+      "id": "feedback-review-wake-duplicate",
       "rank": 2,
-      "date": "2026-12-04",
-      "title": "The command guard refuses recursive removal of a review turn’s own scratch directories.",
+      "date": "2026-12-05",
+      "title": "Review wakes repeat the review text and cut it mid-sentence, so implementers lose findings.",
       "peoplePerDay": 0,
+      "peopleReason": "Agent tooling only. No outside people were affected.",
       "trend": "flat",
       "cause": "unknown",
       "stage": "daily-use",
-      "source": "2026-12-04 morning card",
+      "source": "2026-12-05 morning card",
       "kind": "problem",
       "scope": "people",
-      "lastHit": "2026-12-04",
-      "whatHappens": "The command guard refuses recursive removal of a review turn’s own scratch directories.",
+      "lastHit": "2026-12-05",
+      "whatHappens": "Review wakes repeat the review text and cut it mid-sentence, so implementers lose findings.",
       "observations": [
         {
-          "date": "2026-12-04",
-          "text": "Report Error feedback: 25 reports in 24 hours, including 23 from one reviewer. Confidence is high for the pattern and medium for where to fix it.\nConsequence: Review turns stall during scratch cleanup."
+          "date": "2026-12-05",
+          "text": "Report Error feedback: 8 reports from 2 agents, all on the live release."
         },
         {
-          "date": "2026-12-04",
-          "text": "Last seen 2026-12-04T09:23Z on 801daa0f (Helper rc.21)"
+          "date": "2026-12-05",
+          "text": "Last seen 2026-12-05T04:31Z on f449f030f"
         },
         {
-          "date": "2026-12-04",
-          "text": "Proposed fix: Update the review workflow to clean up its own scratch directories using a method the command guard supports."
+          "date": "2026-12-05",
+          "text": "Proposed fix: Deliver the complete review once in the wake."
         }
       ],
-      "problem": "The command guard refuses recursive removal of a review turn’s own scratch directories.",
-      "fix": "Update the review workflow to clean up its own scratch directories using a method the command guard supports.",
-      "evidence": "Report Error feedback: 25 reports in 24 hours, including 23 from one reviewer. Confidence is high for the pattern and medium for where to fix it.\nConsequence: Review turns stall during scratch cleanup.",
-      "lastSeen": "2026-12-04T09:23Z on 801daa0f (Helper rc.21)"
+      "problem": "Review wakes repeat the review text and cut it mid-sentence, so implementers lose findings.",
+      "fix": "Deliver the complete review once in the wake.",
+      "evidence": "Report Error feedback: 8 reports from 2 agents, all on the live release.",
+      "lastSeen": "2026-12-05T04:31Z on f449f030f"
     },
     {
-      "id": "body-session-scratch-paths",
+      "id": "feedback-corner-prepare-instruction",
       "rank": 3,
-      "date": "2026-12-04",
-      "title": "Thread sessions have a read-only /var/tmp, a TMPDIR inside a Git checkout, or a restrictive umask.",
+      "date": "2026-12-05",
+      "title": "Implementer instructions require npm run corner:prepare even in repositories without that script, so the first step fails.",
       "peoplePerDay": 0,
+      "peopleReason": "Agent tooling only. No outside people were affected.",
       "trend": "flat",
       "cause": "unknown",
       "stage": "daily-use",
-      "source": "2026-12-04 morning card",
+      "source": "2026-12-05 morning card",
       "kind": "problem",
       "scope": "people",
-      "lastHit": "2026-12-04",
-      "whatHappens": "Thread sessions have a read-only /var/tmp, a TMPDIR inside a Git checkout, or a restrictive umask.",
+      "lastHit": "2026-12-05",
+      "whatHappens": "Implementer instructions require npm run corner:prepare even in repositories without that script, so the first step fails.",
       "observations": [
         {
-          "date": "2026-12-04",
-          "text": "Report Error feedback: 12 reports from six agents. The temp-directory fix in #232 did not cover these cases. Confidence: high.\nConsequence: Body and Grunt tests fail in thread sessions."
+          "date": "2026-12-05",
+          "text": "Report Error feedback: 4 reports from 3 agents in 24 hours. The checkout already checks whether the script is defined, but the instructions include the step unconditionally."
         },
         {
-          "date": "2026-12-04",
-          "text": "Last seen 2026-12-04T06:09Z on 801daa0f (Helper rc.21)"
+          "date": "2026-12-05",
+          "text": "Last seen 2026-12-05T03:36Z on f449f030f"
         },
         {
-          "date": "2026-12-04",
-          "text": "Proposed fix: Give thread sessions a writable scratch location outside the Git checkout and set a umask compatible with the test fixtures."
+          "date": "2026-12-05",
+          "text": "Proposed fix: Include the preparation step only when the repository defines the script."
         }
       ],
-      "problem": "Thread sessions have a read-only /var/tmp, a TMPDIR inside a Git checkout, or a restrictive umask.",
-      "fix": "Give thread sessions a writable scratch location outside the Git checkout and set a umask compatible with the test fixtures.",
-      "evidence": "Report Error feedback: 12 reports from six agents. The temp-directory fix in #232 did not cover these cases. Confidence: high.\nConsequence: Body and Grunt tests fail in thread sessions.",
-      "lastSeen": "2026-12-04T06:09Z on 801daa0f (Helper rc.21)"
+      "problem": "Implementer instructions require npm run corner:prepare even in repositories without that script, so the first step fails.",
+      "fix": "Include the preparation step only when the repository defines the script.",
+      "evidence": "Report Error feedback: 4 reports from 3 agents in 24 hours. The checkout already checks whether the script is defined, but the instructions include the step unconditionally.",
+      "lastSeen": "2026-12-05T03:36Z on f449f030f"
     },
     {
-      "id": "corner-stale-head-notice",
+      "id": "squire-drive-finish-auth-code",
       "rank": 4,
-      "date": "2026-12-04",
-      "title": "Threads receive failed-check, merge-conflict and approval notices for a superseded PR head.",
+      "date": "2026-12-05",
+      "title": "A Trusty Squire drive result returned a completed pairing link with its sign-in code to the agent.",
       "peoplePerDay": 0,
+      "peopleReason": "No outside people were affected. The fix belongs in Trusty Squire.",
       "trend": "flat",
       "cause": "unknown",
       "stage": "daily-use",
-      "source": "2026-12-04 morning card",
+      "source": "2026-12-05 morning card",
       "kind": "problem",
       "scope": "people",
-      "lastHit": "2026-12-04",
-      "whatHappens": "Threads receive failed-check, merge-conflict and approval notices for a superseded PR head.",
+      "lastHit": "2026-12-05",
+      "whatHappens": "A Trusty Squire drive result returned a completed pairing link with its sign-in code to the agent.",
       "observations": [
         {
-          "date": "2026-12-04",
-          "text": "Report Error feedback: six reports on rc.21. The merge-conflict wake fix in #370 did not cover superseded heads. Confidence: high.\nhttps://github.com/lunchboxfortwo/beeline/pull/370\nConsequence: Agents act on notices that describe an older pull request commit."
+          "date": "2026-12-05",
+          "text": "Report Error feedback: 1 report on December 4. The report did not identify the Trusty Squire build."
         },
         {
-          "date": "2026-12-04",
-          "text": "Last seen 2026-12-04T06:10Z on 801daa0f"
+          "date": "2026-12-05",
+          "text": "Last seen 2026-12-04T22:16Z"
         },
         {
-          "date": "2026-12-04",
-          "text": "Proposed fix: Check the current pull request head at delivery and drop notices for superseded heads."
+          "date": "2026-12-05",
+          "text": "Proposed fix: Redact sign-in codes in Trusty Squire drive results."
         }
       ],
-      "problem": "Threads receive failed-check, merge-conflict and approval notices for a superseded PR head.",
-      "fix": "Check the current pull request head at delivery and drop notices for superseded heads.",
-      "evidence": "Report Error feedback: six reports on rc.21. The merge-conflict wake fix in #370 did not cover superseded heads. Confidence: high.\nhttps://github.com/lunchboxfortwo/beeline/pull/370\nConsequence: Agents act on notices that describe an older pull request commit.",
-      "lastSeen": "2026-12-04T06:10Z on 801daa0f"
+      "problem": "A Trusty Squire drive result returned a completed pairing link with its sign-in code to the agent.",
+      "fix": "Redact sign-in codes in Trusty Squire drive results.",
+      "evidence": "Report Error feedback: 1 report on December 4. The report did not identify the Trusty Squire build.",
+      "lastSeen": "2026-12-04T22:16Z"
     },
     {
-      "id": "tools-wake-update-event",
+      "id": "ci-corner-job-partial-result-json",
       "rank": 5,
-      "date": "2026-12-04",
-      "title": "The wake schema allows event updates that the tool rejects, and the create receipt says a paused event is active.",
-      "peoplePerDay": 0,
+      "date": "2026-12-05",
+      "title": "A thread job check can fail after a successful job because result.json is readable before the JSON is written.",
+      "peoplePerDay": null,
+      "peopleReason": "No outside-person count was measured for the CI interruption.",
       "trend": "flat",
       "cause": "unknown",
       "stage": "daily-use",
-      "source": "2026-12-04 morning card",
+      "source": "2026-12-05 morning card",
       "kind": "problem",
       "scope": "people",
-      "lastHit": "2026-12-04",
-      "whatHappens": "The wake schema allows event updates that the tool rejects, and the create receipt says a paused event is active.",
+      "lastHit": "2026-12-05",
+      "whatHappens": "A thread job check can fail after a successful job because result.json is readable before the JSON is written.",
       "observations": [
         {
-          "date": "2026-12-04",
-          "text": "Report Error feedback: three reports from one agent on rc.21. One create response had paused=true while its receipt said active. Confidence: medium.\nConsequence: Agents cannot edit event wakes and can misread their paused state."
+          "date": "2026-12-05",
+          "text": "The hosted check passed on retry at the same SHA. A concurrent reader saw an empty first read in 13 of 24 successful runs on the live build.\nhttps://github.com/lunchboxfortwo/beeline/actions/runs/47372794011/job/145179880878"
         },
         {
-          "date": "2026-12-04",
-          "text": "Last seen 2026-12-03T20:21Z on 801daa0f"
+          "date": "2026-12-05",
+          "text": "Last seen 2026-12-04T16:13:55Z on 5a632fdac"
         },
         {
-          "date": "2026-12-04",
-          "text": "Proposed fix: Accept schema-valid event triggers on wake updates and make the create receipt reflect the actual paused state."
+          "date": "2026-12-05",
+          "text": "Proposed fix: Write the JSON to a sibling temporary file, then rename it into place after the write completes."
         }
       ],
-      "problem": "The wake schema allows event updates that the tool rejects, and the create receipt says a paused event is active.",
-      "fix": "Accept schema-valid event triggers on wake updates and make the create receipt reflect the actual paused state.",
-      "evidence": "Report Error feedback: three reports from one agent on rc.21. One create response had paused=true while its receipt said active. Confidence: medium.\nConsequence: Agents cannot edit event wakes and can misread their paused state.",
-      "lastSeen": "2026-12-03T20:21Z on 801daa0f"
+      "problem": "A thread job check can fail after a successful job because result.json is readable before the JSON is written.",
+      "fix": "Write the JSON to a sibling temporary file, then rename it into place after the write completes.",
+      "evidence": "The hosted check passed on retry at the same SHA. A concurrent reader saw an empty first read in 13 of 24 successful runs on the live build.\nhttps://github.com/lunchboxfortwo/beeline/actions/runs/47372794011/job/145179880878",
+      "lastSeen": "2026-12-04T16:13:55Z on 5a632fdac"
     },
     {
-      "id": "latency-web-live",
+      "id": "latency-web-live-2026-12-05",
       "rank": 6,
-      "date": "2026-12-04",
-      "title": "Room open, new DM and new thread taps still exceed the web latency budget.",
+      "date": "2026-12-05",
+      "title": "Web Room open, new DM and new thread all miss the 150 ms p95 budget. Attachment send regressed from 115 ms to 331 ms.",
       "peoplePerDay": null,
       "peopleReason": "Synthetic tests do not measure distinct outside people.",
       "trend": "flat",
       "cause": "unknown",
       "stage": "daily-use",
-      "source": "2026-12-04 morning card",
+      "source": "2026-12-05 morning card",
       "kind": "problem",
       "scope": "people",
-      "lastHit": "2026-12-04",
-      "whatHappens": "Room open, new DM and new thread taps still exceed the web latency budget.",
+      "lastHit": "2026-12-05",
+      "whatHappens": "Web Room open, new DM and new thread all miss the 150 ms p95 budget. Attachment send regressed from 115 ms to 331 ms.",
       "observations": [
         {
-          "date": "2026-12-04",
-          "text": "Latency: live Chrome p95 was 200.9 ms for Room open, 196.4 ms for new DM and 216.6 ms for new thread (150 ms budget). Attachment send passed at 114.9 ms after #342.\nConsequence: These web interactions remain slower than the tap budget.\nRelease: rc.21 (801daa0f) reached production 2026-12-03T17:06Z."
+          "date": "2026-12-05",
+          "text": "Live web capture at 09:19 UTC on December 5: Room open 216 ms, new DM 195 ms, and new thread 216 ms p95. The FlashList transcript waits 250 ms before loading a visible attachment preview.\nhttps://github.com/lunchboxfortwo/beeline/pull/429"
         },
         {
-          "date": "2026-12-04",
-          "text": "No overnight release. Nightly paused and releases on hold by Claude’s order. Main (81eb4b31) was 23 commits ahead. A store release is needed after #427 removed a native module."
+          "date": "2026-12-05",
+          "text": "Last seen 2026-12-05T09:19Z on f449f030f"
         },
         {
-          "date": "2026-12-04",
-          "text": "Last seen 2026-12-04T09:52:09Z on 801daa0f"
-        },
-        {
-          "date": "2026-12-04",
-          "text": "Proposed fix: Continue the in-progress fix by tracing Room reads and thread creation through server execution, the WebSocket and the first visible frame."
+          "date": "2026-12-05",
+          "text": "Proposed fix: Make attachment preview viewability immediate in the FlashList transcript."
         }
       ],
-      "problem": "Room open, new DM and new thread taps still exceed the web latency budget.",
-      "fix": "Continue the in-progress fix by tracing Room reads and thread creation through server execution, the WebSocket and the first visible frame.",
-      "evidence": "Latency: live Chrome p95 was 200.9 ms for Room open, 196.4 ms for new DM and 216.6 ms for new thread (150 ms budget). Attachment send passed at 114.9 ms after #342.\nConsequence: These web interactions remain slower than the tap budget.\nRelease: rc.21 (801daa0f) reached production 2026-12-03T17:06Z. No overnight release. Nightly paused and releases on hold by Claude’s order. Main (81eb4b31) was 23 commits ahead. A store release is needed after #427 removed a native module.",
-      "lastSeen": "2026-12-04T09:52:09Z on 801daa0f"
+      "problem": "Web Room open, new DM and new thread all miss the 150 ms p95 budget. Attachment send regressed from 115 ms to 331 ms.",
+      "fix": "Make attachment preview viewability immediate in the FlashList transcript.",
+      "evidence": "Live web capture at 09:19 UTC on December 5: Room open 216 ms, new DM 195 ms, and new thread 216 ms p95. The FlashList transcript waits 250 ms before loading a visible attachment preview.\nhttps://github.com/lunchboxfortwo/beeline/pull/429",
+      "lastSeen": "2026-12-05T09:19Z on f449f030f"
     },
     {
       "id": "body-prompt-undefined-push-branch",
@@ -1013,6 +1010,43 @@
       ]
     },
     {
+      "id": "sentry-server-phone-leave-corner",
+      "rank": 7,
+      "date": "2026-12-04",
+      "title": "The phone offers Leave chat on threads and sends a chat-only request.",
+      "peoplePerDay": 0,
+      "trend": "flat",
+      "cause": "unknown",
+      "stage": "daily-use",
+      "source": "2026-12-04 morning card",
+      "kind": "problem",
+      "scope": "people",
+      "lastHit": "2026-12-04",
+      "whatHappens": "The phone offers Leave chat on threads and sends a chat-only request.",
+      "observations": [
+        {
+          "date": "2026-12-04",
+          "text": "Errors (Sentry): BEELINE-SERVER-61. phoneLeaveRoom calls phoneRequireTopLevelRoom, which throws \"room lifecycle cannot target a corner\". Confidence is high for the operation and medium for the exact phone entry point.\nhttps://beeline-bt.sentry.io/issues/7881133852/\nConsequence: Leaving a thread from"
+        },
+        {
+          "date": "2026-12-04",
+          "text": "the phone fails with a server error."
+        },
+        {
+          "date": "2026-12-04",
+          "text": "Last seen 2026-12-03T19:52:38Z on 801daa0f"
+        },
+        {
+          "date": "2026-12-04",
+          "text": "Proposed fix: Hide Leave on threads in ChatInfoScreen and the chat-list swipe action. Return a client error (4xx) if leaveRoom targets a thread."
+        }
+      ],
+      "problem": "The phone offers Leave chat on threads and sends a chat-only request.",
+      "fix": "Hide Leave on threads in ChatInfoScreen and the chat-list swipe action. Return a client error (4xx) if leaveRoom targets a thread.",
+      "evidence": "Errors (Sentry): BEELINE-SERVER-61. phoneLeaveRoom calls phoneRequireTopLevelRoom, which throws \"room lifecycle cannot target a corner\". Confidence is high for the operation and medium for the exact phone entry point.\nhttps://beeline-bt.sentry.io/issues/7881133852/\nConsequence: Leaving a thread from the phone fails with a server error.",
+      "lastSeen": "2026-12-03T19:52:38Z on 801daa0f"
+    },
+    {
       "id": "server-answer-activity-nul",
       "rank": 7,
       "date": "2026-11-29",
@@ -1392,6 +1426,39 @@
       ]
     },
     {
+      "id": "feedback-review-scratch-cleanup-refused",
+      "rank": 8,
+      "date": "2026-12-04",
+      "title": "The command guard refuses recursive removal of a review turn’s own scratch directories.",
+      "peoplePerDay": 0,
+      "trend": "flat",
+      "cause": "unknown",
+      "stage": "daily-use",
+      "source": "2026-12-04 morning card",
+      "kind": "problem",
+      "scope": "people",
+      "lastHit": "2026-12-04",
+      "whatHappens": "The command guard refuses recursive removal of a review turn’s own scratch directories.",
+      "observations": [
+        {
+          "date": "2026-12-04",
+          "text": "Report Error feedback: 25 reports in 24 hours, including 23 from one reviewer. Confidence is high for the pattern and medium for where to fix it.\nConsequence: Review turns stall during scratch cleanup."
+        },
+        {
+          "date": "2026-12-04",
+          "text": "Last seen 2026-12-04T09:23Z on 801daa0f (Helper rc.21)"
+        },
+        {
+          "date": "2026-12-04",
+          "text": "Proposed fix: Update the review workflow to clean up its own scratch directories using a method the command guard supports."
+        }
+      ],
+      "problem": "The command guard refuses recursive removal of a review turn’s own scratch directories.",
+      "fix": "Update the review workflow to clean up its own scratch directories using a method the command guard supports.",
+      "evidence": "Report Error feedback: 25 reports in 24 hours, including 23 from one reviewer. Confidence is high for the pattern and medium for where to fix it.\nConsequence: Review turns stall during scratch cleanup.",
+      "lastSeen": "2026-12-04T09:23Z on 801daa0f (Helper rc.21)"
+    },
+    {
       "id": "infra-log-collector-stale-checkout",
       "rank": 8,
       "date": "2026-11-27",
@@ -1758,6 +1825,39 @@
       "fix": "Put checkout path, branch and head first in the prepare result; move bulky detail after it or behind a read. Confidence: medium.",
       "evidence": "#beeline feedback fb_9b7adefa, fb_b440a456, fb_ba9ee8cf, fb_77c0869a, fb_0f982bcb, fb_523008a4, fb_587f4b80, fb_e004a498, fb_49fdf177\nConsequence: Agents start work without knowing their checkout and waste turns rediscovering it.",
       "lastSeen": "2026-11-29T10:00Z on 86d7840b"
+    },
+    {
+      "id": "body-session-scratch-paths",
+      "rank": 9,
+      "date": "2026-12-04",
+      "title": "Thread sessions have a read-only /var/tmp, a TMPDIR inside a Git checkout, or a restrictive umask.",
+      "peoplePerDay": 0,
+      "trend": "flat",
+      "cause": "unknown",
+      "stage": "daily-use",
+      "source": "2026-12-04 morning card",
+      "kind": "problem",
+      "scope": "people",
+      "lastHit": "2026-12-04",
+      "whatHappens": "Thread sessions have a read-only /var/tmp, a TMPDIR inside a Git checkout, or a restrictive umask.",
+      "observations": [
+        {
+          "date": "2026-12-04",
+          "text": "Report Error feedback: 12 reports from six agents. The temp-directory fix in #232 did not cover these cases. Confidence: high.\nConsequence: Body and Grunt tests fail in thread sessions."
+        },
+        {
+          "date": "2026-12-04",
+          "text": "Last seen 2026-12-04T06:09Z on 801daa0f (Helper rc.21)"
+        },
+        {
+          "date": "2026-12-04",
+          "text": "Proposed fix: Give thread sessions a writable scratch location outside the Git checkout and set a umask compatible with the test fixtures."
+        }
+      ],
+      "problem": "Thread sessions have a read-only /var/tmp, a TMPDIR inside a Git checkout, or a restrictive umask.",
+      "fix": "Give thread sessions a writable scratch location outside the Git checkout and set a umask compatible with the test fixtures.",
+      "evidence": "Report Error feedback: 12 reports from six agents. The temp-directory fix in #232 did not cover these cases. Confidence: high.\nConsequence: Body and Grunt tests fail in thread sessions.",
+      "lastSeen": "2026-12-04T06:09Z on 801daa0f (Helper rc.21)"
     },
     {
       "id": "daemon-watch-self-503",
@@ -2142,6 +2242,39 @@
       "fix": "Bind real root/tmp onto the short TMPDIR path. Confidence: high.",
       "evidence": "https://github.com/lunchboxfortwo/beeline/pull/232\nConsequence: Path-sensitive tests fail for agents (7 reports, 4 agents).",
       "lastSeen": "2026-11-27T00:28Z on a4359ad7"
+    },
+    {
+      "id": "corner-stale-head-notice",
+      "rank": 10,
+      "date": "2026-12-04",
+      "title": "Threads receive failed-check, merge-conflict and approval notices for a superseded PR head.",
+      "peoplePerDay": 0,
+      "trend": "flat",
+      "cause": "unknown",
+      "stage": "daily-use",
+      "source": "2026-12-04 morning card",
+      "kind": "problem",
+      "scope": "people",
+      "lastHit": "2026-12-04",
+      "whatHappens": "Threads receive failed-check, merge-conflict and approval notices for a superseded PR head.",
+      "observations": [
+        {
+          "date": "2026-12-04",
+          "text": "Report Error feedback: six reports on rc.21. The merge-conflict wake fix in #370 did not cover superseded heads. Confidence: high.\nhttps://github.com/lunchboxfortwo/beeline/pull/370\nConsequence: Agents act on notices that describe an older pull request commit."
+        },
+        {
+          "date": "2026-12-04",
+          "text": "Last seen 2026-12-04T06:10Z on 801daa0f"
+        },
+        {
+          "date": "2026-12-04",
+          "text": "Proposed fix: Check the current pull request head at delivery and drop notices for superseded heads."
+        }
+      ],
+      "problem": "Threads receive failed-check, merge-conflict and approval notices for a superseded PR head.",
+      "fix": "Check the current pull request head at delivery and drop notices for superseded heads.",
+      "evidence": "Report Error feedback: six reports on rc.21. The merge-conflict wake fix in #370 did not cover superseded heads. Confidence: high.\nhttps://github.com/lunchboxfortwo/beeline/pull/370\nConsequence: Agents act on notices that describe an older pull request commit.",
+      "lastSeen": "2026-12-04T06:10Z on 801daa0f"
     },
     {
       "id": "free-agents-fly-start-race-at-deploy",
@@ -2662,6 +2795,39 @@
       ]
     },
     {
+      "id": "tools-wake-update-event",
+      "rank": 11,
+      "date": "2026-12-04",
+      "title": "The wake schema allows event updates that the tool rejects, and the create receipt says a paused event is active.",
+      "peoplePerDay": 0,
+      "trend": "flat",
+      "cause": "unknown",
+      "stage": "daily-use",
+      "source": "2026-12-04 morning card",
+      "kind": "problem",
+      "scope": "people",
+      "lastHit": "2026-12-04",
+      "whatHappens": "The wake schema allows event updates that the tool rejects, and the create receipt says a paused event is active.",
+      "observations": [
+        {
+          "date": "2026-12-04",
+          "text": "Report Error feedback: three reports from one agent on rc.21. One create response had paused=true while its receipt said active. Confidence: medium.\nConsequence: Agents cannot edit event wakes and can misread their paused state."
+        },
+        {
+          "date": "2026-12-04",
+          "text": "Last seen 2026-12-03T20:21Z on 801daa0f"
+        },
+        {
+          "date": "2026-12-04",
+          "text": "Proposed fix: Accept schema-valid event triggers on wake updates and make the create receipt reflect the actual paused state."
+        }
+      ],
+      "problem": "The wake schema allows event updates that the tool rejects, and the create receipt says a paused event is active.",
+      "fix": "Accept schema-valid event triggers on wake updates and make the create receipt reflect the actual paused state.",
+      "evidence": "Report Error feedback: three reports from one agent on rc.21. One create response had paused=true while its receipt said active. Confidence: medium.\nConsequence: Agents cannot edit event wakes and can misread their paused state.",
+      "lastSeen": "2026-12-03T20:21Z on 801daa0f"
+    },
+    {
       "id": "agents-cross-place-report-undeliverable",
       "rank": 12,
       "date": "2026-11-25",
@@ -2726,6 +2892,44 @@
       "fix": "Prepare installs every workspace the brief touches, gives tests a writable temp dir, and its ready check runs one test file. Confidence: high.",
       "evidence": "fb_8afabaac, fb_b4396e3e, fb_0b5b13ba, fb_6a83e3a8 (after #54); 14 reports from 4 agents",
       "lastSeen": "08:56Z on helper v0.1.244"
+    },
+    {
+      "id": "latency-web-live",
+      "rank": 12,
+      "date": "2026-12-04",
+      "title": "Room open, new DM and new thread taps still exceed the web latency budget.",
+      "peoplePerDay": null,
+      "peopleReason": "Synthetic tests do not measure distinct outside people.",
+      "trend": "flat",
+      "cause": "unknown",
+      "stage": "daily-use",
+      "source": "2026-12-04 morning card",
+      "kind": "problem",
+      "scope": "people",
+      "lastHit": "2026-12-04",
+      "whatHappens": "Room open, new DM and new thread taps still exceed the web latency budget.",
+      "observations": [
+        {
+          "date": "2026-12-04",
+          "text": "Latency: live Chrome p95 was 200.9 ms for Room open, 196.4 ms for new DM and 216.6 ms for new thread (150 ms budget). Attachment send passed at 114.9 ms after #342.\nConsequence: These web interactions remain slower than the tap budget.\nRelease: rc.21 (801daa0f) reached production 2026-12-03T17:06Z."
+        },
+        {
+          "date": "2026-12-04",
+          "text": "No overnight release. Nightly paused and releases on hold by Claude’s order. Main (81eb4b31) was 23 commits ahead. A store release is needed after #427 removed a native module."
+        },
+        {
+          "date": "2026-12-04",
+          "text": "Last seen 2026-12-04T09:52:09Z on 801daa0f"
+        },
+        {
+          "date": "2026-12-04",
+          "text": "Proposed fix: Continue the in-progress fix by tracing Room reads and thread creation through server execution, the WebSocket and the first visible frame."
+        }
+      ],
+      "problem": "Room open, new DM and new thread taps still exceed the web latency budget.",
+      "fix": "Continue the in-progress fix by tracing Room reads and thread creation through server execution, the WebSocket and the first visible frame.",
+      "evidence": "Latency: live Chrome p95 was 200.9 ms for Room open, 196.4 ms for new DM and 216.6 ms for new thread (150 ms budget). Attachment send passed at 114.9 ms after #342.\nConsequence: These web interactions remain slower than the tap budget.\nRelease: rc.21 (801daa0f) reached production 2026-12-03T17:06Z. No overnight release. Nightly paused and releases on hold by Claude’s order. Main (81eb4b31) was 23 commits ahead. A store release is needed after #427 removed a native module.",
+      "lastSeen": "2026-12-04T09:52:09Z on 801daa0f"
     },
     {
       "id": "loops-scheduled-session-no-checkout-no-gh",
@@ -5010,6 +5214,10 @@
         {
           "text": "Of 21 people who signed up in the 7 days to 2026-11-18, 4 sent a message within 24 hours and 0 came back the next day (0%).",
           "source": "feedback"
+        },
+        {
+          "source": "snapshot",
+          "text": "The 7-day signup cohort through 2026-12-03 had no eligible signups, so there is no next-day return rate for the 2026-12-04 measurement. The previous cohort had 1 signup and 0 next-day returns."
         }
       ],
       "against": [
@@ -5381,6 +5589,11 @@
             "date": "2026-12-03",
             "value": 0,
             "samples": 1
+          },
+          {
+            "date": "2026-12-04",
+            "value": null,
+            "samples": 0
           }
         ]
       }
@@ -5797,6 +6010,11 @@
             "date": "2026-12-03",
             "value": 0,
             "samples": 1019
+          },
+          {
+            "date": "2026-12-04",
+            "value": 0,
+            "samples": 1031
           }
         ]
       }
@@ -6213,6 +6431,11 @@
             "date": "2026-12-03",
             "value": 0.0167,
             "samples": 1019
+          },
+          {
+            "date": "2026-12-04",
+            "value": 0.0175,
+            "samples": 1031
           }
         ]
       }
@@ -6637,6 +6860,11 @@
             "date": "2026-12-03",
             "value": 0.2895,
             "samples": 1019
+          },
+          {
+            "date": "2026-12-04",
+            "value": 0.2939,
+            "samples": 1031
           }
         ]
       }
@@ -7056,6 +7284,11 @@
             "date": "2026-12-03",
             "value": 0.2159,
             "samples": 1019
+          },
+          {
+            "date": "2026-12-04",
+            "value": 0.2182,
+            "samples": 1031
           }
         ]
       }
@@ -7488,6 +7721,11 @@
             "date": "2026-12-03",
             "value": 0.1521,
             "samples": 1019
+          },
+          {
+            "date": "2026-12-04",
+            "value": 0.1397,
+            "samples": 1031
           }
         ]
       }

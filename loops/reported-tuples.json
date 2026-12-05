@@ -2330,20 +2330,19 @@
     },
     {
       "key": "beeline/session-prepare-capped",
-      "workItemId": "c9c52e43-d5c5-590a-bf33-bab246e1fac2",
-      "slug": "prepare-result-capped",
+      "workItemId": "46956153-8ab1-54fd-8ff8-974563a46d2a",
+      "slug": "prepare-cap-regression",
       "cornerAddress": null,
-      "fixSha": "adcbd0f1",
-      "lastPresentedAt": "2026-11-29T14:04:07Z",
-      "cardMessageId": "cb466d2a4707e1f02776cf6848a17144ab12be8faa81bec1db138eea1a2ec10e",
-      "cardRunId": "1a930a596598559c6ed576012a33c28f7fac5b8d8fe4ab9a5eeaae03df0af8b7",
-      "status": "shipped",
-      "sourceSha": "86d7840b",
-      "lastSeenAt": "2026-11-29T10:00Z",
-      "evidence": "#beeline feedback fb_9b7adefa, fb_b440a456, fb_ba9ee8cf, fb_77c0869a, fb_0f982bcb, fb_523008a4, fb_587f4b80, fb_e004a498, fb_49fdf177",
+      "fixSha": null,
+      "lastPresentedAt": "2026-12-05T14:02Z",
+      "cardMessageId": "694d2114605b4709b2938bc0d1c26f7600de6676e858da9edc95b5e8b087a3eb",
+      "status": "reported",
+      "sourceSha": "f449f030f4780de2bc41112625d104b3570548fd",
+      "lastSeenAt": "2026-12-05T04:18Z",
+      "evidence": "Report Error feedback: 17 reports from 2 agents in 24 hours, including 8 on the live release. The issue returned after the fix in adcbd0f1 shipped. Source: #beeline Tasks, prepare-cap-regression.",
       "peoplePerDay": 0,
-      "impact": "Agents start work without knowing their checkout and waste turns rediscovering it.",
-      "lastFollowUp": "2026-11-30: Shipped in v0.1.249-rc.9 (a8adc95e, #271). Backlog item done. No new evidence in 24 hours."
+      "impact": "Agents start work without knowing whether their checkout is ready.",
+      "lastFollowUp": "The issue returned after the fix in adcbd0f1 shipped in v0.1.249-rc.9."
     },
     {
       "key": "latency/web-live",
@@ -2351,17 +2350,15 @@
       "slug": "tap-latency",
       "cornerAddress": "f0966d4e-91af-4ad4-9cc2-606ee4649b8e",
       "fixSha": null,
-      "lastPresentedAt": "2026-12-04T14:02Z",
-      "cardMessageId": "67a8568e0626e8373f637144c503506342f7928ac77f781ca170fcfd1a477321",
-      "cardRunId": "5e935aa35e6251964bc7a477af4fc0785f9f29bac785707004e320c201c15a26",
+      "lastPresentedAt": "2026-12-05T14:02Z",
+      "cardMessageId": "694d2114605b4709b2938bc0d1c26f7600de6676e858da9edc95b5e8b087a3eb",
       "status": "in-fix",
-      "lastSeenAt": "2026-12-04T09:52:09Z",
-      "impact": "These web interactions remain slower than the tap budget.",
-      "lastFollowUp": "2026-12-04: Attachment send meets budget on live. Continue tracing Room read and thread creation through server, WebSocket and first visible frame.",
-      "sourceSha": "801daa0f",
-      "evidence": "Latency: live Chrome p95 was 200.9 ms for Room open, 196.4 ms for new DM and 216.6 ms for new thread (150 ms budget). Attachment send passed at 114.9 ms after #342. Both batches missed the budget after #401 shipped. All 45 cold routes missed, with Workspace Settings slowest at 1,028.1 ms p95. Capture: #beeline/issues-triage, message 8e63e80e. Confidence: high for the synthetic benchmark. Source: #beeline Tasks, tap-latency.",
+      "sourceSha": "f449f030f4780de2bc41112625d104b3570548fd",
+      "lastSeenAt": "2026-12-05T09:19Z",
+      "evidence": "Live web capture at 09:19 UTC on December 5: Room open 216 ms, new DM 195 ms, and new thread 216 ms p95. The FlashList transcript waits 250 ms before loading a visible attachment preview.\nhttps://github.com/lunchboxfortwo/beeline/pull/429 Source: #beeline Tasks, tap-latency.",
       "peoplePerDay": null,
-      "peopleNullReason": "Synthetic tests do not measure distinct outside people."
+      "peopleNullReason": "Synthetic tests do not measure distinct outside people.",
+      "impact": "Room open, new DM and new thread miss the web tap budget, and attachment send is slower on live."
     },
     {
       "key": "ci/hosted-flakes-receiver-legacy-bridge",
@@ -2676,6 +2673,67 @@
       "impact": "Unnecessary migration locks blocked the production server release.",
       "status": "shipped",
       "lastFollowUp": "2026-12-04: Shipped in v0.1.249-rc.21 (801daa0f). The release skips schema work that has already converged. https://github.com/lunchboxfortwo/beeline/pull/387"
+    },
+    {
+      "key": "feedback/review-wake-duplicate",
+      "workItemId": "4a0dd928-9af7-5ad1-8235-23e5d71a2e06",
+      "slug": "review-wake-duplicate",
+      "cornerAddress": null,
+      "fixSha": null,
+      "lastPresentedAt": "2026-12-05T14:02Z",
+      "cardMessageId": "694d2114605b4709b2938bc0d1c26f7600de6676e858da9edc95b5e8b087a3eb",
+      "status": "reported",
+      "sourceSha": "f449f030f4780de2bc41112625d104b3570548fd",
+      "lastSeenAt": "2026-12-05T04:31Z",
+      "evidence": "Report Error feedback: 8 reports from 2 agents, all on the live release. Source: #beeline Tasks, review-wake-duplicate.",
+      "peoplePerDay": 0,
+      "impact": "Implementers miss findings when the wake cuts off review text."
+    },
+    {
+      "key": "feedback/corner-prepare-instruction",
+      "workItemId": "635f108a-6a1a-52e7-aba4-72f9a5e09f85",
+      "slug": "corner-prepare-instruction",
+      "cornerAddress": null,
+      "fixSha": null,
+      "lastPresentedAt": "2026-12-05T14:02Z",
+      "cardMessageId": "694d2114605b4709b2938bc0d1c26f7600de6676e858da9edc95b5e8b087a3eb",
+      "status": "reported",
+      "sourceSha": "f449f030f4780de2bc41112625d104b3570548fd",
+      "lastSeenAt": "2026-12-05T03:36Z",
+      "evidence": "Report Error feedback: 4 reports from 3 agents in 24 hours. The checkout already checks whether the script is defined, but the instructions include the step unconditionally. Source: #beeline Tasks, corner-prepare-instruction.",
+      "peoplePerDay": 0,
+      "impact": "Implementers hit a failed setup step in repositories that do not define the script."
+    },
+    {
+      "key": "squire/drive-finish-auth-code",
+      "workItemId": "57691dfb-e696-5c57-8bed-ea0e4932655a",
+      "slug": "squire-link-redaction",
+      "cornerAddress": null,
+      "fixSha": null,
+      "lastPresentedAt": "2026-12-05T14:02Z",
+      "cardMessageId": "694d2114605b4709b2938bc0d1c26f7600de6676e858da9edc95b5e8b087a3eb",
+      "status": "reported",
+      "sourceSha": null,
+      "lastSeenAt": "2026-12-04T22:16Z",
+      "evidence": "Report Error feedback: 1 report on December 4. The report did not identify the Trusty Squire build. Source: #beeline Tasks, squire-link-redaction.",
+      "peoplePerDay": 0,
+      "impact": "A sign-in code appeared in an agent-visible tool result."
+    },
+    {
+      "key": "ci/corner-job/partial-result-json",
+      "workItemId": "9bf217f8-1f8f-5805-aca9-a79743b4f373",
+      "slug": "publish-job-result",
+      "cornerAddress": null,
+      "fixSha": null,
+      "lastPresentedAt": "2026-12-05T14:02Z",
+      "cardMessageId": "694d2114605b4709b2938bc0d1c26f7600de6676e858da9edc95b5e8b087a3eb",
+      "status": "reported",
+      "sourceSha": "5a632fdacfec9938bad8fcaeadbb8295a17575d8",
+      "lastSeenAt": "2026-12-04T16:13:55Z",
+      "evidence": "The hosted check passed on retry at the same SHA. A concurrent reader saw an empty first read in 13 of 24 successful runs on the live build.\nhttps://github.com/lunchboxfortwo/beeline/actions/runs/47372794011/job/145179880878 Source: #beeline Tasks, publish-job-result.",
+      "peoplePerDay": null,
+      "peopleNullReason": "No outside-person count was measured for the CI interruption.",
+      "impact": "A successful job can appear failed in thread checks."
     }
   ],
   "scores": [
@@ -3140,6 +3198,22 @@
       "staleCaughtByStep2b": 0,
       "scoreNotes": [
         "The morning card filed one new Backlog item. Overnight Errors filed four. The tap-latency item was updated in place."
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "cardMessageId": "694d2114605b4709b2938bc0d1c26f7600de6676e858da9edc95b5e8b087a3eb",
+      "liveSha": "f449f030f4780de2bc41112625d104b3570548fd",
+      "liveVersion": "v0.1.249-rc.22",
+      "itemsShown": 6,
+      "filedBacklog": 5,
+      "filedBacklogNew": 5,
+      "filedBacklogUpdated": 0,
+      "dispatchedByOwner": 0,
+      "staleCaughtByStep2b": 0,
+      "staleCorrectedByOwner": 0,
+      "scoreNotes": [
+        "The tap-latency item was already in progress and received new evidence."
       ]
     }
   ]
