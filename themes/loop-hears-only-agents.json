@@ -110,6 +110,10 @@
     {
       "source": "snapshot",
       "text": "The 7-day signup cohort through 2026-12-03 had no eligible signups, so there is no next-day return rate for the 2026-12-04 measurement. The previous cohort had 1 signup and 0 next-day returns."
+    },
+    {
+      "source": "snapshot",
+      "text": "The seven-day signup cohort through 2026-12-04 had one eligible signup and no next-day return (0%) for the 2026-12-05 measurement."
     }
   ],
   "against": [
@@ -486,6 +490,11 @@
         "date": "2026-12-04",
         "value": null,
         "samples": 0
+      },
+      {
+        "date": "2026-12-05",
+        "value": 0,
+        "samples": 1
       }
     ]
   }
