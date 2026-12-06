@@ -2585,33 +2585,35 @@
       "key": "feedback/review-scratch-cleanup-refused",
       "workItemId": "f37e4283-e2c6-5a04-86f8-4104be9dd8b0",
       "slug": "review-scratch-cleanup",
-      "cornerAddress": null,
+      "cornerAddress": "171b6f1e-baa2-5584-989b-779504abcf3d",
       "fixSha": null,
-      "lastPresentedAt": "2026-12-04T14:02Z",
-      "cardMessageId": "67a8568e0626e8373f637144c503506342f7928ac77f781ca170fcfd1a477321",
-      "cardRunId": "5e935aa35e6251964bc7a477af4fc0785f9f29bac785707004e320c201c15a26",
-      "status": "reported",
+      "lastPresentedAt": "2026-12-06T14:03:10Z",
+      "cardMessageId": "bd95e8e70fa05285032b58d31fa9ec2d1f40af35c0bedfdf31a64963b6249d79",
+      "cardRunId": "365a9c78a2fffa8a71ba751c709aacf828ba80fbcb401f0de0135fb089e816db",
+      "status": "shipped",
       "sourceSha": "801daa0f",
       "lastSeenAt": "2026-12-04T09:23Z",
       "evidence": "Report Error feedback: 25 reports in 24 hours, including 23 from one reviewer. Confidence is high for the pattern and medium for where to fix it. Source: #beeline Tasks, review-scratch-cleanup.",
       "peoplePerDay": 0,
-      "impact": "Review turns stall during scratch cleanup."
+      "impact": "Review turns stall during scratch cleanup.",
+      "lastFollowUp": "2026-12-06: Dropped as stale. Fixed in session-scratch-paths (171b6f1e, done). https://github.com/lunchboxfortwo/beeline/pull/437"
     },
     {
       "key": "body/session-scratch-paths",
       "workItemId": "171b6f1e-baa2-5584-989b-779504abcf3d",
       "slug": "session-scratch-paths",
-      "cornerAddress": null,
+      "cornerAddress": "171b6f1e-baa2-5584-989b-779504abcf3d",
       "fixSha": null,
-      "lastPresentedAt": "2026-12-04T14:02Z",
-      "cardMessageId": "67a8568e0626e8373f637144c503506342f7928ac77f781ca170fcfd1a477321",
-      "cardRunId": "5e935aa35e6251964bc7a477af4fc0785f9f29bac785707004e320c201c15a26",
-      "status": "reported",
+      "lastPresentedAt": "2026-12-06T14:03:10Z",
+      "cardMessageId": "bd95e8e70fa05285032b58d31fa9ec2d1f40af35c0bedfdf31a64963b6249d79",
+      "cardRunId": "365a9c78a2fffa8a71ba751c709aacf828ba80fbcb401f0de0135fb089e816db",
+      "status": "shipped",
       "sourceSha": "801daa0f",
       "lastSeenAt": "2026-12-04T06:09Z",
       "evidence": "Report Error feedback: 12 reports from six agents. The temp-directory fix in #232 did not cover these cases. Confidence: high. Source: #beeline Tasks, session-scratch-paths.",
       "peoplePerDay": 0,
-      "impact": "Body and Grunt tests fail in thread sessions."
+      "impact": "Body and Grunt tests fail in thread sessions.",
+      "lastFollowUp": "2026-12-06: The done session-scratch-paths thread also covered review-scratch-cleanup (f37e4283). https://github.com/lunchboxfortwo/beeline/pull/437"
     },
     {
       "key": "corner/stale-head-notice",
@@ -2734,6 +2736,57 @@
       "peoplePerDay": null,
       "peopleNullReason": "No outside-person count was measured for the CI interruption.",
       "impact": "A successful job can appear failed in thread checks."
+    },
+    {
+      "key": "latency/server/scheduled-claim-execution",
+      "workItemId": "25909d71-ce7c-5a5f-bc07-3d984f05ae9c",
+      "slug": "schedule-claim-read",
+      "cornerAddress": null,
+      "fixSha": null,
+      "lastPresentedAt": "2026-12-06T14:03:10Z",
+      "cardMessageId": "bd95e8e70fa05285032b58d31fa9ec2d1f40af35c0bedfdf31a64963b6249d79",
+      "cardRunId": "365a9c78a2fffa8a71ba751c709aacf828ba80fbcb401f0de0135fb089e816db",
+      "status": "reported",
+      "sourceSha": "b135019a3e468bfdc9a3e9380535831ada13eb1f",
+      "lastSeenAt": "2026-12-06T09:15:02Z",
+      "evidence": "The 24-hour scan found 40 slow executions on v0.3.0, with 1,051 ms execution p95. The indexed plan removes the expanded access scan and preserves row locking. Confidence: high.\nhttps://github.com/lunchboxfortwo/beeline/blob/b135019a3e468bfdc9a3e9380535831ada13eb1f/apps/server/src/agent-schedules.ts#L164",
+      "peoplePerDay": null,
+      "peopleNullReason": "Slow-query logs have no audience attribution.",
+      "impact": "The slow scan adds work to claiming due schedules."
+    },
+    {
+      "key": "latency/server/ios-badge-room-access-scan",
+      "workItemId": "ea99023b-a10e-5fa7-80f3-7e73cec62342",
+      "slug": "badge-access-scan",
+      "cornerAddress": null,
+      "fixSha": null,
+      "lastPresentedAt": "2026-12-06T14:03:10Z",
+      "cardMessageId": "bd95e8e70fa05285032b58d31fa9ec2d1f40af35c0bedfdf31a64963b6249d79",
+      "cardRunId": "365a9c78a2fffa8a71ba751c709aacf828ba80fbcb401f0de0135fb089e816db",
+      "status": "reported",
+      "sourceSha": "b135019a3e468bfdc9a3e9380535831ada13eb1f",
+      "lastSeenAt": "2026-12-06T04:01:18Z",
+      "evidence": "Five slow executions on v0.3.0 reached 1,240 ms execution p95. A read-only probe matched all nine current registered iOS owner/count pairs. Confidence: high.\nhttps://github.com/lunchboxfortwo/beeline/blob/b135019a3e468bfdc9a3e9380535831ada13eb1f/apps/server/src/push-outbox.ts#L139",
+      "peoplePerDay": null,
+      "peopleNullReason": "Slow-query logs have no audience attribution.",
+      "impact": "Recalculating the iOS unread badge after a read-clear can be slow."
+    },
+    {
+      "key": "latency/mobile/tap-latency",
+      "workItemId": "f0966d4e-91af-4ad4-9cc2-606ee4649b8e",
+      "slug": "tap-latency",
+      "cornerAddress": "f0966d4e-91af-4ad4-9cc2-606ee4649b8e",
+      "fixSha": null,
+      "lastPresentedAt": "2026-12-06T14:03:10Z",
+      "cardMessageId": "bd95e8e70fa05285032b58d31fa9ec2d1f40af35c0bedfdf31a64963b6249d79",
+      "cardRunId": "365a9c78a2fffa8a71ba751c709aacf828ba80fbcb401f0de0135fb089e816db",
+      "status": "in-fix",
+      "sourceSha": "b135019a3e468bfdc9a3e9380535831ada13eb1f",
+      "lastSeenAt": "2026-12-06T09:20Z",
+      "evidence": "All 45 cold routes missed their budgets and all 45 warm routes passed. Cold onboarding was slowest at 780 ms p95. In paired synthetic captures, immediate preview visibility brought Attachment Send from 330.5 to 106.1 ms p95. Confidence: high for the reproduced slowdown and preview improvement.\nhttps://github.com/lunchboxfortwo/beeline/pull/429",
+      "peoplePerDay": null,
+      "peopleNullReason": "The benchmark uses a synthetic fixture and cannot count distinct outside people.",
+      "impact": "Cold route opens miss the latency budget, and people wait for the attachment preview after sending."
     }
   ],
   "scores": [
@@ -3214,6 +3267,26 @@
       "staleCorrectedByOwner": 0,
       "scoreNotes": [
         "The tap-latency item was already in progress and received new evidence."
+      ]
+    },
+    {
+      "date": "2026-12-06",
+      "cardMessageId": "bd95e8e70fa05285032b58d31fa9ec2d1f40af35c0bedfdf31a64963b6249d79",
+      "gateRunId": "365a9c78a2fffa8a71ba751c709aacf828ba80fbcb401f0de0135fb089e816db",
+      "liveSha": "b135019a3e468bfdc9a3e9380535831ada13eb1f",
+      "liveVersion": "v0.3.0",
+      "mainSha": "aa49775f",
+      "itemsShown": 4,
+      "filedBacklog": 2,
+      "filedBacklogNew": 2,
+      "filedBacklogUpdated": 0,
+      "dispatchedByOwner": 0,
+      "staleCaughtByStep2b": 1,
+      "staleCorrectedByOwner": 0,
+      "scoreNotes": [
+        "The backlog gate was open when the card posted. Tap latency was already in progress. Review scratch cleanup was dropped because the session scratch paths thread covered it.",
+        "Overview only: server/db-pool-exhaustion-burst (Sentry BEELINE-SERVER-3V) affected 1 person at 10:54 UTC on December 5 on the older f449f030 build. No verified fix was filed.",
+        "Overview only: server/github-check-rollup-errors (Sentry BEELINE-SERVER-56) returned errors 2–4 times per day, affected 0 people, and was corrected by a later webhook. No verified fix was filed."
       ]
     }
   ]

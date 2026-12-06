@@ -1,0 +1,42 @@
+[
+  {
+    "number": 1,
+    "key": "latency/server/scheduled-claim-execution",
+    "problem": "Due schedule claims scan the expanded corner access list before the server can claim ready work.",
+    "evidence": "The 24-hour scan found 40 slow executions on v0.3.0, with 1,051 ms execution p95. The indexed plan removes the expanded access scan and preserves row locking. Confidence: high.\nhttps://github.com/lunchboxfortwo/beeline/blob/b135019a/apps/server/src/agent-schedules.ts#L164",
+    "lastSeen": "2026-12-06T09:15:02Z on b135019a",
+    "fix": "Check the creator and agent against indexed parent Room memberships and keep FOR UPDATE SKIP LOCKED and the occurrence idempotency check.",
+    "peoplePerDay": null,
+    "peopleReason": "Slow-query logs have no audience attribution."
+  },
+  {
+    "number": 2,
+    "key": "latency/server/ios-badge-room-access-scan",
+    "problem": "iOS read-clear badge counts scan the expanded access list, slowing the read that recalculates the unread badge.",
+    "evidence": "Five slow executions on v0.3.0 reached 1,240 ms execution p95. A read-only probe matched all nine current registered iOS owner/count pairs. Confidence: high.\nhttps://github.com/lunchboxfortwo/beeline/blob/b135019a/apps/server/src/push-outbox.ts#L139",
+    "lastSeen": "2026-12-06T04:01:18Z on b135019a",
+    "fix": "Count against active Room memberships and their unarchived corners. Preserve the timestamp bounds and read-clear badge delivery.",
+    "peoplePerDay": null,
+    "peopleReason": "Slow-query logs have no audience attribution."
+  },
+  {
+    "number": 3,
+    "key": "latency/mobile/tap-latency",
+    "problem": "Cold route opens miss the latency budget, and people wait for the attachment preview after sending.",
+    "evidence": "All 45 cold routes missed their budgets and all 45 warm routes passed. Cold onboarding was slowest at 780 ms p95. In paired synthetic captures, immediate preview visibility brought Attachment Send from 330.5 to 106.1 ms p95. Confidence: high for the reproduced slowdown and preview improvement.\nhttps://github.com/lunchboxfortwo/beeline/pull/429",
+    "lastSeen": "2026-12-06T09:20Z on b135019a",
+    "fix": "Trace modules loaded before the first visible content and defer one where possible. Make attachment preview visibility immediate while preserving the read observer.",
+    "peoplePerDay": null,
+    "peopleReason": "The benchmark uses a synthetic fixture and cannot count distinct outside people."
+  },
+  {
+    "number": 4,
+    "key": "body/session-scratch-paths",
+    "problem": "Review turns can stall when cleaning up scratch directories, and thread tests can fail when the scratch path or permissions are incompatible.",
+    "evidence": "The card dropped review-scratch-cleanup as stale because session-scratch-paths implemented it. The fix thread (171b6f1e) is done, and the pull request merged on December 4.\nhttps://github.com/lunchboxfortwo/beeline/pull/437",
+    "lastSeen": "2026-12-04T09:23Z on 801daa0f (Helper rc.21, review scratch cleanup)",
+    "fix": "Give each running thread or review session a writable scratch directory outside the checkout that it can clean. The card records this fix as shipped.",
+    "peoplePerDay": 0,
+    "peopleReason": "The reports concern agent tooling and identify no affected outside people."
+  }
+]

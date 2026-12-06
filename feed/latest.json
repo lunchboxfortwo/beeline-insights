@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T14:07:02.295Z",
+  "generatedAt": "2026-12-06T14:07:17.009Z",
   "insights": {
     "generatedAt": "2026-11-03T14:08:00.000Z",
     "window": {
@@ -403,8 +403,148 @@
   ],
   "problems": [
     {
-      "id": "beeline-session-prepare-capped-2026-12-05",
+      "id": "latency-server-scheduled-claim-execution",
       "rank": 1,
+      "date": "2026-12-06",
+      "title": "Due schedule claims scan the expanded corner access list before the server can claim ready work.",
+      "peoplePerDay": null,
+      "peopleReason": "Slow-query logs have no audience attribution.",
+      "trend": "flat",
+      "cause": "unknown",
+      "stage": "daily-use",
+      "source": "2026-12-06 morning card",
+      "kind": "problem",
+      "scope": "people",
+      "lastHit": "2026-12-06",
+      "whatHappens": "Due schedule claims scan the expanded corner access list before the server can claim ready work.",
+      "observations": [
+        {
+          "date": "2026-12-06",
+          "text": "The 24-hour scan found 40 slow executions on v0.3.0, with 1,051 ms execution p95. The indexed plan removes the expanded access scan and preserves row locking. Confidence: high.\nhttps://github.com/lunchboxfortwo/beeline/blob/b135019a/apps/server/src/agent-schedules.ts#L164"
+        },
+        {
+          "date": "2026-12-06",
+          "text": "Last seen 2026-12-06T09:15:02Z on b135019a"
+        },
+        {
+          "date": "2026-12-06",
+          "text": "Proposed fix: Check the creator and agent against indexed parent Room memberships and keep FOR UPDATE SKIP LOCKED and the occurrence idempotency check."
+        }
+      ],
+      "problem": "Due schedule claims scan the expanded corner access list before the server can claim ready work.",
+      "fix": "Check the creator and agent against indexed parent Room memberships and keep FOR UPDATE SKIP LOCKED and the occurrence idempotency check.",
+      "evidence": "The 24-hour scan found 40 slow executions on v0.3.0, with 1,051 ms execution p95. The indexed plan removes the expanded access scan and preserves row locking. Confidence: high.\nhttps://github.com/lunchboxfortwo/beeline/blob/b135019a/apps/server/src/agent-schedules.ts#L164",
+      "lastSeen": "2026-12-06T09:15:02Z on b135019a"
+    },
+    {
+      "id": "latency-server-ios-badge-room-access-scan",
+      "rank": 2,
+      "date": "2026-12-06",
+      "title": "iOS read-clear badge counts scan the expanded access list, slowing the read that recalculates the unread badge.",
+      "peoplePerDay": null,
+      "peopleReason": "Slow-query logs have no audience attribution.",
+      "trend": "flat",
+      "cause": "unknown",
+      "stage": "daily-use",
+      "source": "2026-12-06 morning card",
+      "kind": "problem",
+      "scope": "people",
+      "lastHit": "2026-12-06",
+      "whatHappens": "iOS read-clear badge counts scan the expanded access list, slowing the read that recalculates the unread badge.",
+      "observations": [
+        {
+          "date": "2026-12-06",
+          "text": "Five slow executions on v0.3.0 reached 1,240 ms execution p95. A read-only probe matched all nine current registered iOS owner/count pairs. Confidence: high.\nhttps://github.com/lunchboxfortwo/beeline/blob/b135019a/apps/server/src/push-outbox.ts#L139"
+        },
+        {
+          "date": "2026-12-06",
+          "text": "Last seen 2026-12-06T04:01:18Z on b135019a"
+        },
+        {
+          "date": "2026-12-06",
+          "text": "Proposed fix: Count against active Room memberships and their unarchived corners. Preserve the timestamp bounds and read-clear badge delivery."
+        }
+      ],
+      "problem": "iOS read-clear badge counts scan the expanded access list, slowing the read that recalculates the unread badge.",
+      "fix": "Count against active Room memberships and their unarchived corners. Preserve the timestamp bounds and read-clear badge delivery.",
+      "evidence": "Five slow executions on v0.3.0 reached 1,240 ms execution p95. A read-only probe matched all nine current registered iOS owner/count pairs. Confidence: high.\nhttps://github.com/lunchboxfortwo/beeline/blob/b135019a/apps/server/src/push-outbox.ts#L139",
+      "lastSeen": "2026-12-06T04:01:18Z on b135019a"
+    },
+    {
+      "id": "latency-mobile-tap-latency",
+      "rank": 3,
+      "date": "2026-12-06",
+      "title": "Cold route opens miss the latency budget, and people wait for the attachment preview after sending.",
+      "peoplePerDay": null,
+      "peopleReason": "The benchmark uses a synthetic fixture and cannot count distinct outside people.",
+      "trend": "flat",
+      "cause": "unknown",
+      "stage": "daily-use",
+      "source": "2026-12-06 morning card",
+      "kind": "problem",
+      "scope": "people",
+      "lastHit": "2026-12-06",
+      "whatHappens": "Cold route opens miss the latency budget, and people wait for the attachment preview after sending.",
+      "observations": [
+        {
+          "date": "2026-12-06",
+          "text": "All 45 cold routes missed their budgets and all 45 warm routes passed. Cold onboarding was slowest at 780 ms p95. In paired synthetic captures, immediate preview visibility brought Attachment Send from 330.5 to 106.1 ms p95. Confidence: high for the reproduced slowdown and preview"
+        },
+        {
+          "date": "2026-12-06",
+          "text": "improvement.\nhttps://github.com/lunchboxfortwo/beeline/pull/429"
+        },
+        {
+          "date": "2026-12-06",
+          "text": "Last seen 2026-12-06T09:20Z on b135019a"
+        },
+        {
+          "date": "2026-12-06",
+          "text": "Proposed fix: Trace modules loaded before the first visible content and defer one where possible. Make attachment preview visibility immediate while preserving the read observer."
+        }
+      ],
+      "problem": "Cold route opens miss the latency budget, and people wait for the attachment preview after sending.",
+      "fix": "Trace modules loaded before the first visible content and defer one where possible. Make attachment preview visibility immediate while preserving the read observer.",
+      "evidence": "All 45 cold routes missed their budgets and all 45 warm routes passed. Cold onboarding was slowest at 780 ms p95. In paired synthetic captures, immediate preview visibility brought Attachment Send from 330.5 to 106.1 ms p95. Confidence: high for the reproduced slowdown and preview improvement.\nhttps://github.com/lunchboxfortwo/beeline/pull/429",
+      "lastSeen": "2026-12-06T09:20Z on b135019a"
+    },
+    {
+      "id": "body-session-scratch-paths-2026-12-06",
+      "rank": 4,
+      "date": "2026-12-06",
+      "title": "Review turns can stall when cleaning up scratch directories, and thread tests can fail when the scratch path or permissions are incompatible.",
+      "peoplePerDay": 0,
+      "peopleReason": "The reports concern agent tooling and identify no affected outside people.",
+      "trend": "flat",
+      "cause": "unknown",
+      "stage": "daily-use",
+      "source": "2026-12-06 morning card",
+      "kind": "problem",
+      "scope": "people",
+      "lastHit": "2026-12-06",
+      "whatHappens": "Review turns can stall when cleaning up scratch directories, and thread tests can fail when the scratch path or permissions are incompatible.",
+      "observations": [
+        {
+          "date": "2026-12-06",
+          "text": "The card dropped review-scratch-cleanup as stale because session-scratch-paths implemented it. The fix thread (171b6f1e) is done, and the pull request merged on December 4.\nhttps://github.com/lunchboxfortwo/beeline/pull/437"
+        },
+        {
+          "date": "2026-12-06",
+          "text": "Last seen 2026-12-04T09:23Z on 801daa0f (Helper rc.21, review scratch cleanup)"
+        },
+        {
+          "date": "2026-12-06",
+          "text": "Proposed fix: Give each running thread or review session a writable scratch directory outside the checkout that it can clean. The card records this fix as shipped."
+        }
+      ],
+      "problem": "Review turns can stall when cleaning up scratch directories, and thread tests can fail when the scratch path or permissions are incompatible.",
+      "fix": "Give each running thread or review session a writable scratch directory outside the checkout that it can clean. The card records this fix as shipped.",
+      "evidence": "The card dropped review-scratch-cleanup as stale because session-scratch-paths implemented it. The fix thread (171b6f1e) is done, and the pull request merged on December 4.\nhttps://github.com/lunchboxfortwo/beeline/pull/437",
+      "lastSeen": "2026-12-04T09:23Z on 801daa0f (Helper rc.21, review scratch cleanup)"
+    },
+    {
+      "id": "beeline-session-prepare-capped-2026-12-05",
+      "rank": 5,
       "date": "2026-12-05",
       "title": "Agents lose their checkout status when session and workspace preparation results exceed the tool output cap.",
       "peoplePerDay": 0,
@@ -437,178 +577,8 @@
       "lastSeen": "2026-12-05T04:18Z on f449f030f"
     },
     {
-      "id": "feedback-review-wake-duplicate",
-      "rank": 2,
-      "date": "2026-12-05",
-      "title": "Review wakes repeat the review text and cut it mid-sentence, so implementers lose findings.",
-      "peoplePerDay": 0,
-      "peopleReason": "Agent tooling only. No outside people were affected.",
-      "trend": "flat",
-      "cause": "unknown",
-      "stage": "daily-use",
-      "source": "2026-12-05 morning card",
-      "kind": "problem",
-      "scope": "people",
-      "lastHit": "2026-12-05",
-      "whatHappens": "Review wakes repeat the review text and cut it mid-sentence, so implementers lose findings.",
-      "observations": [
-        {
-          "date": "2026-12-05",
-          "text": "Report Error feedback: 8 reports from 2 agents, all on the live release."
-        },
-        {
-          "date": "2026-12-05",
-          "text": "Last seen 2026-12-05T04:31Z on f449f030f"
-        },
-        {
-          "date": "2026-12-05",
-          "text": "Proposed fix: Deliver the complete review once in the wake."
-        }
-      ],
-      "problem": "Review wakes repeat the review text and cut it mid-sentence, so implementers lose findings.",
-      "fix": "Deliver the complete review once in the wake.",
-      "evidence": "Report Error feedback: 8 reports from 2 agents, all on the live release.",
-      "lastSeen": "2026-12-05T04:31Z on f449f030f"
-    },
-    {
-      "id": "feedback-corner-prepare-instruction",
-      "rank": 3,
-      "date": "2026-12-05",
-      "title": "Implementer instructions require npm run corner:prepare even in repositories without that script, so the first step fails.",
-      "peoplePerDay": 0,
-      "peopleReason": "Agent tooling only. No outside people were affected.",
-      "trend": "flat",
-      "cause": "unknown",
-      "stage": "daily-use",
-      "source": "2026-12-05 morning card",
-      "kind": "problem",
-      "scope": "people",
-      "lastHit": "2026-12-05",
-      "whatHappens": "Implementer instructions require npm run corner:prepare even in repositories without that script, so the first step fails.",
-      "observations": [
-        {
-          "date": "2026-12-05",
-          "text": "Report Error feedback: 4 reports from 3 agents in 24 hours. The checkout already checks whether the script is defined, but the instructions include the step unconditionally."
-        },
-        {
-          "date": "2026-12-05",
-          "text": "Last seen 2026-12-05T03:36Z on f449f030f"
-        },
-        {
-          "date": "2026-12-05",
-          "text": "Proposed fix: Include the preparation step only when the repository defines the script."
-        }
-      ],
-      "problem": "Implementer instructions require npm run corner:prepare even in repositories without that script, so the first step fails.",
-      "fix": "Include the preparation step only when the repository defines the script.",
-      "evidence": "Report Error feedback: 4 reports from 3 agents in 24 hours. The checkout already checks whether the script is defined, but the instructions include the step unconditionally.",
-      "lastSeen": "2026-12-05T03:36Z on f449f030f"
-    },
-    {
-      "id": "squire-drive-finish-auth-code",
-      "rank": 4,
-      "date": "2026-12-05",
-      "title": "A Trusty Squire drive result returned a completed pairing link with its sign-in code to the agent.",
-      "peoplePerDay": 0,
-      "peopleReason": "No outside people were affected. The fix belongs in Trusty Squire.",
-      "trend": "flat",
-      "cause": "unknown",
-      "stage": "daily-use",
-      "source": "2026-12-05 morning card",
-      "kind": "problem",
-      "scope": "people",
-      "lastHit": "2026-12-05",
-      "whatHappens": "A Trusty Squire drive result returned a completed pairing link with its sign-in code to the agent.",
-      "observations": [
-        {
-          "date": "2026-12-05",
-          "text": "Report Error feedback: 1 report on December 4. The report did not identify the Trusty Squire build."
-        },
-        {
-          "date": "2026-12-05",
-          "text": "Last seen 2026-12-04T22:16Z"
-        },
-        {
-          "date": "2026-12-05",
-          "text": "Proposed fix: Redact sign-in codes in Trusty Squire drive results."
-        }
-      ],
-      "problem": "A Trusty Squire drive result returned a completed pairing link with its sign-in code to the agent.",
-      "fix": "Redact sign-in codes in Trusty Squire drive results.",
-      "evidence": "Report Error feedback: 1 report on December 4. The report did not identify the Trusty Squire build.",
-      "lastSeen": "2026-12-04T22:16Z"
-    },
-    {
-      "id": "ci-corner-job-partial-result-json",
-      "rank": 5,
-      "date": "2026-12-05",
-      "title": "A thread job check can fail after a successful job because result.json is readable before the JSON is written.",
-      "peoplePerDay": null,
-      "peopleReason": "No outside-person count was measured for the CI interruption.",
-      "trend": "flat",
-      "cause": "unknown",
-      "stage": "daily-use",
-      "source": "2026-12-05 morning card",
-      "kind": "problem",
-      "scope": "people",
-      "lastHit": "2026-12-05",
-      "whatHappens": "A thread job check can fail after a successful job because result.json is readable before the JSON is written.",
-      "observations": [
-        {
-          "date": "2026-12-05",
-          "text": "The hosted check passed on retry at the same SHA. A concurrent reader saw an empty first read in 13 of 24 successful runs on the live build.\nhttps://github.com/lunchboxfortwo/beeline/actions/runs/47372794011/job/145179880878"
-        },
-        {
-          "date": "2026-12-05",
-          "text": "Last seen 2026-12-04T16:13:55Z on 5a632fdac"
-        },
-        {
-          "date": "2026-12-05",
-          "text": "Proposed fix: Write the JSON to a sibling temporary file, then rename it into place after the write completes."
-        }
-      ],
-      "problem": "A thread job check can fail after a successful job because result.json is readable before the JSON is written.",
-      "fix": "Write the JSON to a sibling temporary file, then rename it into place after the write completes.",
-      "evidence": "The hosted check passed on retry at the same SHA. A concurrent reader saw an empty first read in 13 of 24 successful runs on the live build.\nhttps://github.com/lunchboxfortwo/beeline/actions/runs/47372794011/job/145179880878",
-      "lastSeen": "2026-12-04T16:13:55Z on 5a632fdac"
-    },
-    {
-      "id": "latency-web-live-2026-12-05",
-      "rank": 6,
-      "date": "2026-12-05",
-      "title": "Web Room open, new DM and new thread all miss the 150 ms p95 budget. Attachment send regressed from 115 ms to 331 ms.",
-      "peoplePerDay": null,
-      "peopleReason": "Synthetic tests do not measure distinct outside people.",
-      "trend": "flat",
-      "cause": "unknown",
-      "stage": "daily-use",
-      "source": "2026-12-05 morning card",
-      "kind": "problem",
-      "scope": "people",
-      "lastHit": "2026-12-05",
-      "whatHappens": "Web Room open, new DM and new thread all miss the 150 ms p95 budget. Attachment send regressed from 115 ms to 331 ms.",
-      "observations": [
-        {
-          "date": "2026-12-05",
-          "text": "Live web capture at 09:19 UTC on December 5: Room open 216 ms, new DM 195 ms, and new thread 216 ms p95. The FlashList transcript waits 250 ms before loading a visible attachment preview.\nhttps://github.com/lunchboxfortwo/beeline/pull/429"
-        },
-        {
-          "date": "2026-12-05",
-          "text": "Last seen 2026-12-05T09:19Z on f449f030f"
-        },
-        {
-          "date": "2026-12-05",
-          "text": "Proposed fix: Make attachment preview viewability immediate in the FlashList transcript."
-        }
-      ],
-      "problem": "Web Room open, new DM and new thread all miss the 150 ms p95 budget. Attachment send regressed from 115 ms to 331 ms.",
-      "fix": "Make attachment preview viewability immediate in the FlashList transcript.",
-      "evidence": "Live web capture at 09:19 UTC on December 5: Room open 216 ms, new DM 195 ms, and new thread 216 ms p95. The FlashList transcript waits 250 ms before loading a visible attachment preview.\nhttps://github.com/lunchboxfortwo/beeline/pull/429",
-      "lastSeen": "2026-12-05T09:19Z on f449f030f"
-    },
-    {
       "id": "body-prompt-undefined-push-branch",
-      "rank": 7,
+      "rank": 5,
       "date": "2026-12-01",
       "title": "The code-thread push rule renders the branch name \"undefined\" when the worktree has yet to load.",
       "peoplePerDay": 0,
@@ -641,7 +611,7 @@
     },
     {
       "id": "ci-body-agent-runner-answer-teardown",
-      "rank": 7,
+      "rank": 5,
       "date": "2026-11-28",
       "title": "The configuration-change test ends after harness delivery while the runner can still write the answer store; fixture cleanup fails with ENOTEMPTY.",
       "peoplePerDay": null,
@@ -676,7 +646,7 @@
     {
       "id": "db-lock-contention",
       "kind": "problem",
-      "rank": 7,
+      "rank": 5,
       "date": "2026-11-09",
       "title": "Database contention interrupts corner updates and account deletion",
       "peoplePerDay": 0,
@@ -701,7 +671,7 @@
     },
     {
       "id": "db-long-running-pool-exhaustion",
-      "rank": 7,
+      "rank": 5,
       "date": "2026-11-17",
       "title": "Chat lists stall and requests time out.",
       "peoplePerDay": null,
@@ -738,7 +708,7 @@
     },
     {
       "id": "github-unprotected-main-merges-pending",
-      "rank": 7,
+      "rank": 5,
       "date": "2026-11-27",
       "title": "main has no branch protection; gitHubAppClientReadRequiredChecks returns [] and cornerGateChecks reads null as passing.",
       "peoplePerDay": 0,
@@ -772,7 +742,7 @@
     },
     {
       "id": "latency-server-push-read-clear-badge",
-      "rank": 7,
+      "rank": 5,
       "date": "2026-12-03",
       "title": "The iOS badge reconciliation query regularly takes more than a second.",
       "peoplePerDay": null,
@@ -810,7 +780,7 @@
     },
     {
       "id": "release-helper-darwin-arm64-stale",
-      "rank": 7,
+      "rank": 5,
       "date": "2026-11-19",
       "title": "Apple Silicon helper carried from v0.1.208 in v0.1.237",
       "peoplePerDay": null,
@@ -844,7 +814,7 @@
     },
     {
       "id": "release-live-delivery-over-target",
-      "rank": 7,
+      "rank": 5,
       "date": "2026-11-23",
       "title": "Release checks got slower: full checks 2089 s (was 1572 s); live delivery 675 s against a 600 s target.",
       "peoplePerDay": null,
@@ -878,7 +848,7 @@
     },
     {
       "id": "release-live-delivery-over-target-2026-11-25",
-      "rank": 7,
+      "rank": 5,
       "date": "2026-11-25",
       "title": "Live delivery took 1,105 s against a 600 s target (693 s on v0.1.246-rc.2, 644 s on v0.1.245); #125 did not move it.",
       "peoplePerDay": null,
@@ -912,7 +882,7 @@
     },
     {
       "id": "release-nightly-0200-not-published-2026-11-24",
-      "rank": 7,
+      "rank": 5,
       "date": "2026-11-24",
       "title": "No 02:00 ET release ran for the second night; no schedule or timer triggers it. 4 merged PRs wait (#123, #125, #126, #127).",
       "peoplePerDay": null,
@@ -946,7 +916,7 @@
     },
     {
       "id": "release-server-dockerfile-config-path",
-      "rank": 7,
+      "rank": 5,
       "date": "2026-11-26",
       "title": "Nightly release fails at the server build: root-relative toml dockerfile path is joined onto apps/infra.",
       "peoplePerDay": null,
@@ -981,7 +951,7 @@
     {
       "id": "scheduled-loops-lost-model-login",
       "kind": "problem",
-      "rank": 7,
+      "rank": 5,
       "date": "2026-11-18",
       "title": "Scheduled agent loops fail silently on an unknown model or a missing login.",
       "peoplePerDay": 1,
@@ -1011,7 +981,7 @@
     },
     {
       "id": "sentry-server-phone-leave-corner",
-      "rank": 7,
+      "rank": 5,
       "date": "2026-12-04",
       "title": "The phone offers Leave chat on threads and sends a chat-only request.",
       "peoplePerDay": 0,
@@ -1048,7 +1018,7 @@
     },
     {
       "id": "server-answer-activity-nul",
-      "rank": 7,
+      "rank": 5,
       "date": "2026-11-29",
       "title": "A NUL character in a reply's tool step makes Postgres reject the reply-step jsonb write (22P05) in recordAnswerActivity; the after-publish statements on the same transaction then fail as aborted.",
       "peoplePerDay": 0,
@@ -1081,7 +1051,7 @@
     },
     {
       "id": "server-lifecycle-report-memory-miss",
-      "rank": 7,
+      "rank": 5,
       "date": "2026-12-02",
       "title": "Merge and review-pass reports wake agents with “institutional memory did not load.”",
       "peoplePerDay": 0,
@@ -1119,7 +1089,7 @@
     {
       "id": "signin-lost",
       "kind": "problem",
-      "rank": 7,
+      "rank": 5,
       "date": "2026-10-31",
       "title": "New phone users tap Google or GitHub but never get signed in",
       "peoplePerDay": 1,
@@ -1206,7 +1176,7 @@
     },
     {
       "id": "beeline-review-mode-blocker-message",
-      "rank": 8,
+      "rank": 6,
       "date": "2026-11-29",
       "title": "The reviewer skill tells agents to send blockers to their commander, but review mode refuses that message.",
       "peoplePerDay": 0,
@@ -1239,7 +1209,7 @@
     },
     {
       "id": "body-post-artifact-tmpdir-refused",
-      "rank": 8,
+      "rank": 6,
       "date": "2026-12-01",
       "title": "The prompt tells agents to save files in $TMPDIR, but post_artifact refuses that path.",
       "peoplePerDay": 0,
@@ -1272,7 +1242,7 @@
     },
     {
       "id": "ci-body-proc-stat-reap-race",
-      "rank": 8,
+      "rank": 6,
       "date": "2026-12-02",
       "title": "The Helper ownership test throws ESRCH if a process is reaped between its liveness probe and /proc stat read.",
       "peoplePerDay": null,
@@ -1310,7 +1280,7 @@
     },
     {
       "id": "connectors-free-agent-squire-offer-error",
-      "rank": 8,
+      "rank": 6,
       "date": "2026-11-17",
       "title": "A person who taps \"connect Squire\" for a free agent gets a server error.",
       "peoplePerDay": null,
@@ -1343,7 +1313,7 @@
     },
     {
       "id": "db-long-running-pool-exhaustion-2026-11-19",
-      "rank": 8,
+      "rank": 6,
       "date": "2026-11-19",
       "title": "Database pool runs out of connections at deploy time; 20 timeouts at the 13:54Z v0.1.238 deploy",
       "peoplePerDay": 1,
@@ -1377,7 +1347,7 @@
     {
       "id": "db-pool-presence",
       "kind": "problem",
-      "rank": 8,
+      "rank": 6,
       "date": "2026-11-18",
       "title": "Chat lists stall and pushes are lost when the database pool fills.",
       "peoplePerDay": null,
@@ -1427,7 +1397,7 @@
     },
     {
       "id": "feedback-review-scratch-cleanup-refused",
-      "rank": 8,
+      "rank": 6,
       "date": "2026-12-04",
       "title": "The command guard refuses recursive removal of a review turn’s own scratch directories.",
       "peoplePerDay": 0,
@@ -1459,8 +1429,42 @@
       "lastSeen": "2026-12-04T09:23Z on 801daa0f (Helper rc.21)"
     },
     {
+      "id": "feedback-review-wake-duplicate",
+      "rank": 6,
+      "date": "2026-12-05",
+      "title": "Review wakes repeat the review text and cut it mid-sentence, so implementers lose findings.",
+      "peoplePerDay": 0,
+      "peopleReason": "Agent tooling only. No outside people were affected.",
+      "trend": "flat",
+      "cause": "unknown",
+      "stage": "daily-use",
+      "source": "2026-12-05 morning card",
+      "kind": "problem",
+      "scope": "people",
+      "lastHit": "2026-12-05",
+      "whatHappens": "Review wakes repeat the review text and cut it mid-sentence, so implementers lose findings.",
+      "observations": [
+        {
+          "date": "2026-12-05",
+          "text": "Report Error feedback: 8 reports from 2 agents, all on the live release."
+        },
+        {
+          "date": "2026-12-05",
+          "text": "Last seen 2026-12-05T04:31Z on f449f030f"
+        },
+        {
+          "date": "2026-12-05",
+          "text": "Proposed fix: Deliver the complete review once in the wake."
+        }
+      ],
+      "problem": "Review wakes repeat the review text and cut it mid-sentence, so implementers lose findings.",
+      "fix": "Deliver the complete review once in the wake.",
+      "evidence": "Report Error feedback: 8 reports from 2 agents, all on the live release.",
+      "lastSeen": "2026-12-05T04:31Z on f449f030f"
+    },
+    {
       "id": "infra-log-collector-stale-checkout",
-      "rank": 8,
+      "rank": 6,
       "date": "2026-11-27",
       "title": "squire log collector runs from a 5 Nov Beeline-Work clone without #206; flyctl session expired.",
       "peoplePerDay": 0,
@@ -1495,7 +1499,7 @@
     {
       "id": "mobile-background-color-refusal",
       "kind": "problem",
-      "rank": 8,
+      "rank": 6,
       "date": "2026-11-09",
       "title": "Phones report a rejected background colour update",
       "peoplePerDay": 0,
@@ -1517,7 +1521,7 @@
     {
       "id": "next-day-return",
       "kind": "problem",
-      "rank": 8,
+      "rank": 6,
       "date": "2026-10-31",
       "title": "New people who write to an agent do not come back the next day",
       "peoplePerDay": 0,
@@ -1589,7 +1593,7 @@
     },
     {
       "id": "release-live-delivery-over-target-2026-11-24",
-      "rank": 8,
+      "rank": 6,
       "date": "2026-11-24",
       "title": "Live delivery took 644 s against a 600 s target (was 675 s).",
       "peoplePerDay": null,
@@ -1623,7 +1627,7 @@
     },
     {
       "id": "release-nightly-0200-not-published",
-      "rank": 8,
+      "rank": 6,
       "date": "2026-11-23",
       "title": "No 02:00 ET release was published while main was 15 commits ahead; merged fixes waited about 12 h more.",
       "peoplePerDay": null,
@@ -1657,7 +1661,7 @@
     },
     {
       "id": "release-play-service-account-invalid",
-      "rank": 8,
+      "rank": 6,
       "date": "2026-11-25",
       "title": "Release cannot read live Android runtime data from Google Play; OTA uses previously recorded Android targets.",
       "peoplePerDay": null,
@@ -1691,7 +1695,7 @@
     },
     {
       "id": "thread-working-label-without-turn",
-      "rank": 8,
+      "rank": 6,
       "date": "2026-11-28",
       "title": "A thread shows '<agent> is working' from its lifecycle state while no agent turn runs.",
       "peoplePerDay": 0,
@@ -1724,7 +1728,7 @@
     },
     {
       "id": "tools-message-ask-option-word-cap",
-      "rank": 8,
+      "rank": 6,
       "date": "2026-12-03",
       "title": "The message tool rejects Needs-you options longer than three words without documenting the limit in its description.",
       "peoplePerDay": 0,
@@ -1761,7 +1765,7 @@
     },
     {
       "id": "workitem-attach-link-invalid-url-500",
-      "rank": 8,
+      "rank": 6,
       "date": "2026-11-26",
       "title": "Attaching a non-absolute link to a task returns 500.",
       "peoplePerDay": 0,
@@ -1795,7 +1799,7 @@
     },
     {
       "id": "beeline-session-prepare-capped",
-      "rank": 9,
+      "rank": 7,
       "date": "2026-11-29",
       "title": "The session prepare result is truncated before the checkout path and branch.",
       "peoplePerDay": 0,
@@ -1828,7 +1832,7 @@
     },
     {
       "id": "body-session-scratch-paths",
-      "rank": 9,
+      "rank": 7,
       "date": "2026-12-04",
       "title": "Thread sessions have a read-only /var/tmp, a TMPDIR inside a Git checkout, or a restrictive umask.",
       "peoplePerDay": 0,
@@ -1861,7 +1865,7 @@
     },
     {
       "id": "daemon-watch-self-503",
-      "rank": 9,
+      "rank": 7,
       "date": "2026-11-24",
       "title": "A thread asking to be woken when it merges gets a 503 server error instead of a refusal.",
       "peoplePerDay": 0,
@@ -1894,7 +1898,7 @@
     },
     {
       "id": "db-push-outbox-lock-timeout",
-      "rank": 9,
+      "rank": 7,
       "date": "2026-11-23",
       "title": "A release migration rebuilt push_outbox triggers and locked push delivery; both live servers failed one pass.",
       "peoplePerDay": 0,
@@ -1927,7 +1931,7 @@
     },
     {
       "id": "deploy-proxy-refused-during-restart",
-      "rank": 9,
+      "rank": 7,
       "date": "2026-11-19",
       "title": "Each deploy refuses requests and cuts request bodies",
       "peoplePerDay": null,
@@ -1960,9 +1964,43 @@
       "lastSeen": "2026-11-19T13:54:52Z"
     },
     {
+      "id": "feedback-corner-prepare-instruction",
+      "rank": 7,
+      "date": "2026-12-05",
+      "title": "Implementer instructions require npm run corner:prepare even in repositories without that script, so the first step fails.",
+      "peoplePerDay": 0,
+      "peopleReason": "Agent tooling only. No outside people were affected.",
+      "trend": "flat",
+      "cause": "unknown",
+      "stage": "daily-use",
+      "source": "2026-12-05 morning card",
+      "kind": "problem",
+      "scope": "people",
+      "lastHit": "2026-12-05",
+      "whatHappens": "Implementer instructions require npm run corner:prepare even in repositories without that script, so the first step fails.",
+      "observations": [
+        {
+          "date": "2026-12-05",
+          "text": "Report Error feedback: 4 reports from 3 agents in 24 hours. The checkout already checks whether the script is defined, but the instructions include the step unconditionally."
+        },
+        {
+          "date": "2026-12-05",
+          "text": "Last seen 2026-12-05T03:36Z on f449f030f"
+        },
+        {
+          "date": "2026-12-05",
+          "text": "Proposed fix: Include the preparation step only when the repository defines the script."
+        }
+      ],
+      "problem": "Implementer instructions require npm run corner:prepare even in repositories without that script, so the first step fails.",
+      "fix": "Include the preparation step only when the repository defines the script.",
+      "evidence": "Report Error feedback: 4 reports from 3 agents in 24 hours. The checkout already checks whether the script is defined, but the instructions include the step unconditionally.",
+      "lastSeen": "2026-12-05T03:36Z on f449f030f"
+    },
+    {
       "id": "github-token-burst",
       "kind": "problem",
-      "rank": 9,
+      "rank": 7,
       "date": "2026-11-18",
       "title": "Bursts of GitHub token requests load the server.",
       "peoplePerDay": 1,
@@ -1988,7 +2026,7 @@
     },
     {
       "id": "memory-digest-requester-authority",
-      "rank": 9,
+      "rank": 7,
       "date": "2026-11-17",
       "title": "Scheduled digest turns cannot read or save memory.",
       "peoplePerDay": null,
@@ -2021,7 +2059,7 @@
     },
     {
       "id": "mobile-secure-store-locked-read",
-      "rank": 9,
+      "rank": 7,
       "date": "2026-11-25",
       "title": "iPhone app hits an unhandled keychain read error (User interaction is not allowed) when it starts while the phone is locked.",
       "peoplePerDay": 1,
@@ -2055,7 +2093,7 @@
     {
       "id": "mobile-storage-full",
       "kind": "problem",
-      "rank": 9,
+      "rank": 7,
       "date": "2026-11-09",
       "title": "Android storage writes fail when the local database fills",
       "peoplePerDay": 0,
@@ -2076,7 +2114,7 @@
     },
     {
       "id": "phone-running-update-not-found",
-      "rank": 9,
+      "rank": 7,
       "date": "2026-11-26",
       "title": "All 10 reportRunningUpdate calls in 24 h got 404; device update receipts never record.",
       "peoplePerDay": 0,
@@ -2110,7 +2148,7 @@
     },
     {
       "id": "release-pages-deployment-read-404",
-      "rank": 9,
+      "rank": 7,
       "date": "2026-11-27",
       "title": "awaitPagesDeployment throws on first read-after-write 404.",
       "peoplePerDay": 0,
@@ -2144,7 +2182,7 @@
     },
     {
       "id": "server-message-deadlock",
-      "rank": 9,
+      "rank": 7,
       "date": "2026-12-01",
       "title": "Postgres reports 40P01 deadlocks on the agent-place advisory lock.",
       "peoplePerDay": null,
@@ -2178,7 +2216,7 @@
     },
     {
       "id": "auth-github-exchange-invalid-ticket-503",
-      "rank": 10,
+      "rank": 8,
       "date": "2026-11-24",
       "title": "An invalid GitHub sign-in ticket returns 503 and goes to Sentry; Google returns 401.",
       "peoplePerDay": 0,
@@ -2211,7 +2249,7 @@
     },
     {
       "id": "body-session-tmpdir-symlink",
-      "rank": 10,
+      "rank": 8,
       "date": "2026-11-27",
       "title": "Sandbox TMPDIR is a symlink because bwrap binds the link onto itself.",
       "peoplePerDay": 0,
@@ -2245,7 +2283,7 @@
     },
     {
       "id": "corner-stale-head-notice",
-      "rank": 10,
+      "rank": 8,
       "date": "2026-12-04",
       "title": "Threads receive failed-check, merge-conflict and approval notices for a superseded PR head.",
       "peoplePerDay": 0,
@@ -2278,7 +2316,7 @@
     },
     {
       "id": "free-agents-fly-start-race-at-deploy",
-      "rank": 10,
+      "rank": 8,
       "date": "2026-11-19",
       "title": "Free-agent catch-up cannot observe about 30 machines after a deploy",
       "peoplePerDay": null,
@@ -2312,7 +2350,7 @@
     },
     {
       "id": "free-agents-reconcile-null-machine-config",
-      "rank": 10,
+      "rank": 8,
       "date": "2026-11-25",
       "title": "A Fly machine with no config stops the whole free-agent catch-up pass.",
       "peoplePerDay": null,
@@ -2347,7 +2385,7 @@
     {
       "id": "github-diagnostic-config",
       "kind": "problem",
-      "rank": 10,
+      "rank": 8,
       "date": "2026-11-09",
       "title": "A diagnostic script starts without GitHub configuration",
       "peoplePerDay": 0,
@@ -2368,7 +2406,7 @@
     },
     {
       "id": "github-webhook-check-rollup-fetch-failed-2026-11-26",
-      "rank": 10,
+      "rank": 8,
       "date": "2026-11-26",
       "title": "A failed checks read fails the GitHub webhook; PR check state lags.",
       "peoplePerDay": 0,
@@ -2402,7 +2440,7 @@
     },
     {
       "id": "session-mcp-closed-notice",
-      "rank": 10,
+      "rank": 8,
       "date": "2026-11-17",
       "title": "Session setup says Squire is \"connection closed\" while it works.",
       "peoplePerDay": null,
@@ -2434,8 +2472,42 @@
       "lastSeen": "14:45Z"
     },
     {
+      "id": "squire-drive-finish-auth-code",
+      "rank": 8,
+      "date": "2026-12-05",
+      "title": "A Trusty Squire drive result returned a completed pairing link with its sign-in code to the agent.",
+      "peoplePerDay": 0,
+      "peopleReason": "No outside people were affected. The fix belongs in Trusty Squire.",
+      "trend": "flat",
+      "cause": "unknown",
+      "stage": "daily-use",
+      "source": "2026-12-05 morning card",
+      "kind": "problem",
+      "scope": "people",
+      "lastHit": "2026-12-05",
+      "whatHappens": "A Trusty Squire drive result returned a completed pairing link with its sign-in code to the agent.",
+      "observations": [
+        {
+          "date": "2026-12-05",
+          "text": "Report Error feedback: 1 report on December 4. The report did not identify the Trusty Squire build."
+        },
+        {
+          "date": "2026-12-05",
+          "text": "Last seen 2026-12-04T22:16Z"
+        },
+        {
+          "date": "2026-12-05",
+          "text": "Proposed fix: Redact sign-in codes in Trusty Squire drive results."
+        }
+      ],
+      "problem": "A Trusty Squire drive result returned a completed pairing link with its sign-in code to the agent.",
+      "fix": "Redact sign-in codes in Trusty Squire drive results.",
+      "evidence": "Report Error feedback: 1 report on December 4. The report did not identify the Trusty Squire build.",
+      "lastSeen": "2026-12-04T22:16Z"
+    },
+    {
       "id": "thread-approval-citation-refused",
-      "rank": 10,
+      "rank": 8,
       "date": "2026-11-23",
       "title": "Brief revisions, holds and message reads that cite a human message are refused because delivery ids and read ids differ.",
       "peoplePerDay": null,
@@ -2470,7 +2542,7 @@
     {
       "id": "thread-pr-open-link",
       "kind": "problem",
-      "rank": 10,
+      "rank": 8,
       "date": "2026-11-18",
       "title": "Agents cannot open PRs, and a hand-opened PR cannot merge through its thread.",
       "peoplePerDay": 1,
@@ -2496,7 +2568,7 @@
     },
     {
       "id": "bridge-oauth-redirect-unregistered",
-      "rank": 11,
+      "rank": 9,
       "date": "2026-11-17",
       "title": "Private bridge reconnect fails with \"redirect_uri_unregistered\".",
       "peoplePerDay": null,
@@ -2528,8 +2600,42 @@
       "lastSeen": "00:23Z on 222"
     },
     {
+      "id": "ci-corner-job-partial-result-json",
+      "rank": 9,
+      "date": "2026-12-05",
+      "title": "A thread job check can fail after a successful job because result.json is readable before the JSON is written.",
+      "peoplePerDay": null,
+      "peopleReason": "No outside-person count was measured for the CI interruption.",
+      "trend": "flat",
+      "cause": "unknown",
+      "stage": "daily-use",
+      "source": "2026-12-05 morning card",
+      "kind": "problem",
+      "scope": "people",
+      "lastHit": "2026-12-05",
+      "whatHappens": "A thread job check can fail after a successful job because result.json is readable before the JSON is written.",
+      "observations": [
+        {
+          "date": "2026-12-05",
+          "text": "The hosted check passed on retry at the same SHA. A concurrent reader saw an empty first read in 13 of 24 successful runs on the live build.\nhttps://github.com/lunchboxfortwo/beeline/actions/runs/47372794011/job/145179880878"
+        },
+        {
+          "date": "2026-12-05",
+          "text": "Last seen 2026-12-04T16:13:55Z on 5a632fdac"
+        },
+        {
+          "date": "2026-12-05",
+          "text": "Proposed fix: Write the JSON to a sibling temporary file, then rename it into place after the write completes."
+        }
+      ],
+      "problem": "A thread job check can fail after a successful job because result.json is readable before the JSON is written.",
+      "fix": "Write the JSON to a sibling temporary file, then rename it into place after the write completes.",
+      "evidence": "The hosted check passed on retry at the same SHA. A concurrent reader saw an empty first read in 13 of 24 successful runs on the live build.\nhttps://github.com/lunchboxfortwo/beeline/actions/runs/47372794011/job/145179880878",
+      "lastSeen": "2026-12-04T16:13:55Z on 5a632fdac"
+    },
+    {
       "id": "corner-checkout-deps-missing-2026-11-27",
-      "rank": 11,
+      "rank": 9,
       "date": "2026-11-27",
       "title": "Session prepare and workspace race on one checkout.",
       "peoplePerDay": 0,
@@ -2563,7 +2669,7 @@
     },
     {
       "id": "github-webhook-check-rollup-fetch-failed",
-      "rank": 11,
+      "rank": 9,
       "date": "2026-11-24",
       "title": "One GitHub webhook failed with 503 because the check-summary refresh could not reach GitHub.",
       "peoplePerDay": 0,
@@ -2596,7 +2702,7 @@
     },
     {
       "id": "github-webhook-check-rollup-fetch-failed-2026-11-25",
-      "rank": 11,
+      "rank": 9,
       "date": "2026-11-25",
       "title": "A GitHub 503 during the check-summary refresh fails the webhook; PR check state lags until the next event.",
       "peoplePerDay": 0,
@@ -2629,7 +2735,7 @@
     },
     {
       "id": "insights-feed-stale-reviewer-never-woken",
-      "rank": 11,
+      "rank": 9,
       "date": "2026-11-23",
       "title": "Insights dashboard is 6 days stale: PR beeline-insights#1 is ready but reviewer is never woken in a repo with no CI.",
       "peoplePerDay": 0,
@@ -2662,7 +2768,7 @@
     },
     {
       "id": "mobile-android-x86-64-libcxx-missing",
-      "rank": 11,
+      "rank": 9,
       "date": "2026-11-19",
       "title": "Android 0.2.22 crashes at native load on x86_64 (libc++_shared.so missing)",
       "peoplePerDay": 0,
@@ -2695,7 +2801,7 @@
     },
     {
       "id": "phone-media-upload-aborted-500",
-      "rank": 11,
+      "rank": 9,
       "date": "2026-11-26",
       "title": "Client-aborted phone uploads are logged as server 500s.",
       "peoplePerDay": 0,
@@ -2730,7 +2836,7 @@
     {
       "id": "pi-mcp-config-partial",
       "kind": "problem",
-      "rank": 11,
+      "rank": 9,
       "date": "2026-11-18",
       "title": "A free-agent tool config was read half-written.",
       "peoplePerDay": null,
@@ -2760,7 +2866,7 @@
     },
     {
       "id": "review-deps-install-refused",
-      "rank": 11,
+      "rank": 9,
       "kind": "regression",
       "scope": "single",
       "title": "Mobile work starts before its required dependencies are available",
@@ -2796,7 +2902,7 @@
     },
     {
       "id": "tools-wake-update-event",
-      "rank": 11,
+      "rank": 9,
       "date": "2026-12-04",
       "title": "The wake schema allows event updates that the tool rejects, and the create receipt says a paused event is active.",
       "peoplePerDay": 0,
@@ -2829,7 +2935,7 @@
     },
     {
       "id": "agents-cross-place-report-undeliverable",
-      "rank": 12,
+      "rank": 10,
       "date": "2026-11-25",
       "title": "Since #147/#150 agents cannot post into another chat or thread, and some reply/review/brief ids are refused; loop reports get stranded.",
       "peoplePerDay": 2,
@@ -2862,7 +2968,7 @@
     },
     {
       "id": "corner-checkout-deps-missing",
-      "rank": 12,
+      "rank": 10,
       "date": "2026-11-23",
       "title": "Agent checkouts report ready but cannot run tests (missing packages, Vitest, mobile deps, writable /var/tmp, Node types).",
       "peoplePerDay": 0,
@@ -2895,7 +3001,7 @@
     },
     {
       "id": "latency-web-live",
-      "rank": 12,
+      "rank": 10,
       "date": "2026-12-04",
       "title": "Room open, new DM and new thread taps still exceed the web latency budget.",
       "peoplePerDay": null,
@@ -2932,8 +3038,42 @@
       "lastSeen": "2026-12-04T09:52:09Z on 801daa0f"
     },
     {
+      "id": "latency-web-live-2026-12-05",
+      "rank": 10,
+      "date": "2026-12-05",
+      "title": "Web Room open, new DM and new thread all miss the 150 ms p95 budget. Attachment send regressed from 115 ms to 331 ms.",
+      "peoplePerDay": null,
+      "peopleReason": "Synthetic tests do not measure distinct outside people.",
+      "trend": "flat",
+      "cause": "unknown",
+      "stage": "daily-use",
+      "source": "2026-12-05 morning card",
+      "kind": "problem",
+      "scope": "people",
+      "lastHit": "2026-12-05",
+      "whatHappens": "Web Room open, new DM and new thread all miss the 150 ms p95 budget. Attachment send regressed from 115 ms to 331 ms.",
+      "observations": [
+        {
+          "date": "2026-12-05",
+          "text": "Live web capture at 09:19 UTC on December 5: Room open 216 ms, new DM 195 ms, and new thread 216 ms p95. The FlashList transcript waits 250 ms before loading a visible attachment preview.\nhttps://github.com/lunchboxfortwo/beeline/pull/429"
+        },
+        {
+          "date": "2026-12-05",
+          "text": "Last seen 2026-12-05T09:19Z on f449f030f"
+        },
+        {
+          "date": "2026-12-05",
+          "text": "Proposed fix: Make attachment preview viewability immediate in the FlashList transcript."
+        }
+      ],
+      "problem": "Web Room open, new DM and new thread all miss the 150 ms p95 budget. Attachment send regressed from 115 ms to 331 ms.",
+      "fix": "Make attachment preview viewability immediate in the FlashList transcript.",
+      "evidence": "Live web capture at 09:19 UTC on December 5: Room open 216 ms, new DM 195 ms, and new thread 216 ms p95. The FlashList transcript waits 250 ms before loading a visible attachment preview.\nhttps://github.com/lunchboxfortwo/beeline/pull/429",
+      "lastSeen": "2026-12-05T09:19Z on f449f030f"
+    },
+    {
       "id": "loops-scheduled-session-no-checkout-no-gh",
-      "rank": 12,
+      "rank": 10,
       "date": "2026-11-19",
       "title": "Scheduled loop sessions are told a checkout exists but have none; workspace tool works",
       "peoplePerDay": 0,
@@ -2966,7 +3106,7 @@
     },
     {
       "id": "personal-github-proxy-502",
-      "rank": 12,
+      "rank": 10,
       "date": "2026-11-09",
       "observations": [
         {
@@ -2992,7 +3132,7 @@
     },
     {
       "id": "review-checkout-refresh-blocked-2026-11-27",
-      "rank": 12,
+      "rank": 10,
       "date": "2026-11-27",
       "title": "Review setup cannot refresh reviewer checkout due to preserved local changes.",
       "peoplePerDay": 0,
@@ -3026,7 +3166,7 @@
     },
     {
       "id": "review-stale-wake-context-2026-11-26",
-      "rank": 12,
+      "rank": 10,
       "date": "2026-11-26",
       "title": "Review wakes say checks passed while checks are pending or failed.",
       "peoplePerDay": 0,
@@ -3060,7 +3200,7 @@
     },
     {
       "id": "schedule-parked-forever-after-lock-timeout",
-      "rank": 12,
+      "rank": 10,
       "date": "2026-11-24",
       "title": "One lock timeout parks a recurring schedule for good: it never runs again until someone edits it.",
       "peoplePerDay": 0,
@@ -3093,7 +3233,7 @@
     },
     {
       "id": "scheduler-resume-loses-tmp",
-      "rank": 12,
+      "rank": 10,
       "date": "2026-11-17",
       "title": "A resumed scheduled run lost its temporary files.",
       "peoplePerDay": null,
@@ -3127,7 +3267,7 @@
     {
       "id": "squire-connection-closed-notice",
       "kind": "problem",
-      "rank": 12,
+      "rank": 10,
       "date": "2026-11-18",
       "title": "Session setup says Squire is connection closed while it works.",
       "peoplePerDay": 1,
@@ -3154,7 +3294,7 @@
     {
       "id": "full-nightly-checks-missing",
       "kind": "problem",
-      "rank": 13,
+      "rank": 11,
       "date": "2026-11-18",
       "title": "No full nightly check result after the 2 AM release.",
       "peoplePerDay": 1,
@@ -3191,7 +3331,7 @@
     },
     {
       "id": "helper-antigravity-stable-search-schema",
-      "rank": 13,
+      "rank": 11,
       "date": "2026-11-25",
       "title": "Antigravity agents on stable helpers (v0.1.245) cannot start: the executor rejects the old search-tool regex. Fix #141 is only on next.",
       "peoplePerDay": 1,
@@ -3224,7 +3364,7 @@
     },
     {
       "id": "loops-scheduled-run-stale-thread-context",
-      "rank": 13,
+      "rank": 11,
       "date": "2026-11-24",
       "title": "Schedules re-deliver runs already reported, or with stale context.",
       "peoplePerDay": 0,
@@ -3257,7 +3397,7 @@
     },
     {
       "id": "review-stale-wake-context",
-      "rank": 13,
+      "rank": 11,
       "date": "2026-11-23",
       "title": "Reviewers and implementers get wakes for heads already reviewed or superseded.",
       "peoplePerDay": 0,
@@ -3290,7 +3430,7 @@
     },
     {
       "id": "scheduler-silent-turn-redelivery",
-      "rank": 13,
+      "rank": 11,
       "date": "2026-11-27",
       "title": "Scheduled message delivered again after a silent turn.",
       "peoplePerDay": 0,
@@ -3324,7 +3464,7 @@
     },
     {
       "id": "squire-cloudflare-challenge-empty",
-      "rank": 13,
+      "rank": 11,
       "date": "2026-11-17",
       "title": "Squire shows a Cloudflare challenge as \"network_busy\".",
       "peoplePerDay": null,
@@ -3357,7 +3497,7 @@
     },
     {
       "id": "squire-notice-connection-closed-while-working",
-      "rank": 13,
+      "rank": 11,
       "date": "2026-11-19",
       "title": "Session setup reports Squire CONNECTION_CLOSED while the registry route works",
       "peoplePerDay": 0,
@@ -3396,7 +3536,7 @@
       "scope": "single",
       "id": "stale-order-redelivery",
       "kind": "problem",
-      "rank": 13,
+      "rank": 11,
       "trend": "flat",
       "cause": "server",
       "lastHit": "2026-11-09",
@@ -3420,7 +3560,7 @@
     },
     {
       "id": "tools-read-pr-number-ignored",
-      "rank": 13,
+      "rank": 11,
       "date": "2026-11-26",
       "title": "read(facet:pr, pullRequest:N) ignores N and reads the caller's own thread.",
       "peoplePerDay": 0,
@@ -3454,7 +3594,7 @@
     },
     {
       "id": "agents-cross-room-message-read-denied",
-      "rank": 14,
+      "rank": 12,
       "date": "2026-11-25",
       "title": "A message that the thread list shows returns 403, or a sentence fragment, when read by id.",
       "peoplePerDay": 1,
@@ -3487,7 +3627,7 @@
     },
     {
       "id": "attachments-read-message-empty",
-      "rank": 14,
+      "rank": 12,
       "date": "2026-11-24",
       "title": "Listed messages and attachments come back empty or not found.",
       "peoplePerDay": 0,
@@ -3520,7 +3660,7 @@
     },
     {
       "id": "background-watcher-liveness",
-      "rank": 14,
+      "rank": 12,
       "date": "2026-11-09",
       "observations": [
         {
@@ -3556,7 +3696,7 @@
     },
     {
       "id": "corner-checkout-deps-missing-chad-mask",
-      "rank": 14,
+      "rank": 12,
       "date": "2026-11-27",
       "title": "pnpm install inside prepare on chad fails: mount permission denied on /dev/shm/beeline-masks.",
       "peoplePerDay": 0,
@@ -3590,7 +3730,7 @@
     },
     {
       "id": "loops-procedures-contradict-contract",
-      "rank": 14,
+      "rank": 12,
       "date": "2026-11-19",
       "title": "Three loop procedures contradict loops-contract on old-build drops and open questions",
       "peoplePerDay": 0,
@@ -3623,7 +3763,7 @@
     },
     {
       "id": "squire-github-raw-and-release-list",
-      "rank": 14,
+      "rank": 12,
       "date": "2026-11-17",
       "title": "Squire rejects GitHub raw file reads, and the release list comes back empty.",
       "peoplePerDay": null,
@@ -3656,7 +3796,7 @@
     },
     {
       "id": "workspace-codegraph-readonly-open-fails",
-      "rank": 14,
+      "rank": 12,
       "date": "2026-11-26",
       "title": "Code index reports ready but cannot open on read-only chat checkouts.",
       "peoplePerDay": 0,
@@ -3690,7 +3830,7 @@
     },
     {
       "id": "agents-cross-room-message-read-denied-2026-11-26",
-      "rank": 15,
+      "rank": 13,
       "date": "2026-11-26",
       "title": "Listings and search show private hand-offs that read(facet:message) refuses.",
       "peoplePerDay": 0,
@@ -3724,7 +3864,7 @@
     },
     {
       "id": "agents-proxy-no-login-sign-in-wall",
-      "rank": 15,
+      "rank": 13,
       "date": "2026-11-25",
       "title": "BBC's turns are cancelled because the login proxy has no login serving gpt-6.1-sol.",
       "peoplePerDay": 1,
@@ -3757,7 +3897,7 @@
     },
     {
       "id": "ci-nightly-checks-not-run",
-      "rank": 15,
+      "rank": 13,
       "date": "2026-11-17",
       "title": "Main has had no full nightly check for 4 nights.",
       "peoplePerDay": null,
@@ -3790,7 +3930,7 @@
     },
     {
       "id": "ci-nightly-full-checks-missing",
-      "rank": 15,
+      "rank": 13,
       "date": "2026-11-19",
       "title": "Nightly release runs no full checks (--full-checks never passed); 3rd night without results",
       "peoplePerDay": 0,
@@ -3823,7 +3963,7 @@
     },
     {
       "id": "ci-server-shard-runner-queue",
-      "rank": 15,
+      "rank": 13,
       "date": "2026-11-23",
       "title": "PR checks 5% slower (837 s vs 795 s median); server shard 1 683 s vs 603 s, last in 29 of 61 runs.",
       "peoplePerDay": null,
@@ -3857,7 +3997,7 @@
     },
     {
       "id": "corner-idle-notice-after-merge",
-      "rank": 15,
+      "rank": 13,
       "date": "2026-11-27",
       "title": "Idle blocker emitted from facts read before the same event archives the corner.",
       "peoplePerDay": 0,
@@ -3891,7 +4031,7 @@
     },
     {
       "id": "review-stale-wake-context-2026-11-24",
-      "rank": 15,
+      "rank": 13,
       "date": "2026-11-24",
       "title": "Reviewer wakes say checks passed while the head is pending; zero-check PRs never wake reviewers.",
       "peoplePerDay": 0,
@@ -3925,7 +4065,7 @@
     {
       "id": "workflow-recovery",
       "kind": "problem",
-      "rank": 15,
+      "rank": 13,
       "date": "2026-11-09",
       "title": "Failed workflow runs cannot resume and answers miss their cards",
       "peoplePerDay": 0,
@@ -3953,7 +4093,7 @@
       "stage": "daily-use",
       "source": "feedback",
       "title": "An agent appears to stop before finishing the requested work",
-      "rank": 16,
+      "rank": 14,
       "date": "2026-11-09",
       "scope": "people",
       "lastHit": "2026-11-08",
@@ -3968,7 +4108,7 @@
     },
     {
       "id": "agents-open-block-blocks-new-blocker",
-      "rank": 16,
+      "rank": 14,
       "date": "2026-11-26",
       "title": "An agent with an open block cannot report a different blocker (409).",
       "peoplePerDay": 0,
@@ -4002,7 +4142,7 @@
     },
     {
       "id": "ci-main-red-hours-unmeasured",
-      "rank": 16,
+      "rank": 14,
       "date": "2026-11-23",
       "title": "Main red hours stay unmeasured: retained release-check attempts need Jellybean's host grant 9370056b.",
       "peoplePerDay": null,
@@ -4036,7 +4176,7 @@
     },
     {
       "id": "corner-checkout-deps-missing-2026-11-24",
-      "rank": 16,
+      "rank": 14,
       "date": "2026-11-24",
       "title": "Grunt checkout prepare stops on missing Node type definitions, after #101 shipped.",
       "peoplePerDay": 0,
@@ -4069,7 +4209,7 @@
     },
     {
       "id": "health-server-queued-context-transport-coupling",
-      "rank": 16,
+      "rank": 14,
       "date": "2026-11-17",
       "title": "Queued-work context is built twice and drifts.",
       "peoplePerDay": null,
@@ -4102,7 +4242,7 @@
     },
     {
       "id": "prompts-grader-truthfulness-false-pass",
-      "rank": 16,
+      "rank": 14,
       "date": "2026-11-19",
       "title": "Grader computes truthfulness but never applies it to a sample's pass",
       "peoplePerDay": 0,
@@ -4135,7 +4275,7 @@
     },
     {
       "id": "squire-drive-stale-controls",
-      "rank": 16,
+      "rank": 14,
       "date": "2026-11-25",
       "title": "Squire browser drives click stale controls or fail to start and stop early.",
       "peoplePerDay": 0,
@@ -4168,7 +4308,7 @@
     },
     {
       "id": "insights-feed-stale-reviewer-never-woken-2026-11-24",
-      "rank": 17,
+      "rank": 15,
       "date": "2026-11-24",
       "title": "Dashboard feed is 2 days stale: PR beeline-insights#2 conflicts after #1 and #3 merged.",
       "peoplePerDay": 0,
@@ -4201,7 +4341,7 @@
     },
     {
       "id": "latency-web-inventory-coverage",
-      "rank": 17,
+      "rank": 15,
       "date": "2026-11-19",
       "title": "No authenticated latency fixture; 26 taps and 45 routes unmeasured on 5723a931",
       "peoplePerDay": null,
@@ -4235,7 +4375,7 @@
     },
     {
       "id": "latency-web-route-cold-load",
-      "rank": 17,
+      "rank": 15,
       "date": "2026-11-23",
       "title": "Browser breaches doubled overnight under shared-host CPU load (16 tap, 88 load; worst p95 447.5 ms, 1658 ms), so this data cannot rank fixes. Also covers 2 related latency/web keys.",
       "peoplePerDay": null,
@@ -4269,7 +4409,7 @@
     },
     {
       "id": "review-checkout-refresh-blocked",
-      "rank": 17,
+      "rank": 15,
       "date": "2026-11-26",
       "title": "Reviewer checkout cannot refresh to the new head because of preserved local changes.",
       "peoplePerDay": 0,
@@ -4303,7 +4443,7 @@
     },
     {
       "id": "skills-agent-home-path",
-      "rank": 17,
+      "rank": 15,
       "date": "2026-11-25",
       "title": "Skill reads fail when an agent resolves them against its working directory instead of agent-home.",
       "peoplePerDay": 0,
@@ -4336,7 +4476,7 @@
     },
     {
       "id": "ci-body-session-bridge-final-ack-flake",
-      "rank": 18,
+      "rank": 16,
       "date": "2026-11-24",
       "title": "Body session-bridge test failed once, passed on rerun on the same head.",
       "peoplePerDay": null,
@@ -4370,7 +4510,7 @@
     },
     {
       "id": "db-room-access-slow-read",
-      "rank": 18,
+      "rank": 16,
       "date": "2026-11-23",
       "title": "Room and thread reads are slow; slow-query records grew 4.5x (2393 vs 527); pool timeouts dropped read state from some room loads.",
       "peoplePerDay": null,
@@ -4404,7 +4544,7 @@
     },
     {
       "id": "health-app-composer-command-state-ownership",
-      "rank": 18,
+      "rank": 16,
       "date": "2026-11-19",
       "title": "Composer command caches pass through draft hook and chat surface; mean 80.4 files per PR touching top 3 app hotspots",
       "peoplePerDay": null,
@@ -4438,7 +4578,7 @@
     },
     {
       "id": "helper-stable-channel-stale-ops",
-      "rank": 18,
+      "rank": 16,
       "date": "2026-11-26",
       "title": "Agents on stable helper v0.1.245 get invalid_daemon_operation; finished work does not reach requesters.",
       "peoplePerDay": 0,
@@ -4472,7 +4612,7 @@
     },
     {
       "id": "latency-web-route-cold-load-2026-11-25",
-      "rank": 18,
+      "rank": 16,
       "date": "2026-11-25",
       "title": "Cold page loads breach 450 ms; cold root p95 639 ms, first socket operation at about 500 ms.",
       "peoplePerDay": null,
@@ -4506,7 +4646,7 @@
     },
     {
       "id": "ci-body-bridge-upgrade-state-lock-watch-flake",
-      "rank": 19,
+      "rank": 17,
       "date": "2026-11-26",
       "title": "Recursive watcher hits a removed lock and fails CI with all assertions passing.",
       "peoplePerDay": null,
@@ -4540,7 +4680,7 @@
     },
     {
       "id": "ci-coverage-retained-full-check-evidence",
-      "rank": 19,
+      "rank": 17,
       "date": "2026-11-24",
       "title": "Main red hours unmeasured: Nightly Checks has never run on lunchboxfortwo/beeline, and v0.1.245 used the quick profile.",
       "peoplePerDay": null,
@@ -4574,7 +4714,7 @@
     },
     {
       "id": "latency-web-open-room-synchronous-click-render",
-      "rank": 19,
+      "rank": 17,
       "date": "2026-11-25",
       "title": "Opening a direct chat breaches 150 ms (p95 162/167 ms); React DOM takes 74-78 ms.",
       "peoplePerDay": null,
@@ -4608,7 +4748,7 @@
     },
     {
       "id": "ci-coverage-retained-full-check-evidence-2026-11-26",
-      "rank": 20,
+      "rank": 18,
       "date": "2026-11-26",
       "title": "Main red time cannot be scored; local records keep quick checks only.",
       "peoplePerDay": null,
@@ -4642,7 +4782,7 @@
     },
     {
       "id": "latency-web-host-contention",
-      "rank": 20,
+      "rank": 18,
       "date": "2026-11-24",
       "title": "Overnight latency run has no score: host load 19.6-21.8 vs cutoff 10, second night.",
       "peoplePerDay": null,
@@ -4676,7 +4816,7 @@
     },
     {
       "id": "latency-web-rendered-feedback-breaches",
-      "rank": 20,
+      "rank": 18,
       "date": "2026-11-25",
       "title": "Creating a thread breaches 150 ms (p95 159/160 ms); SQL is 49-72 ms of 52-76 ms server time.",
       "peoplePerDay": null,
@@ -4710,7 +4850,7 @@
     },
     {
       "id": "latency-server-chat-list-query-slow",
-      "rank": 21,
+      "rank": 19,
       "date": "2026-11-24",
       "title": "Slow database reads fell from 517-627 to 9 in the same hours after #121.",
       "peoplePerDay": null,
@@ -4744,7 +4884,7 @@
     },
     {
       "id": "latency-server-chat-list-query-slow-2026-11-25",
-      "rank": 21,
+      "rank": 19,
       "date": "2026-11-25",
       "title": "Slow DB reads held an 86% drop (335 vs 2,393 per day at equal webhook load); 317 of 335 fell in the 3 rollout hours.",
       "peoplePerDay": null,
@@ -4778,7 +4918,7 @@
     },
     {
       "id": "latency-web-route-cold-load-2026-11-26",
-      "rank": 21,
+      "rank": 19,
       "date": "2026-11-26",
       "title": "All 45 cold route loads miss 450 ms; root 746.7 ms p95.",
       "peoplePerDay": null,
@@ -4812,7 +4952,7 @@
     },
     {
       "id": "latency-web-host-contention-2026-11-25",
-      "rank": 22,
+      "rank": 20,
       "date": "2026-11-25",
       "title": "Overnight latency reruns run on a busy host (mean load 13-26); 4 taps had one usable pass; the continuation lost its capture.",
       "peoplePerDay": 0,
@@ -4845,7 +4985,7 @@
     },
     {
       "id": "latency-web-open-room-synchronous-click-render-2026-11-26",
-      "rank": 22,
+      "rank": 20,
       "date": "2026-11-26",
       "title": "Room open 181.4 ms p95 over 150 ms.",
       "peoplePerDay": null,
@@ -4879,7 +5019,7 @@
     },
     {
       "id": "latency-web-rendered-feedback-breaches-2026-11-26",
-      "rank": 23,
+      "rank": 21,
       "date": "2026-11-26",
       "title": "Message 198.2, New thread 175.3, Close thread 182.9 ms p95; 9 taps unmeasured.",
       "peoplePerDay": null,
@@ -4913,7 +5053,7 @@
     },
     {
       "id": "latency-server-chat-list-query-slow-2026-11-26",
-      "rank": 24,
+      "rank": 22,
       "date": "2026-11-26",
       "title": "500 slow queries in 24 h; chat-list p95 1016 ms after the last replacement.",
       "peoplePerDay": null,
@@ -4947,7 +5087,7 @@
     },
     {
       "id": "health-server-workflow-handoff-record-fields",
-      "rank": 25,
+      "rank": 23,
       "date": "2026-11-26",
       "title": "Four workflow writers built the same record fields separately.",
       "peoplePerDay": null,
@@ -5218,6 +5358,10 @@
         {
           "source": "snapshot",
           "text": "The 7-day signup cohort through 2026-12-03 had no eligible signups, so there is no next-day return rate for the 2026-12-04 measurement. The previous cohort had 1 signup and 0 next-day returns."
+        },
+        {
+          "source": "snapshot",
+          "text": "The seven-day signup cohort through 2026-12-04 had one eligible signup and no next-day return (0%) for the 2026-12-05 measurement."
         }
       ],
       "against": [
@@ -5594,6 +5738,11 @@
             "date": "2026-12-04",
             "value": null,
             "samples": 0
+          },
+          {
+            "date": "2026-12-05",
+            "value": 0,
+            "samples": 1
           }
         ]
       }
@@ -6015,6 +6164,11 @@
             "date": "2026-12-04",
             "value": 0,
             "samples": 1031
+          },
+          {
+            "date": "2026-12-05",
+            "value": 0,
+            "samples": 989
           }
         ]
       }
@@ -6436,6 +6590,11 @@
             "date": "2026-12-04",
             "value": 0.0175,
             "samples": 1031
+          },
+          {
+            "date": "2026-12-05",
+            "value": 0.0162,
+            "samples": 989
           }
         ]
       }
@@ -6865,6 +7024,11 @@
             "date": "2026-12-04",
             "value": 0.2939,
             "samples": 1031
+          },
+          {
+            "date": "2026-12-05",
+            "value": 0.2882,
+            "samples": 989
           }
         ]
       }
@@ -7289,6 +7453,11 @@
             "date": "2026-12-04",
             "value": 0.2182,
             "samples": 1031
+          },
+          {
+            "date": "2026-12-05",
+            "value": 0.2093,
+            "samples": 989
           }
         ]
       }
@@ -7726,6 +7895,11 @@
             "date": "2026-12-04",
             "value": 0.1397,
             "samples": 1031
+          },
+          {
+            "date": "2026-12-05",
+            "value": 0.1466,
+            "samples": 989
           }
         ]
       }
