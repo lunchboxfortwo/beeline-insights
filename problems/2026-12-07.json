@@ -1,0 +1,82 @@
+[
+  {
+    "number": 1,
+    "key": "ops/log-collector-auth",
+    "problem": "Fly rejected the server log collector token, leaving the production log scan blind after midnight Eastern.",
+    "evidence": "The collector exited with 77/NOPERM. RestartPreventExitStatus keeps it down after that exit. The card reports it was still down at 14:10 UTC (high confidence).\n#beeline overnight error report (Dec 7)",
+    "lastSeen": "2026-12-07T04:59:52Z on live server 8a706e8f",
+    "fix": "Have the owner rotate the Fly token, restart the server log collector, and alert on authentication exits.",
+    "peoplePerDay": 0,
+    "peopleReason": "Monitoring gap with no identified direct impact on outside people."
+  },
+  {
+    "number": 2,
+    "key": "logs/collector/free-agents-stalled",
+    "problem": "Free-agent production logs stopped reaching squire, so the log scan cannot detect free-agent failures.",
+    "evidence": "The last line was a machine start. Later Fly machine updates produced no collected lines. The card carries the outage forward (high confidence that collection is stalled).\n#beeline morning card (Dec 7)",
+    "lastSeen": "2026-12-03T01:39:29Z (last collected line, Dec 2 at 8:39 PM Eastern). Stall confirmed on v0.3.1-rc.2 and carried on today's card.",
+    "fix": "Check and restart the free-agent collector. Verify a line arrives on the next machine start. Have the collector log an error or exit when its stream ends.",
+    "peoplePerDay": 0,
+    "peopleReason": "Monitoring gap with no identified direct impact on outside people."
+  },
+  {
+    "number": 3,
+    "key": "review/check-conclusion-misreported",
+    "problem": "Review handoffs show skipped checks as passed and cancelled checks as pending, giving reviewers the wrong status for pull requests.",
+    "evidence": "Seven agent reports describe incorrect or incomplete check status. The newest was at 19:57 UTC on Dec 6 (medium confidence).\n#beeline morning card (Dec 7)",
+    "lastSeen": "2026-12-06 19:57 UTC (latest agent report). Live server at card time was 8a706e8f.",
+    "fix": "Preserve the GitHub check conclusion in review handoffs and display skipped and cancelled explicitly.",
+    "peoplePerDay": 0,
+    "peopleReason": "Agent reports identified no affected outside people."
+  },
+  {
+    "number": 4,
+    "key": "agents/session-details-output-cap",
+    "problem": "Session details and prepare responses overflow the tool output cap, so reviewers can lose checkout context.",
+    "evidence": "Ten agent reports describe capped responses. The task identifies unrelated workspace grants as extra payload (medium confidence).\n#beeline morning card (Dec 7)",
+    "lastSeen": "2026-12-06 23:02 UTC (latest agent report). Live server at card time was 8a706e8f.",
+    "fix": "Drop unrelated workspace grants from session details and prepare responses.",
+    "peoplePerDay": 0,
+    "peopleReason": "Agent reports identified no affected outside people."
+  },
+  {
+    "number": 5,
+    "key": "latency/web/attachment-preview-viewability",
+    "problem": "After sending an attachment on the web, users wait for the preview to appear.",
+    "evidence": "Deployed Attachment Send took 346.7 ms p95. Immediate preview visibility brought the matched test to 114.2 ms p95, within the 150 ms budget (high confidence).\nhttps://github.com/lunchboxfortwo/beeline/blob/3721e21e/apps/mobile/sources/buzz/room-send-list.tsx#L177",
+    "lastSeen": "2026-12-07T09:28:41Z on deployed web source 3721e21e with live server 8a706e8f",
+    "fix": "Observe visible attachment rows immediately. Preserve read-marker and unread-badge timing, and verify that offscreen and keyboard-clipped previews stay hidden.",
+    "peoplePerDay": null,
+    "peopleReason": "The paired benchmark uses a synthetic fixture and cannot count distinct outside people."
+  },
+  {
+    "number": 6,
+    "key": "latency/server/scheduled-claim-execution",
+    "problem": "Due schedule claims scan the expanded corner access list before the server can claim ready work.",
+    "evidence": "The 24-hour scan found 40 slow executions on v0.3.0, with 1,051 ms execution p95. The indexed plan removes the expanded access scan and preserves row locking. Confidence: high.\nhttps://github.com/lunchboxfortwo/beeline/blob/b135019a/apps/server/src/agent-schedules.ts#L164\nThe morning card dropped this item after its fix shipped in v0.3.1.\n#beeline morning card (Dec 7)",
+    "lastSeen": "2026-12-06T09:15:02Z on b135019a",
+    "fix": "Shipped in v0.3.1. Due schedule claims use indexed parent Room membership and retain row locking and the occurrence idempotency check.",
+    "peoplePerDay": null,
+    "peopleReason": "Slow-query logs have no audience attribution."
+  },
+  {
+    "number": 7,
+    "key": "latency/server/ios-badge-room-access-scan",
+    "problem": "iOS read-clear badge counts scan the expanded access list, slowing the read that recalculates the unread badge.",
+    "evidence": "Five slow executions on v0.3.0 reached 1,240 ms execution p95. A read-only probe matched all nine current registered iOS owner/count pairs. Confidence: high.\nhttps://github.com/lunchboxfortwo/beeline/blob/b135019a/apps/server/src/push-outbox.ts#L139\nThe morning card dropped this item after its fix shipped in v0.3.1.\n#beeline morning card (Dec 7)",
+    "lastSeen": "2026-12-06T04:01:18Z on b135019a",
+    "fix": "Shipped in v0.3.1. Read-clear badge counts use active Room memberships and their unarchived corners while preserving timestamp bounds.",
+    "peoplePerDay": null,
+    "peopleReason": "Slow-query logs have no audience attribution."
+  },
+  {
+    "number": 8,
+    "key": "feedback/review-scratch-cleanup-refused",
+    "problem": "Review turns could stall when the command guard refused to remove review scratch directories.",
+    "evidence": "The card dropped review-scratch-cleanup as stale because session-scratch-paths implemented it. The fix thread (171b6f1e) is done, and the pull request merged on December 4.\nhttps://github.com/lunchboxfortwo/beeline/pull/437\nThe fix shipped through session-scratch-paths. The card reports that closing the stale Backlog row returned HTTP 403.\nhttps://github.com/lunchboxfortwo/beeline/pull/437",
+    "lastSeen": "2026-12-04T09:23Z on 801daa0f (Helper rc.21, review scratch cleanup)",
+    "fix": "Shipped through session-scratch-paths. Give each review session its own writable scratch directory outside the checkout.",
+    "peoplePerDay": 0,
+    "peopleReason": "The reports concern agent tooling and identify no affected outside people."
+  }
+]
