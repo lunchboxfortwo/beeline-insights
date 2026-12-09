@@ -3012,6 +3012,32 @@
       "lastSeenAt": "2026-12-08T04:06:00Z",
       "evidence": "The morning card records the fix as merged on main and awaiting release.\nhttps://github.com/lunchboxfortwo/beeline/pull/520\n#beeline/885c7d0e5957e73ea768bbba8da01c3b10b01392ebb4c0c53bf8a84ef249ec21",
       "impact": "A stale turn ID could cause hosted agents’ tool calls, including attachment reads, to be refused."
+    },
+    {
+      "key": "turn/stalled-after-last-tool",
+      "workItemId": "cb747033-f794-5687-ba18-a67563ad3737",
+      "slug": "stalled-turn-cause",
+      "lastPresentedAt": "2026-12-09T14:01:41Z",
+      "cardMessageId": "885c7d0e5957e73ea768bbba8da01c3b10b01392ebb4c0c53bf8a84ef249ec21",
+      "cardRunId": "22c6d9fc6933ff3984bd50e60562d1c5c92b5fe031291ebc136bf6a18ebdb188",
+      "status": "in-fix",
+      "cornerAddress": "cb747033-f794-5687-ba18-a67563ad3737",
+      "fixSha": null,
+      "evidence": "The morning card lists the existing investigation in progress. Its work item records a turn that stayed silent for more than two hours before the person stopped it.\nhttps://github.com/lunchboxfortwo/beeline/pull/505\n#beeline/885c7d0e5957e73ea768bbba8da01c3b10b01392ebb4c0c53bf8a84ef249ec21",
+      "impact": "An agent turn can stay open after its last tool call without replying or delivering its work."
+    },
+    {
+      "key": "grants/always-covers-edits",
+      "workItemId": "f56ce498-0ef8-4531-bc8c-73e83b2e8317",
+      "slug": "always-covers-edits",
+      "lastPresentedAt": "2026-12-09T14:01:41Z",
+      "cardMessageId": "885c7d0e5957e73ea768bbba8da01c3b10b01392ebb4c0c53bf8a84ef249ec21",
+      "cardRunId": "22c6d9fc6933ff3984bd50e60562d1c5c92b5fe031291ebc136bf6a18ebdb188",
+      "status": "in-fix",
+      "cornerAddress": "f56ce498-0ef8-4531-bc8c-73e83b2e8317",
+      "fixSha": null,
+      "evidence": "The morning card lists the existing command approval change in progress. It extends Always on a verified paired machine to later commands and edited scripts for the same requester until revoked.\nhttps://github.com/lunchboxfortwo/beeline/pull/526\n#beeline/885c7d0e5957e73ea768bbba8da01c3b10b01392ebb4c0c53bf8a84ef249ec21",
+      "impact": "People can be asked to approve an edited script again after granting a standing approval."
     }
   ],
   "scores": [
@@ -3542,7 +3568,7 @@
       "liveVersion": "v0.3.3-rc.1",
       "mainSha": "2d425320",
       "window": "2026-12-08T10:00Z to 2026-12-09T10:00Z",
-      "itemsShown": 4,
+      "itemsShown": 2,
       "filedBacklog": 2,
       "filedBacklogNew": 2,
       "filedBacklogUpdated": 0,
@@ -3551,6 +3577,7 @@
       "staleCorrectedByOwner": 0,
       "scoreNotes": [
         "The two new Backlog rows were trace-backfill-timeout and review-sandbox-setup. The gate was open and no fixes had started from this card.",
+        "The card listed stalled-turn-cause and always-covers-edits as already in progress.",
         "At card time main was 28 commits ahead of live. Attachment preview and profile reads had merged fixes awaiting release.",
         "Four other fixes were waiting for release: check-failure wakes, brief host paths, workflow handoff attachments and stale turn IDs.",
         "Overview observations: one Sentry check rollup error with no people affected, cold route misses (46 of 46), and median PR check time up 36.5% from longer runner waits."
