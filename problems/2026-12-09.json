@@ -1,0 +1,42 @@
+[
+  {
+    "number": 1,
+    "key": "release/migrate-statement-timeout",
+    "problem": "The nightly database migration times out, leaving 28 merged commits waiting for the first release since December 7.",
+    "evidence": "Three release attempts failed with PostgreSQL 57014 (issues #507, #524 and #527). The read-only production reproduction found that joining by room_id reruns the mention regex on about 784 traces per batch row. A batch took 9.4 s against a 2 s limit (high confidence).\nhttps://github.com/lunchboxfortwo/beeline/actions/runs/48248500207\nhttps://github.com/lunchboxfortwo/beeline/issues/527",
+    "lastSeen": "2026-12-09T07:36:11Z on release candidate 4d78c05f. Earlier failures on December 8 at 07:52 and 23:49 UTC.",
+    "fix": "Join each turn-trace backfill batch row to agent_turn_traces on the full row key.",
+    "peoplePerDay": 0,
+    "peopleReason": "No direct outside impact was counted. The blocked release delays all pending fixes."
+  },
+  {
+    "number": 2,
+    "key": "feedback/review-workspace-setup",
+    "problem": "Reviewers lose time preparing the workspace before they can verify the assigned pull request head.",
+    "evidence": "Six reports from one reviewer agent cover the broker socket path (twice), dependencies on a separate mount, a read-only PostgreSQL socket directory, prompt audit before installs, and short package names passed to npm (medium confidence).\n#beeline overnight report (Dec 9, ¶ruby-31185)",
+    "lastSeen": "2026-12-09T03:03Z on live server 8a706e8f. Reports began on December 8 at 15:25 UTC.",
+    "fix": "Prepare review workspaces with the broker socket, dependency mount and writable PostgreSQL socket directory. Use full npm package names and run the prompt audit after installation and build.",
+    "peoplePerDay": 0,
+    "peopleReason": "The reports came from a reviewer agent and identified no affected outside people."
+  },
+  {
+    "number": 3,
+    "key": "latency/web/attachment-preview-viewability",
+    "problem": "After sending an attachment on the web, people wait for the preview to appear.",
+    "evidence": "Attachment Send on the deployed web build took 364.6 ms p95 against a 150 ms budget. Independent fixed batches reached 144.9 and 139.5 ms p95. The fix merged as 41a521f2 and awaits release.\n#beeline/issues-triage latency handoff (Dec 9)\nhttps://github.com/lunchboxfortwo/beeline/pull/502",
+    "lastSeen": "2026-12-09T09:25:35Z on deployed web v0.3.2 (3721e21e), with live server 8a706e8f.",
+    "fix": "Release the merged change that observes visible attachment rows immediately while preserving read-marker and unread-badge timing.",
+    "peoplePerDay": null,
+    "peopleReason": "The paired benchmark uses a synthetic fixture and cannot count distinct outside people."
+  },
+  {
+    "number": 4,
+    "key": "codebase/profile-reads",
+    "problem": "Separate agent profile request paths make loading, refresh and cancellation harder to keep in sync.",
+    "evidence": "One hook now handles profile loading, live refresh and cancellation. The change removed 104 production lines and merged as 2d425320. The provider scan is at its target (0 sites).\nhttps://github.com/lunchboxfortwo/beeline/pull/528",
+    "lastSeen": "2026-12-09T08:51Z (merge on main 2d425320). The fix awaits release.",
+    "fix": "Release the shared profile hook merged in PR #528.",
+    "peoplePerDay": null,
+    "peopleReason": "The codebase scan counts call sites and does not measure affected people."
+  }
+]
