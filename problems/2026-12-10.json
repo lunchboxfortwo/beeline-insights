@@ -1,0 +1,12 @@
+[
+  {
+    "number": 1,
+    "key": "body/skills-refresh-enotempty",
+    "problem": "Agent setup can fail or need a retry when simultaneous workspace and session setup refresh the same skills folder.",
+    "evidence": "Agent feedback recorded 13 reports from 4 agents from November 27 at 00:27 UTC to December 9 at 20:40 UTC. In apps/body/src/agent-home.ts at dd6f0041, prepareRoomAgentCredentials calls provisionAgentSkills outside agentHomeProvisionQueues, so concurrent removal and creation can race (high confidence).\n#beeline morning card (Dec 10, ¶ruby-31289)",
+    "lastSeen": "2026-12-09T20:40Z (latest feedback). Cause checked against dd6f0041.",
+    "fix": "Run provisionAgentSkills on the same per-home agentHomeProvisionQueues chain as the other setup path. Verify that two concurrent setups for one home both succeed.",
+    "peoplePerDay": 0,
+    "peopleReason": "The feedback identified only agent setup failures and no affected outside people."
+  }
+]
