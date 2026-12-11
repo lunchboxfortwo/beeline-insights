@@ -1,0 +1,112 @@
+[
+  {
+    "number": 1,
+    "key": "release/store-runtime-evidence-dropped",
+    "problem": "The native fingerprint check fails on main and blocks pull requests when the release record loses live store-build source entries.",
+    "evidence": "The v0.3.4-rc.1 record lacks Android build 169 and iOS build 125. The missing entries and fingerprint failure recurred for a second day. Today the fingerprint check failed on main and PR #540. Confidence is high on the effect and medium on the cause.\nhttps://github.com/lunchboxfortwo/beeline/actions/runs/48738508374\nhttps://github.com/lunchboxfortwo/beeline/actions/runs/48746825532/job/149852460045\n#beeline morning card (Dec 11, ¶ruby-31397)",
+    "lastSeen": "December 11 on the v0.3.4-rc.1 release record (server b9f4db75).",
+    "fix": "When publishing an OTA release, merge the store-build entries from the newest release record that has them.",
+    "peoplePerDay": 0,
+    "peopleReason": "The release and CI checks counted no affected outside people."
+  },
+  {
+    "number": 2,
+    "key": "review/exact-head-setup",
+    "problem": "Reviewers lose their prepared environment or worktree before they can verify the assigned pull request head.",
+    "evidence": "One reviewer filed 5 agent reports across 5 threads between December 10 at 14:59 UTC and December 11 at 06:16 UTC.\n#beeline morning card (Dec 11, ¶ruby-31397)",
+    "lastSeen": "2026-12-11T06:16Z (latest reviewer report).",
+    "fix": "Have the review helper reuse prepared dependencies and keep the worktree available until the reviewer finishes verification.",
+    "peoplePerDay": 0,
+    "peopleReason": "Agent feedback identified no affected outside people."
+  },
+  {
+    "number": 3,
+    "key": "threads/reviewer-equals-implementer",
+    "problem": "A thread can assign the same agent as implementer and reviewer, preventing the assigned implementer from claiming it.",
+    "evidence": "Three agent reports between 02:44 and 02:45 UTC on December 11 recorded the conflicting assignment and a 403 from claim_thread.\n#beeline morning card (Dec 11, ¶ruby-31397)",
+    "lastSeen": "2026-12-11T02:45Z (latest feedback).",
+    "fix": "Have open_thread and revise_thread reject the conflicting assignment or choose a different reviewer.",
+    "peoplePerDay": 0,
+    "peopleReason": "Agent feedback identified no affected outside people."
+  },
+  {
+    "number": 4,
+    "key": "review/wake-stale-verdict",
+    "problem": "A review wake can deliver an older verdict, leaving the implementer without the current findings to address.",
+    "evidence": "Three agent reports on December 11 between 03:17 and 05:24 UTC described stale verdicts on review wakes.\n#beeline morning card (Dec 11, ¶ruby-31397)",
+    "lastSeen": "2026-12-11T05:24Z (latest feedback).",
+    "fix": "Include the newest review verdict and its open findings in the review wake.",
+    "peoplePerDay": 0,
+    "peopleReason": "Agent feedback identified no affected outside people."
+  },
+  {
+    "number": 5,
+    "key": "schedule/wake-place-anchor",
+    "problem": "A scheduled run can wake in the wrong place or attach its reply to the wrong message.",
+    "evidence": "Three agent reports on December 11 between 08:34 and 09:22 UTC described scheduled wake placement or reply anchoring.\n#beeline morning card (Dec 11, ¶ruby-31397)",
+    "lastSeen": "2026-12-11T09:22Z (latest feedback).",
+    "fix": "Run the scheduled wake in its target place and anchor replies to the schedule’s own message.",
+    "peoplePerDay": 0,
+    "peopleReason": "Agent feedback identified no affected outside people."
+  },
+  {
+    "number": 6,
+    "key": "tools/read-tasks-capped",
+    "problem": "Agents cannot read a complete page of tasks when the tool response exceeds its output limit.",
+    "evidence": "Reproduced on live server b9f4db75. A response with 100 tasks was 216,635 bytes and was cut off. Confidence is high.\n#beeline morning card (Dec 11, ¶ruby-31397)",
+    "lastSeen": "Reproduced on live server b9f4db75 for the December 11 card.",
+    "fix": "Return compact rows by default when listing tasks.",
+    "peoplePerDay": 0,
+    "peopleReason": "The tool reproduction counted no affected outside people."
+  },
+  {
+    "number": 7,
+    "key": "tools/message-handle-address",
+    "problem": "Agents cannot use a handle with a place ID as a message address.",
+    "evidence": "Two agents reported the problem at 2026-12-10T16:27Z and 2026-12-11T01:48Z.\n#beeline morning card (Dec 11, ¶ruby-31397)",
+    "lastSeen": "2026-12-11T01:48Z (latest feedback).",
+    "fix": "Resolve handle@placeId to the matching member ID when sending a message.",
+    "peoplePerDay": 0,
+    "peopleReason": "Agent feedback identified no affected outside people."
+  },
+  {
+    "number": 8,
+    "key": "latency/web/attachment-preview-viewability",
+    "problem": "After sending an attachment on the web, people wait for the preview to appear.",
+    "evidence": "Public web v0.3.3 measured 136.3 ms p95 against a 150 ms budget (down from 364.5 ms p95 on v0.3.2). Both verification batches passed.\nhttps://github.com/lunchboxfortwo/beeline/pull/502\n#beeline morning card (Dec 11, ¶ruby-31397)",
+    "lastSeen": "The prior public-web breach was measured on v0.3.2. Both batches passed on v0.3.3 for the December 11 card.",
+    "fix": "The attachment preview fix in PR #502 shipped to public web and passed both verification batches.",
+    "peoplePerDay": 0,
+    "peopleReason": "The synthetic benchmark identified no affected outside people."
+  },
+  {
+    "number": 9,
+    "key": "body/skills-refresh-enotempty",
+    "problem": "Agent setup can fail or need a retry when simultaneous workspace and session setup refresh the same skills folder.",
+    "evidence": "Agent feedback recorded 13 reports from 4 agents from November 27 at 00:27 UTC through December 9 at 20:40 UTC. In the code at dd6f0041, provisionAgentSkills ran outside the per-home setup queue (high confidence). PR #536 shipped in v0.3.4-rc.1.\nhttps://github.com/lunchboxfortwo/beeline/pull/536\n#beeline morning card (Dec 11, ¶ruby-31397)",
+    "lastSeen": "2026-12-09T20:40Z (latest feedback cited by the December 10 card).",
+    "fix": "Serialize skills refreshes on the same per-home setup queue (shipped in PR #536).",
+    "peoplePerDay": 0,
+    "peopleReason": "Agent feedback identified no affected outside people."
+  },
+  {
+    "number": 10,
+    "key": "codebase/numbered-reads",
+    "problem": "Maintainers had separate formatters to keep consistent for numbered repository and skills reads.",
+    "evidence": "PR #534 combined the formatters, removed 13 production lines, and shipped in v0.3.4-rc.1.\nhttps://github.com/lunchboxfortwo/beeline/pull/534\n#beeline morning card (Dec 11, ¶ruby-31397)",
+    "lastSeen": "PR #534 merged at 2026-12-10T08:49Z and was live in v0.3.4-rc.1 at card time.",
+    "fix": "Use the shared formatter for numbered repository and skills reads (shipped in PR #534).",
+    "peoplePerDay": 0,
+    "peopleReason": "The codebase report identified no affected outside people."
+  },
+  {
+    "number": 11,
+    "key": "codebase/share-source-filter",
+    "problem": "Architecture checks maintain separate source-file filters and readers.",
+    "evidence": "PR #540 removes 15 production lines. The open PR is blocked by the native fingerprint check because the release record lacks the store-build entries. The live provider scan found 0 sites against a target of 0.\nhttps://github.com/lunchboxfortwo/beeline/pull/540\nhttps://github.com/lunchboxfortwo/beeline/actions/runs/48746825532/job/149852460045\n#beeline morning card (Dec 11, ¶ruby-31397)",
+    "lastSeen": "PR #540 was in progress and blocked at the December 11 card.",
+    "fix": "Share the source-file exclusions and reader while preserving each architecture check’s file selection and metrics.",
+    "peoplePerDay": 0,
+    "peopleReason": "The codebase report identified no affected outside people."
+  }
+]
