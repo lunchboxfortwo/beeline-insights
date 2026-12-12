@@ -1,0 +1,22 @@
+[
+  {
+    "number": 1,
+    "key": "fly-rollout-capacity",
+    "problem": "An obsolete quota preflight in the production runner’s Fly CLI (v0.4.96) blocked the December 12 server rollout, leaving merged fixes unreleased.",
+    "evidence": "Release loop (high confidence). The scheduled 2 AM Eastern release (v0.3.4-rc.3, 156c440d) stopped before replacing a server Machine. The live server stayed on f853df67.\nhttps://github.com/lunchboxfortwo/beeline/actions/runs/48944607656\n#beeline morning card (Dec 12, ¶ruby-31583)",
+    "lastSeen": "December 12 at 2:32:52 AM Eastern (07:32:52 UTC) on release candidate 156c440d (v0.3.4-rc.3).",
+    "fix": "Upgrade the production runner to the release workflow’s checksum-pinned Fly CLI (v0.5.27), then verify the next server rollout and the production free-agent reply.",
+    "peoplePerDay": null,
+    "peopleReason": "The release pipeline recorded a rollout failure and contains no user events."
+  },
+  {
+    "number": 2,
+    "key": "review-helper-missing",
+    "problem": "Every review outside the Beeline repository starts with a missing-file error because the guide tells reviewers to run a helper for checking the assigned PR head that exists only in Beeline.",
+    "evidence": "Report Error feedback (high confidence). One reviewer filed eight reports from 7:48 to 10:36 PM Eastern on December 11, all on live server f853df67.\nhttps://github.com/lunchboxfortwo/beeline/pull/543\n#beeline morning card (Dec 12, ¶ruby-31583)",
+    "lastSeen": "December 11 at 10:36 PM Eastern (December 12 at 03:36 UTC) on live server f853df67 (v0.3.4-rc.2).",
+    "fix": "Run the helper only when it exists in the checkout. Otherwise, review the assigned head in the prepared checkout.",
+    "peoplePerDay": 0,
+    "peopleReason": "Agent reports only. No outside people were affected."
+  }
+]
