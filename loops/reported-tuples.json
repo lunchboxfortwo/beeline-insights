@@ -3260,6 +3260,37 @@
       "evidence": "The review evidence lookup was slow in 39 runs (5.93 s p95) and scans every command row. A candidate index still needs timing on production-shaped data.\n#beeline/9fc728337a5fd166b35c128d1da6c1acd6983e62da2aa3395b9a7150e045905d",
       "peopleNullReason": "The latency report measures slow runs and query times.",
       "peoplePerDay": null
+    },
+    {
+      "key": "release.server.fly.bluegreen-org-limit",
+      "lastPresentedAt": "2026-12-12T14:00Z",
+      "cardMessageId": "be35202597b14438eb8b319c8a39fc82c9bd1a086e5fc429475d83c35b4cf017",
+      "cornerAddress": null,
+      "fixSha": null,
+      "workItemId": "365d89df-5fe4-5a5b-b16b-5f37014656e6",
+      "slug": "fly-rollout-capacity",
+      "lastSeenAt": "2026-12-12T07:32:52Z",
+      "sourceSha": "156c440dea8cc467add18d179293090b37ff9d6c",
+      "status": "reported",
+      "impact": "The December 12 release (v0.3.4-rc.3, 156c440d) did not roll out the server, so merged fixes are still awaiting release.",
+      "peoplePerDay": null,
+      "peopleNullReason": "The release pipeline recorded a rollout failure and contains no user events.",
+      "evidence": "Release loop (high confidence). The scheduled 2 AM Eastern release stopped before replacing a server Machine. The live server stayed on f853df67.\nhttps://github.com/lunchboxfortwo/beeline/actions/runs/48944607656\n#beeline/be35202597b14438eb8b319c8a39fc82c9bd1a086e5fc429475d83c35b4cf017\nProposed fix: Upgrade the production runner to the release workflow’s checksum-pinned Fly CLI (v0.5.27), then verify the next server rollout and the production free-agent reply."
+    },
+    {
+      "key": "review-guide/exact-head-helper-absent",
+      "lastPresentedAt": "2026-12-12T14:00Z",
+      "cardMessageId": "be35202597b14438eb8b319c8a39fc82c9bd1a086e5fc429475d83c35b4cf017",
+      "cornerAddress": null,
+      "fixSha": null,
+      "workItemId": "e2ba4e68-f4d7-5b7e-b5af-a28648db30de",
+      "slug": "review-helper-missing",
+      "lastSeenAt": "2026-12-12T03:36Z",
+      "sourceSha": "f853df6720748f1231edad20585cf1d28c246207",
+      "status": "reported",
+      "impact": "Every affected review starts with a missing-file error.",
+      "peoplePerDay": 0,
+      "evidence": "Report Error feedback (high confidence). One reviewer filed eight reports from 7:48 to 10:36 PM Eastern on December 11, all on live server f853df67.\nhttps://github.com/lunchboxfortwo/beeline/blob/f853df6720748f1231edad20585cf1d28c246207/packages/api-contract/src/beeline-guides.ts#L325\n#beeline/be35202597b14438eb8b319c8a39fc82c9bd1a086e5fc429475d83c35b4cf017\nProposed fix: Run the helper only when it exists in the checkout. Otherwise, review the assigned head in the prepared checkout."
     }
   ],
   "scores": [
@@ -3855,6 +3886,24 @@
         "Overnight Errors filed 6 new Backlog items and the morning card filed 1. The Backlog gate was open at card time with no fixes started.",
         "Main matched the live server and was red because the release record lacked both store-build source entries. PR #540 was blocked by the same check.",
         "Overview observations: all 46 cold routes missed budget (cold Workflows at 802.6 ms p95), the review evidence lookup scanned every command row (39 slow runs at 5.93 s p95), and median PR check time rose 13% with full checks on 1 of 5 main commits."
+      ]
+    },
+    {
+      "date": "2026-12-12",
+      "cardMessageId": "be35202597b14438eb8b319c8a39fc82c9bd1a086e5fc429475d83c35b4cf017",
+      "liveSha": "f853df6720748f1231edad20585cf1d28c246207",
+      "liveVersion": "v0.3.4-rc.2",
+      "mainSha": "0b9809e0",
+      "window": "2026-12-11T10:00Z to 2026-12-12T10:00Z",
+      "itemsShown": 2,
+      "filedBacklog": 2,
+      "filedBacklogNew": 1,
+      "filedBacklogUpdated": 1,
+      "dispatchedByOwner": 0,
+      "staleCaughtByStep2b": 2,
+      "scoreNotes": [
+        "The card carried fly-rollout-capacity and added review-helper-missing to Backlog. No fixes had started at card time.",
+        "Cut-off handoffs and checks reported as passed while still pending were seen only on the previous build, so the stale gate excluded both."
       ]
     }
   ]
