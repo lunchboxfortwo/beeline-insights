@@ -3302,12 +3302,12 @@
       "fixSha": null,
       "workItemId": "cc8726d4-0742-567c-a39a-5856604d56d0",
       "slug": "hermetic-push-guard",
-      "lastSeenAt": "2026-12-12T19:19:14Z",
+      "lastSeenAt": "2026-12-12T19:19:14.27232Z",
       "sourceSha": "f853df6720748f1231edad20585cf1d28c246207",
       "status": "reported",
       "impact": "Hermetic tests that push to a temporary bare repository fail inside threads.",
       "peoplePerDay": 0,
-      "evidence": "Report Error feedback (medium confidence). Three occurrences in two threads from one agent. The latest report was filed on live server f853df67.\n#beeline/e95f018723541503163295c3b825783d2646cf24f56dc37b9cb81341b18b848b\n#beeline/c281748b939b4efb28a9247295a2f8c5d67e5d4249e42026e8fbdedac5eb937e\nProposed fix: Apply the feature-branch push rule only to pushes to the thread’s origin remote."
+      "evidence": "Report Error feedback (medium confidence). Three occurrences in two threads from one agent. The latest report was filed on live server f853df67 on December 12 at 2:19 PM Eastern (19:19 UTC), verified against the production feedback record.\n#beeline/e95f018723541503163295c3b825783d2646cf24f56dc37b9cb81341b18b848b\n#beeline/c281748b939b4efb28a9247295a2f8c5d67e5d4249e42026e8fbdedac5eb937e\nProposed fix: Apply the feature-branch push rule only to pushes to the thread’s origin remote."
     },
     {
       "key": "review/provenance-unreadable",
