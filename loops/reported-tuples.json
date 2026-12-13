@@ -3271,26 +3271,73 @@
       "slug": "fly-rollout-capacity",
       "lastSeenAt": "2026-12-12T07:32:52Z",
       "sourceSha": "156c440dea8cc467add18d179293090b37ff9d6c",
-      "status": "reported",
+      "status": "shipped",
       "impact": "The December 12 release (v0.3.4-rc.3, 156c440d) did not roll out the server, so merged fixes are still awaiting release.",
       "peoplePerDay": null,
       "peopleNullReason": "The release pipeline recorded a rollout failure and contains no user events.",
-      "evidence": "Release loop (high confidence). The scheduled 2 AM Eastern release stopped before replacing a server Machine. The live server stayed on f853df67.\nhttps://github.com/lunchboxfortwo/beeline/actions/runs/48944607656\n#beeline/be35202597b14438eb8b319c8a39fc82c9bd1a086e5fc429475d83c35b4cf017\nProposed fix: Upgrade the production runner to the release workflow’s checksum-pinned Fly CLI (v0.5.27), then verify the next server rollout and the production free-agent reply."
+      "evidence": "Release loop (high confidence). The scheduled 2 AM Eastern release stopped before replacing a server Machine. The live server stayed on f853df67.\nhttps://github.com/lunchboxfortwo/beeline/actions/runs/48944607656\n#beeline/be35202597b14438eb8b319c8a39fc82c9bd1a086e5fc429475d83c35b4cf017\nProposed fix: Upgrade the production runner to the release workflow’s checksum-pinned Fly CLI (v0.5.27), then verify the next server rollout and the production free-agent reply.",
+      "lastFollowUp": "2026-12-13: The pinned Fly CLI upgrade unblocked the scheduled release. The server went live at 2:44 AM Eastern on v0.3.4-rc.4 (d64249aa), and the production free-agent reply check passed.\n#beeline/c281748b939b4efb28a9247295a2f8c5d67e5d4249e42026e8fbdedac5eb937e"
     },
     {
       "key": "review-guide/exact-head-helper-absent",
       "lastPresentedAt": "2026-12-12T14:00Z",
       "cardMessageId": "be35202597b14438eb8b319c8a39fc82c9bd1a086e5fc429475d83c35b4cf017",
       "cornerAddress": null,
-      "fixSha": null,
+      "fixSha": "d64249aa",
       "workItemId": "e2ba4e68-f4d7-5b7e-b5af-a28648db30de",
       "slug": "review-helper-missing",
       "lastSeenAt": "2026-12-12T03:36Z",
       "sourceSha": "f853df6720748f1231edad20585cf1d28c246207",
-      "status": "reported",
+      "status": "shipped",
       "impact": "Every affected review starts with a missing-file error.",
       "peoplePerDay": 0,
-      "evidence": "Report Error feedback (high confidence). One reviewer filed eight reports from 7:48 to 10:36 PM Eastern on December 11, all on live server f853df67.\nhttps://github.com/lunchboxfortwo/beeline/blob/f853df6720748f1231edad20585cf1d28c246207/packages/api-contract/src/beeline-guides.ts#L325\n#beeline/be35202597b14438eb8b319c8a39fc82c9bd1a086e5fc429475d83c35b4cf017\nProposed fix: Run the helper only when it exists in the checkout. Otherwise, review the assigned head in the prepared checkout."
+      "evidence": "Report Error feedback (high confidence). One reviewer filed eight reports from 7:48 to 10:36 PM Eastern on December 11, all on live server f853df67.\nhttps://github.com/lunchboxfortwo/beeline/blob/f853df6720748f1231edad20585cf1d28c246207/packages/api-contract/src/beeline-guides.ts#L325\n#beeline/be35202597b14438eb8b319c8a39fc82c9bd1a086e5fc429475d83c35b4cf017\nProposed fix: Run the helper only when it exists in the checkout. Otherwise, review the assigned head in the prepared checkout.",
+      "lastFollowUp": "2026-12-13: PR #556 shipped at 2:44 AM Eastern on v0.3.4-rc.4 (d64249aa).\nhttps://github.com/lunchboxfortwo/beeline/pull/556\n#beeline/c281748b939b4efb28a9247295a2f8c5d67e5d4249e42026e8fbdedac5eb937e"
+    },
+    {
+      "key": "threads/push-guard-hermetic-local-remote",
+      "lastPresentedAt": "2026-12-13T14:00Z",
+      "cardMessageId": "c281748b939b4efb28a9247295a2f8c5d67e5d4249e42026e8fbdedac5eb937e",
+      "cornerAddress": null,
+      "fixSha": null,
+      "workItemId": "cc8726d4-0742-567c-a39a-5856604d56d0",
+      "slug": "hermetic-push-guard",
+      "lastSeenAt": "2026-12-12T19:19:14.27232Z",
+      "sourceSha": "f853df6720748f1231edad20585cf1d28c246207",
+      "status": "reported",
+      "impact": "Hermetic tests that push to a temporary bare repository fail inside threads.",
+      "peoplePerDay": 0,
+      "evidence": "Report Error feedback (medium confidence). Three occurrences in two threads from one agent. The latest report was filed on live server f853df67 on December 12 at 2:19 PM Eastern (19:19 UTC), verified against the production feedback record.\n#beeline/e95f018723541503163295c3b825783d2646cf24f56dc37b9cb81341b18b848b\n#beeline/c281748b939b4efb28a9247295a2f8c5d67e5d4249e42026e8fbdedac5eb937e\nProposed fix: Apply the feature-branch push rule only to pushes to the thread’s origin remote."
+    },
+    {
+      "key": "review/provenance-unreadable",
+      "lastPresentedAt": "2026-12-13T14:00Z",
+      "cardMessageId": "c281748b939b4efb28a9247295a2f8c5d67e5d4249e42026e8fbdedac5eb937e",
+      "cornerAddress": null,
+      "fixSha": null,
+      "workItemId": "a4821b44-c35c-5672-8157-bee2816094db",
+      "slug": "reviewer-provenance-read",
+      "lastSeenAt": "2026-12-13T02:26Z",
+      "status": "reported",
+      "impact": "Reviewers have to assess the work without the requester’s original ask.",
+      "peoplePerDay": 0,
+      "evidence": "Report Error feedback (medium confidence). Two agents filed two reports in two threads. One brief cited a private dispatch and one pull request cited a private handoff.\n#beeline/e95f018723541503163295c3b825783d2646cf24f56dc37b9cb81341b18b848b\n#beeline/c281748b939b4efb28a9247295a2f8c5d67e5d4249e42026e8fbdedac5eb937e\nProposed fix: Let a thread’s reviewer read messages its brief cites as provenance."
+    },
+    {
+      "key": "latency/server/corner-idle-snapshot/latest-human-message",
+      "lastPresentedAt": "2026-12-13T14:00Z",
+      "cardMessageId": "c281748b939b4efb28a9247295a2f8c5d67e5d4249e42026e8fbdedac5eb937e",
+      "cornerAddress": null,
+      "fixSha": null,
+      "workItemId": "0e4107f2-4358-5f92-8a73-b7effffecdd7",
+      "slug": "speed-idle-snapshot",
+      "lastSeenAt": "2026-12-13T08:35:12Z",
+      "sourceSha": "d64249aae9ff389618d566aa87b6da01417df521",
+      "status": "reported",
+      "impact": "Thread idle-state checks are delayed while the server looks for the newest human message.",
+      "peoplePerDay": null,
+      "peopleNullReason": "The server latency logs count query calls and do not attribute them to individual people.",
+      "evidence": "Latency loop (medium confidence). Live logs recorded 28 slow calls (1042.6 ms p95 across those calls). A synthetic replay cut query p95 from 518.8–565.8 ms to 261.7–267.2 ms. Full snapshots matched for recent, old and absent human replies.\nhttps://github.com/lunchboxfortwo/beeline/blob/d64249aae9ff389618d566aa87b6da01417df521/apps/server/src/corner-idle.ts#L70-L75\n#beeline/c281748b939b4efb28a9247295a2f8c5d67e5d4249e42026e8fbdedac5eb937e\nProposed fix: Look up the latest qualifying human message through the thread’s message index."
     }
   ],
   "scores": [
@@ -3904,6 +3951,29 @@
       "scoreNotes": [
         "The card carried fly-rollout-capacity and added review-helper-missing to Backlog. No fixes had started at card time.",
         "Cut-off handoffs and checks reported as passed while still pending were seen only on the previous build, so the stale gate excluded both."
+      ]
+    },
+    {
+      "date": "2026-12-13",
+      "cardMessageId": "c281748b939b4efb28a9247295a2f8c5d67e5d4249e42026e8fbdedac5eb937e",
+      "liveSha": "d64249aae9ff389618d566aa87b6da01417df521",
+      "liveVersion": "v0.3.4-rc.4",
+      "mainSha": "a10c0b80",
+      "window": "2026-12-12T10:00Z to 2026-12-13T10:00Z",
+      "itemsShown": 3,
+      "filedBacklog": 3,
+      "filedBacklogNew": 3,
+      "filedBacklogUpdated": 0,
+      "dispatchedByOwner": 0,
+      "staleCaughtByStep2b": 0,
+      "staleCorrectedByOwner": 0,
+      "sentryEvents": 0,
+      "sentryPeople": 0,
+      "sentryOutsidePeople": 0,
+      "scoreNotes": [
+        "Two Report Error feedback items and one latency item were new in Backlog. No fixes had started from this card.",
+        "Sentry recorded no events and no people hit in the 24-hour window, including on live.",
+        "The Fly rollout and review guide fixes from the December 12 card were live on v0.3.4-rc.4."
       ]
     }
   ]
