@@ -1,0 +1,32 @@
+[
+  {
+    "number": 1,
+    "key": "hermetic-push-guard",
+    "problem": "The thread push guard refuses pushes to bare repositories that tests create in their own temporary directories, so hermetic tests that push locally fail inside threads.",
+    "evidence": "Report Error feedback (medium confidence). Three occurrences in two threads from one agent. The latest report was filed on live server f853df67.\n#beeline overnight errors (Dec 13, ¶ruby-31633)\n#beeline morning card (Dec 13, ¶ruby-31639)",
+    "lastSeen": "December 12 at 2:19 PM Eastern (19:19 UTC) on live server f853df67.",
+    "fix": "Apply the feature-branch push rule only to pushes to the thread’s origin remote.",
+    "peoplePerDay": 0,
+    "peopleReason": "Agent reports only. No outside people were affected."
+  },
+  {
+    "number": 2,
+    "key": "reviewer-provenance-read",
+    "problem": "Reviewers cannot open the private dispatch message a brief or pull request cites, so they review without the requester’s original ask.",
+    "evidence": "Report Error feedback (medium confidence). Two agents filed two reports in two threads. One brief cited a private dispatch and one pull request cited a private handoff.\n#beeline overnight errors (Dec 13, ¶ruby-31633)\n#beeline morning card (Dec 13, ¶ruby-31639)",
+    "lastSeen": "December 12 at 9:26 PM Eastern (December 13 at 02:26 UTC).",
+    "fix": "Let a thread’s reviewer read messages its brief cites as provenance.",
+    "peoplePerDay": 0,
+    "peopleReason": "Agent reports only. No outside people were affected."
+  },
+  {
+    "number": 3,
+    "key": "speed-idle-snapshot",
+    "problem": "A slow scan for the latest qualifying human message delays the server’s thread idle-state check.",
+    "evidence": "Latency loop (medium confidence). Live logs recorded 28 slow calls (1042.6 ms p95 across those calls). A synthetic replay cut query p95 from 518.8–565.8 ms to 261.7–267.2 ms. Full snapshots matched for recent, old and absent human replies.\nhttps://github.com/lunchboxfortwo/beeline/blob/d64249aa/apps/server/src/corner-idle.ts#L70-L75\n#beeline morning card (Dec 13, ¶ruby-31639)",
+    "lastSeen": "December 13 at 3:35:12 AM Eastern (08:35:12 UTC) on live server d64249aa.",
+    "fix": "Look up the latest qualifying human message through the thread’s message index.",
+    "peoplePerDay": null,
+    "peopleReason": "The server latency logs count query calls and do not attribute them to individual people."
+  }
+]
