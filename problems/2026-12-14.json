@@ -8,5 +8,15 @@
     "fix": "Use the thread transcript index to find the latest visible human message for the idle notice budget.",
     "peoplePerDay": null,
     "peopleReason": "The internal latency replay did not measure impact on outside users."
+  },
+  {
+    "number": 2,
+    "key": "ci/nightly-completion-unreported",
+    "problem": "The nightly dispatcher starts a pinned Checks run with GITHUB_TOKEN, then relies on a separate workflow_run consumer.",
+    "evidence": "The consumer recorded no runs after the 11 completed nightly children in the seven-day sample.\nNightly Checks still executes, but its automatic verdict, failure classification, issue updates, and one automatic retry are absent from the completion path.\nVerify green, first-attempt failure followed by success, two failures, and timeout without a second dispatch.\nhttps://github.com/lunchboxfortwo/beeline/actions/runs/49238018728\n#beeline overnight CI report (e63a8af8, high confidence)",
+    "lastSeen": "2026-12-14T08:01:30Z on live server 0e954d34.",
+    "fix": "Have the nightly dispatcher track the single Checks run matching its request ID and pinned SHA, wait within a fixed deadline for that run and its optional retry, and invoke the existing completion classifier once per attempt. Save the final verdict and update issues through the existing publisher.",
+    "peoplePerDay": null,
+    "peopleReason": "Internal CI reporting and retries have no outside-user attribution."
   }
 ]

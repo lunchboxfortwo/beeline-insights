@@ -3357,6 +3357,38 @@
       "peoplePerDay": null,
       "peopleNullReason": "The internal latency replay did not measure impact on outside users.",
       "evidence": "Latency loop (medium confidence). A synthetic replay cut query p95 from 535.0–623.4 ms to 22.7–27.2 ms and preserved the full idle snapshot.\n#beeline/issues-triage/abf2cfcdca879f220cadf7743a6a3a326e5ea17e47dc7e9154501a4e53e157d2 (Dec 14, ¶jellybean-31684, attachment f5fa8d48)\nProposed fix: Use the thread transcript index to find the latest visible human message for the idle notice budget."
+    },
+    {
+      "key": "ci/nightly-completion-unreported",
+      "slug": "nightly-completion-report",
+      "problem": "The nightly dispatcher starts a pinned Checks run with GITHUB_TOKEN, then relies on a separate workflow_run consumer. The consumer recorded no runs after the 11 completed nightly children in the seven-day sample.",
+      "consequence": "Nightly Checks still executes, but its automatic verdict, failure classification, issue updates, and one automatic retry are absent from the completion path.",
+      "fix": "Have the nightly dispatcher track the single Checks run matching its request ID and pinned SHA, wait within a fixed deadline for that run and its optional retry, and invoke the existing completion classifier once per attempt. Save the final verdict and update issues through the existing publisher. Verify green, first-attempt failure followed by success, two failures, and timeout without a second dispatch.",
+      "evidence": [
+        "https://github.com/lunchboxfortwo/beeline/actions/runs/49237991127",
+        "https://github.com/lunchboxfortwo/beeline/actions/runs/49238018728",
+        "https://github.com/lunchboxfortwo/beeline/actions/workflows/nightly-checks-result.yml",
+        "https://github.com/lunchboxfortwo/beeline/blob/0e954d340669ba5a1f4f0038b49cc1b842bbb5b1/packages/scripts/nightly-checks.mjs",
+        "https://docs.github.com/en/actions/concepts/security/github_token#when-github_token-triggers-workflow-runs"
+      ],
+      "sourceSha": "0e954d340669ba5a1f4f0038b49cc1b842bbb5b1",
+      "observedAt": "2026-12-14T08:01:30Z",
+      "confidence": "high",
+      "openQuestion": false,
+      "severity": "medium",
+      "affectedPeople24h": null,
+      "affectedPeopleReason": "Internal CI reporting and retries have no outside-user attribution.",
+      "sourceLoop": "CI",
+      "workItemId": "633e3a79-e8eb-5686-99fb-5c9c9a8a9261",
+      "status": "reported",
+      "cardMessageId": "c0d1624a963532dfe028efba7c8826f4ffceee6eaad0b42d2e5e8f403d792095",
+      "lastPresentedAt": "2026-12-14T14:01:43Z",
+      "lastSeenAt": "2026-12-14T08:01:30Z",
+      "impact": "Nightly Checks still executes, but its automatic verdict, failure classification, issue updates, and one automatic retry are absent from the completion path.",
+      "peoplePerDay": null,
+      "peopleNullReason": "Internal CI reporting and retries have no outside-user attribution.",
+      "cornerAddress": null,
+      "fixSha": null
     }
   ],
   "scores": [
@@ -4002,13 +4034,13 @@
       "liveVersion": "v0.3.4-rc.5",
       "mainSha": "b9d37b18",
       "window": "2026-12-13T10:00Z to 2026-12-14T10:00Z",
-      "itemsShown": 1,
-      "filedBacklog": 1,
-      "filedBacklogNew": 1,
+      "itemsShown": 2,
+      "filedBacklog": 2,
+      "filedBacklogNew": 2,
       "filedBacklogUpdated": 0,
       "dispatchedByOwner": 0,
       "scoreNotes": [
-        "The latency loop filed speed-idle-epoch in Backlog. No fixes had started from this card.",
+        "The morning run filed speed-idle-epoch and nightly-completion-report in Backlog. No fixes had started from this card.",
         "The earlier speed-idle-snapshot, hermetic-push-guard and reviewer-provenance-read fixes were live on v0.3.4-rc.5."
       ]
     }
