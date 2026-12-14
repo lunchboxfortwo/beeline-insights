@@ -3299,45 +3299,64 @@
       "lastPresentedAt": "2026-12-13T14:00Z",
       "cardMessageId": "c281748b939b4efb28a9247295a2f8c5d67e5d4249e42026e8fbdedac5eb937e",
       "cornerAddress": null,
-      "fixSha": null,
+      "fixSha": "57ce5f427ae2dda28606319240b61f9916981ad3",
       "workItemId": "cc8726d4-0742-567c-a39a-5856604d56d0",
       "slug": "hermetic-push-guard",
       "lastSeenAt": "2026-12-12T19:19:14.27232Z",
       "sourceSha": "f853df6720748f1231edad20585cf1d28c246207",
-      "status": "reported",
+      "status": "shipped",
       "impact": "Hermetic tests that push to a temporary bare repository fail inside threads.",
       "peoplePerDay": 0,
-      "evidence": "Report Error feedback (medium confidence). Three occurrences in two threads from one agent. The latest report was filed on live server f853df67 on December 12 at 2:19 PM Eastern (19:19 UTC), verified against the production feedback record.\n#beeline/e95f018723541503163295c3b825783d2646cf24f56dc37b9cb81341b18b848b\n#beeline/c281748b939b4efb28a9247295a2f8c5d67e5d4249e42026e8fbdedac5eb937e\nProposed fix: Apply the feature-branch push rule only to pushes to the thread’s origin remote."
+      "evidence": "Report Error feedback (medium confidence). Three occurrences in two threads from one agent. The latest report was filed on live server f853df67 on December 12 at 2:19 PM Eastern (19:19 UTC), verified against the production feedback record.\n#beeline/e95f018723541503163295c3b825783d2646cf24f56dc37b9cb81341b18b848b\n#beeline/c281748b939b4efb28a9247295a2f8c5d67e5d4249e42026e8fbdedac5eb937e\nProposed fix: Apply the feature-branch push rule only to pushes to the thread’s origin remote.",
+      "lastFollowUp": "2026-12-14: PR #558 shipped in v0.3.4-rc.5 (0e954d34).\nhttps://github.com/lunchboxfortwo/beeline/pull/558"
     },
     {
       "key": "review/provenance-unreadable",
       "lastPresentedAt": "2026-12-13T14:00Z",
       "cardMessageId": "c281748b939b4efb28a9247295a2f8c5d67e5d4249e42026e8fbdedac5eb937e",
       "cornerAddress": null,
-      "fixSha": null,
+      "fixSha": "1bc0689ccac5a3a54f5e65efcd34dd76ffdb7329",
       "workItemId": "a4821b44-c35c-5672-8157-bee2816094db",
       "slug": "reviewer-provenance-read",
       "lastSeenAt": "2026-12-13T02:26Z",
-      "status": "reported",
+      "status": "shipped",
       "impact": "Reviewers have to assess the work without the requester’s original ask.",
       "peoplePerDay": 0,
-      "evidence": "Report Error feedback (medium confidence). Two agents filed two reports in two threads. One brief cited a private dispatch and one pull request cited a private handoff.\n#beeline/e95f018723541503163295c3b825783d2646cf24f56dc37b9cb81341b18b848b\n#beeline/c281748b939b4efb28a9247295a2f8c5d67e5d4249e42026e8fbdedac5eb937e\nProposed fix: Let a thread’s reviewer read messages its brief cites as provenance."
+      "evidence": "Report Error feedback (medium confidence). Two agents filed two reports in two threads. One brief cited a private dispatch and one pull request cited a private handoff.\n#beeline/e95f018723541503163295c3b825783d2646cf24f56dc37b9cb81341b18b848b\n#beeline/c281748b939b4efb28a9247295a2f8c5d67e5d4249e42026e8fbdedac5eb937e\nProposed fix: Let a thread’s reviewer read messages its brief cites as provenance.",
+      "lastFollowUp": "2026-12-14: PR #559 shipped in v0.3.4-rc.5 (0e954d34).\nhttps://github.com/lunchboxfortwo/beeline/pull/559"
     },
     {
       "key": "latency/server/corner-idle-snapshot/latest-human-message",
       "lastPresentedAt": "2026-12-13T14:00Z",
       "cardMessageId": "c281748b939b4efb28a9247295a2f8c5d67e5d4249e42026e8fbdedac5eb937e",
       "cornerAddress": null,
-      "fixSha": null,
+      "fixSha": "b76c0301b43207b376806b255ce9eef1898354f8",
       "workItemId": "0e4107f2-4358-5f92-8a73-b7effffecdd7",
       "slug": "speed-idle-snapshot",
       "lastSeenAt": "2026-12-13T08:35:12Z",
       "sourceSha": "d64249aae9ff389618d566aa87b6da01417df521",
-      "status": "reported",
+      "status": "shipped",
       "impact": "Thread idle-state checks are delayed while the server looks for the newest human message.",
       "peoplePerDay": null,
       "peopleNullReason": "The server latency logs count query calls and do not attribute them to individual people.",
-      "evidence": "Latency loop (medium confidence). Live logs recorded 28 slow calls (1042.6 ms p95 across those calls). A synthetic replay cut query p95 from 518.8–565.8 ms to 261.7–267.2 ms. Full snapshots matched for recent, old and absent human replies.\nhttps://github.com/lunchboxfortwo/beeline/blob/d64249aae9ff389618d566aa87b6da01417df521/apps/server/src/corner-idle.ts#L70-L75\n#beeline/c281748b939b4efb28a9247295a2f8c5d67e5d4249e42026e8fbdedac5eb937e\nProposed fix: Look up the latest qualifying human message through the thread’s message index."
+      "evidence": "Latency loop (medium confidence). Live logs recorded 28 slow calls (1042.6 ms p95 across those calls). A synthetic replay cut query p95 from 518.8–565.8 ms to 261.7–267.2 ms. Full snapshots matched for recent, old and absent human replies.\nhttps://github.com/lunchboxfortwo/beeline/blob/d64249aae9ff389618d566aa87b6da01417df521/apps/server/src/corner-idle.ts#L70-L75\n#beeline/c281748b939b4efb28a9247295a2f8c5d67e5d4249e42026e8fbdedac5eb937e\nProposed fix: Look up the latest qualifying human message through the thread’s message index.",
+      "lastFollowUp": "2026-12-14: PR #560 shipped in v0.3.4-rc.5 (0e954d34).\nhttps://github.com/lunchboxfortwo/beeline/pull/560"
+    },
+    {
+      "key": "server.thread-idle.latest-human-scan",
+      "lastPresentedAt": "2026-12-14T14:01:43Z",
+      "cardMessageId": "c0d1624a963532dfe028efba7c8826f4ffceee6eaad0b42d2e5e8f403d792095",
+      "cornerAddress": null,
+      "fixSha": null,
+      "workItemId": "40c08e91-4843-580a-91f2-a77c00a0547c",
+      "slug": "speed-idle-epoch",
+      "lastSeenAt": "2026-12-14T08:09:53.623519892Z",
+      "sourceSha": "0e954d340669ba5a1f4f0038b49cc1b842bbb5b1",
+      "status": "reported",
+      "impact": "Slow thread idle checks can delay automatic agent follow-ups.",
+      "peoplePerDay": null,
+      "peopleNullReason": "The internal latency replay did not measure impact on outside users.",
+      "evidence": "Latency loop (medium confidence). A synthetic replay cut query p95 from 535.0–623.4 ms to 22.7–27.2 ms and preserved the full idle snapshot.\n#beeline/issues-triage/abf2cfcdca879f220cadf7743a6a3a326e5ea17e47dc7e9154501a4e53e157d2 (Dec 14, ¶jellybean-31684, attachment f5fa8d48)\nProposed fix: Use the thread transcript index to find the latest visible human message for the idle notice budget."
     }
   ],
   "scores": [
@@ -3974,6 +3993,23 @@
         "Two Report Error feedback items and one latency item were new in Backlog. No fixes had started from this card.",
         "Sentry recorded no events and no people hit in the 24-hour window, including on live.",
         "The Fly rollout and review guide fixes from the December 12 card were live on v0.3.4-rc.4."
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "cardMessageId": "c0d1624a963532dfe028efba7c8826f4ffceee6eaad0b42d2e5e8f403d792095",
+      "liveSha": "0e954d340669ba5a1f4f0038b49cc1b842bbb5b1",
+      "liveVersion": "v0.3.4-rc.5",
+      "mainSha": "b9d37b18",
+      "window": "2026-12-13T10:00Z to 2026-12-14T10:00Z",
+      "itemsShown": 1,
+      "filedBacklog": 1,
+      "filedBacklogNew": 1,
+      "filedBacklogUpdated": 0,
+      "dispatchedByOwner": 0,
+      "scoreNotes": [
+        "The latency loop filed speed-idle-epoch in Backlog. No fixes had started from this card.",
+        "The earlier speed-idle-snapshot, hermetic-push-guard and reviewer-provenance-read fixes were live on v0.3.4-rc.5."
       ]
     }
   ]

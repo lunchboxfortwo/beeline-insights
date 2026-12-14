@@ -1,0 +1,12 @@
+[
+  {
+    "number": 1,
+    "key": "server/thread-idle/latest-human-scan",
+    "problem": "Thread idle checks scan for the latest visible human message, which can delay automatic agent follow-ups.",
+    "evidence": "Latency loop (medium confidence). A synthetic replay cut query p95 from 535.0–623.4 ms to 22.7–27.2 ms and preserved the full idle snapshot.\n#beeline/issues-triage overnight latency report (Dec 14, ¶jellybean-31684, attachment f5fa8d48)\n#beeline morning card (Dec 14, ¶ruby-31690)",
+    "lastSeen": "December 14 at 08:09:53 UTC on live server 0e954d34.",
+    "fix": "Use the thread transcript index to find the latest visible human message for the idle notice budget.",
+    "peoplePerDay": null,
+    "peopleReason": "The internal latency replay did not measure impact on outside users."
+  }
+]
