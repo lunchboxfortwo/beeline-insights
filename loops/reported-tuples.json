@@ -3389,6 +3389,23 @@
       "peopleNullReason": "Internal CI reporting and retries have no outside-user attribution.",
       "cornerAddress": null,
       "fixSha": null
+    },
+    {
+      "key": "logs/collector-outage-recovery",
+      "lastPresentedAt": "2026-12-15T14:01:09Z",
+      "cardMessageId": "2aedd162ad6703b1ab6ef21622933369f7b71efc2fa38021221da63f99c758ac",
+      "cornerAddress": "9186cc56-56d1-5bf9-a13a-aa4403b26e3d",
+      "fixSha": "35175fcc248bbf042c6f81e7a955c1f902cccb5c",
+      "workItemId": "9186cc56-56d1-5bf9-a13a-aa4403b26e3d",
+      "slug": "collector-outage-recovery",
+      "lastSeenAt": "2026-12-15T19:24Z",
+      "sourceSha": "0e954d340669ba5a1f4f0038b49cc1b842bbb5b1",
+      "status": "in-fix",
+      "impact": "Server logs were missing for 13 hours on December 14–15, and about a day of free-agent logs was missing on December 15–16.",
+      "peoplePerDay": null,
+      "peopleNullReason": "Internal observability tooling. No outside people were affected.",
+      "evidence": "Errors loop (high confidence).\nServer logs were missing for 13 hours on December 14–15, and about a day of free-agent logs was missing on December 15–16.\nDecember 15 morning card #beeline/2aedd162ad6703b1ab6ef21622933369f7b71efc2fa38021221da63f99c758ac\nDecember 16 follow-up #beeline/95ecb28ad2f70db86cf64df8e3fa5cdd5056a903e78203d00a07b299135a2986\nFix: Retry Squire refusals for up to 15 minutes and read missed pages one after another before checking freshness. Merged in PR #575 (35175fcc). https://github.com/lunchboxfortwo/beeline/pull/575",
+      "note": "merged 15 Dec, not live: rc.6 and rc.7 releases failed"
     }
   ],
   "scores": [
@@ -4042,6 +4059,38 @@
       "scoreNotes": [
         "The morning run filed speed-idle-epoch and nightly-completion-report in Backlog. No fixes had started from this card.",
         "The earlier speed-idle-snapshot, hermetic-push-guard and reviewer-provenance-read fixes were live on v0.3.4-rc.5."
+      ]
+    },
+    {
+      "date": "2026-12-15",
+      "cardMessageId": "2aedd162ad6703b1ab6ef21622933369f7b71efc2fa38021221da63f99c758ac",
+      "liveSha": "0e954d340669ba5a1f4f0038b49cc1b842bbb5b1",
+      "liveVersion": "v0.3.4-rc.5",
+      "window": "2026-12-14T14:00Z to 2026-12-15T14:00Z",
+      "itemsShown": 1,
+      "filedBacklog": 1,
+      "filedBacklogNew": 1,
+      "filedBacklogUpdated": 0,
+      "dispatchedByOwner": 1,
+      "scoreNotes": [
+        "The morning card filed collector-outage-recovery. The owner approved starting it on December 15."
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "cardMessageId": "95ecb28ad2f70db86cf64df8e3fa5cdd5056a903e78203d00a07b299135a2986",
+      "liveSha": "0e954d340669ba5a1f4f0038b49cc1b842bbb5b1",
+      "liveVersion": "v0.3.4-rc.5",
+      "mainSha": "7c1430fd",
+      "window": "2026-12-15T14:00Z to 2026-12-16T14:00Z",
+      "itemsShown": 0,
+      "filedBacklog": 0,
+      "filedBacklogNew": 0,
+      "filedBacklogUpdated": 0,
+      "dispatchedByOwner": 0,
+      "staleCaughtByStep2b": 0,
+      "scoreNotes": [
+        "The morning card filed or updated no Backlog tuples. The collector fix was still awaiting release."
       ]
     }
   ]

@@ -1,0 +1,12 @@
+[
+  {
+    "number": 1,
+    "key": "logs/collector-outage-recovery",
+    "problem": "Production log collectors exit after one Squire refusal and can stop catching up after an outage.",
+    "evidence": "Server logs were missing for 13 hours on December 14–15, and about a day of free-agent logs was missing on December 15–16.\n#beeline morning card (Dec 15, ¶ruby-31824)\n#beeline morning follow-up (Dec 16, ¶ruby-31850)",
+    "lastSeen": "December 15 at 2:24 PM Eastern on live server 0e954d34, when the free-agent and voice collectors stopped.",
+    "fix": "Retry Squire refusals for up to 15 minutes and read missed pages one after another before checking freshness. Merged in PR #575 (35175fcc). https://github.com/lunchboxfortwo/beeline/pull/575",
+    "peoplePerDay": null,
+    "peopleReason": "Internal observability tooling. No outside people were affected."
+  }
+]
