@@ -1,0 +1,42 @@
+[
+  {
+    "number": 1,
+    "key": "threads/prepare-workspace-timeout",
+    "problem": "When checkout prepare and workspace run together, both time out after three minutes.",
+    "evidence": "Threads can stall for hours. The unread-clear thread had to be reopened on December 16. Confidence is high.\n#beeline overnight errors card (Dec 17, ¶ruby-31931)\n#beeline morning card (Dec 17, ¶ruby-31941)",
+    "lastSeen": "December 17 at 12:30 AM Eastern on server 0e954d34.",
+    "fix": "Return a still-preparing result instead of waiting for the checkout.",
+    "peoplePerDay": null,
+    "peopleReason": "Internal tooling. No outside people were affected, and no outside rooms were active."
+  },
+  {
+    "number": 2,
+    "key": "grants/script-length-limit",
+    "problem": "Command grants refuse inline scripts past an unstated length.",
+    "evidence": "Agents retry without knowing the limit. There were three reports on December 16 and three on December 15. Confidence is high.\n#beeline overnight errors card (Dec 17, ¶ruby-31931)\n#beeline morning card (Dec 17, ¶ruby-31941)",
+    "lastSeen": "December 16 at 11:24 AM Eastern on server 0e954d34.",
+    "fix": "State the length limit in the request_grant schema and refusal message.",
+    "peoplePerDay": null,
+    "peopleReason": "Internal tooling. No outside people were affected, and no outside rooms were active."
+  },
+  {
+    "number": 3,
+    "key": "review/handoff-provenance-read",
+    "problem": "Reviewers cannot read private hand-offs that a brief cites as approval.",
+    "evidence": "Reviews stall when the reviewer cannot verify the approval. Confidence is medium.\n#beeline overnight errors card (Dec 17, ¶ruby-31931)\n#beeline morning card (Dec 17, ¶ruby-31941)",
+    "lastSeen": "December 16 at 9:41 AM Eastern on server 0e954d34.",
+    "fix": "Extend the reviewer provenance read to private hand-offs cited by the brief.",
+    "peoplePerDay": null,
+    "peopleReason": "Internal tooling. No outside people were affected, and no outside rooms were active."
+  },
+  {
+    "number": 4,
+    "key": "logs/collector-script-deploy",
+    "problem": "Squire's log collectors still run the December 14 script (86ec46ad).",
+    "evidence": "One Squire refusal stopped the free-agent collector. Logs were missing from December 14 at 4:50 PM to December 17 at 2:43 AM Eastern and again from 5:41 AM Eastern. Confidence is high.\n#beeline overnight errors card (Dec 17, ¶ruby-31931)\n#beeline morning card (Dec 17, ¶ruby-31941)",
+    "lastSeen": "December 17 at 5:41 AM Eastern on collector script 86ec46ad, while server rc.8 (703f9bd3) was live.",
+    "fix": "Reinstall with install-host.sh from rc.8 once the owner grant is approved, then backfill the missing logs.",
+    "peoplePerDay": null,
+    "peopleReason": "Internal tooling. No outside people were affected, and no outside rooms were active."
+  }
+]
