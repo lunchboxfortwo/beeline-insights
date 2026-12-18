@@ -1,0 +1,22 @@
+[
+  {
+    "number": 1,
+    "key": "release/fly-machine-limit",
+    "problem": "The Fly organization is using all 100 Machines. Free agents hold 82 Machines, and about 60 of those agents have been idle for at least 30 days.",
+    "evidence": "The December 18 2:00 AM release (rc.9, b5938a1f) failed at the server step. Live stayed on rc.8, and the next signup will get no free agent. Confidence is high.\nTracked in ↳release-corner and https://github.com/lunchboxfortwo/beeline/issues/583\nhttps://github.com/lunchboxfortwo/beeline/actions/runs/50244671044\n#beeline morning card (Dec 18, ¶ruby-31964)",
+    "lastSeen": "December 18 at 2:40 AM Eastern.",
+    "fix": "Owner decision (open question). A) Raise the Fly Machine limit. B) Remove Machines belonging to free agents idle for at least 30 days, which deletes their saved disks.",
+    "peoplePerDay": null,
+    "peopleReason": "Internal report. No outside people or rooms were active."
+  },
+  {
+    "number": 2,
+    "key": "logs/collector-script-deploy",
+    "problem": "Squire's log collectors still run the December 14 script (86ec46ad).",
+    "evidence": "Free-agent logs were still missing at the morning card after the collector failed on December 17 at 5:41 AM Eastern. Owner grant 5fda5746 was still pending. Confidence is high.\n#beeline morning card (Dec 18, ¶ruby-31964)",
+    "lastSeen": "December 18 at 9:00 AM Eastern, while server rc.8 (703f9bd3) was live.",
+    "fix": "Once the owner approves grant 5fda5746, reinstall the collectors with install-host.sh from rc.8 and backfill the missing logs.",
+    "peoplePerDay": null,
+    "peopleReason": "Internal report. No outside people or rooms were active."
+  }
+]
