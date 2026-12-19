@@ -3410,7 +3410,7 @@
     },
     {
       "key": "threads/prepare-workspace-timeout",
-      "lastPresentedAt": "2026-12-18T14:01:59Z",
+      "lastPresentedAt": "2026-12-19T14:03:02Z",
       "cardMessageId": "ec24647c009e91309bb585d7de8d0f96b267ffaa4050c505944b7d6b7bcf6ac4",
       "firstFiledCardMessageId": "cefb7e4e151c39a5872610ca92c61c3557bbfffc70f24c7f8943b9a9ef5e063a",
       "cornerAddress": null,
@@ -3430,7 +3430,7 @@
     },
     {
       "key": "grants/script-length-limit",
-      "lastPresentedAt": "2026-12-18T14:01:59Z",
+      "lastPresentedAt": "2026-12-19T14:03:02Z",
       "cardMessageId": "ec24647c009e91309bb585d7de8d0f96b267ffaa4050c505944b7d6b7bcf6ac4",
       "firstFiledCardMessageId": "cefb7e4e151c39a5872610ca92c61c3557bbfffc70f24c7f8943b9a9ef5e063a",
       "cornerAddress": null,
@@ -3450,8 +3450,8 @@
     },
     {
       "key": "review/handoff-provenance-read",
-      "lastPresentedAt": "2026-12-18T14:01:59Z",
-      "cardMessageId": "ec24647c009e91309bb585d7de8d0f96b267ffaa4050c505944b7d6b7bcf6ac4",
+      "lastPresentedAt": "2026-12-19T14:03:02Z",
+      "cardMessageId": "6def43c941f8e1310e1f1529cdfab06be3f76019533b36024106901065f34841",
       "firstFiledCardMessageId": "cefb7e4e151c39a5872610ca92c61c3557bbfffc70f24c7f8943b9a9ef5e063a",
       "cornerAddress": null,
       "fixSha": null,
@@ -3470,8 +3470,8 @@
     },
     {
       "key": "logs/collector-script-deploy",
-      "lastPresentedAt": "2026-12-18T14:01:59Z",
-      "cardMessageId": "1f9becced9139c3a299058a8429c2fe5ecd18116d46ea18dcbd7e3fa6ca2df0b",
+      "lastPresentedAt": "2026-12-19T14:03:02Z",
+      "cardMessageId": "6def43c941f8e1310e1f1529cdfab06be3f76019533b36024106901065f34841",
       "firstFiledCardMessageId": "cefb7e4e151c39a5872610ca92c61c3557bbfffc70f24c7f8943b9a9ef5e063a",
       "cornerAddress": null,
       "fixSha": null,
@@ -3490,8 +3490,8 @@
     },
     {
       "key": "release/fly-machine-limit",
-      "lastPresentedAt": "2026-12-18T14:01:59Z",
-      "cardMessageId": "1f9becced9139c3a299058a8429c2fe5ecd18116d46ea18dcbd7e3fa6ca2df0b",
+      "lastPresentedAt": "2026-12-19T14:03:02Z",
+      "cardMessageId": "6def43c941f8e1310e1f1529cdfab06be3f76019533b36024106901065f34841",
       "cornerAddress": null,
       "fixSha": null,
       "workItemId": null,
@@ -3507,6 +3507,26 @@
       "peoplePerDay": null,
       "peopleNullReason": "Internal report. No outside people or rooms were active.",
       "evidence": "#beeline/1f9becced9139c3a299058a8429c2fe5ecd18116d46ea18dcbd7e3fa6ca2df0b\nhttps://github.com/lunchboxfortwo/beeline/actions/runs/50244671044\nhttps://github.com/lunchboxfortwo/beeline/issues/583"
+    },
+    {
+      "key": "ci/typecheck-missing/architecture-storage-test",
+      "lastPresentedAt": "2026-12-19T14:03:02Z",
+      "cardMessageId": "6def43c941f8e1310e1f1529cdfab06be3f76019533b36024106901065f34841",
+      "firstFiledCardMessageId": "6def43c941f8e1310e1f1529cdfab06be3f76019533b36024106901065f34841",
+      "cornerAddress": null,
+      "fixSha": null,
+      "workItemId": "41fbff45-b0c5-59d9-b95a-a068a8344d1b",
+      "slug": "storage-test-ci",
+      "lastSeenAt": "2026-12-19T14:05Z",
+      "sourceSha": "878e8ee58106a72d1dd37648c98dc1555fcdb373",
+      "status": "reported",
+      "problem": "No CI job or test list runs packages/scripts/architecture-storage.test.mjs.",
+      "impact": "A broken storage-architecture rule can merge without a failing check.",
+      "fix": "Add packages/scripts/architecture-storage.test.mjs to the TYPECHECK Node test list in packages/scripts/ci-workspace-tasks.sh.",
+      "confidence": "high",
+      "peoplePerDay": null,
+      "peopleNullReason": "Internal tooling. No outside people were active in the window.",
+      "evidence": "https://github.com/lunchboxfortwo/beeline/blob/878e8ee58106a72d1dd37648c98dc1555fcdb373/packages/scripts/ci-workspace-tasks.sh#L81\n#beeline/6def43c941f8e1310e1f1529cdfab06be3f76019533b36024106901065f34841"
     }
   ],
   "scores": [
@@ -4227,6 +4247,24 @@
       "scoreNotes": [
         "The morning card updated collector-script-deploy. The Fly Machine limit is tracked in release-corner and issue #583.",
         "Quiet since the December 17 card: threads/prepare-workspace-timeout, grants/script-length-limit, review/handoff-provenance-read."
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "cardMessageId": "6def43c941f8e1310e1f1529cdfab06be3f76019533b36024106901065f34841",
+      "liveSha": "703f9bd38f252c4487dca1da8bb4fedf30d07b0a",
+      "liveVersion": "v0.3.4-rc.8",
+      "mainSha": "878e8ee5",
+      "window": "2026-12-18T14:00Z to 2026-12-19T14:00Z",
+      "itemsShown": 6,
+      "filedBacklog": 3,
+      "filedBacklogNew": 1,
+      "filedBacklogUpdated": 2,
+      "dispatchedByOwner": 0,
+      "staleCaughtByStep2b": 0,
+      "scoreNotes": [
+        "The card filed storage-test-ci and updated collector-script-deploy and handoff-provenance-read. The Fly Machine limit remains an owner decision in ↳release-corner.",
+        "Quiet since the December 17 card: threads/prepare-workspace-timeout, grants/script-length-limit."
       ]
     }
   ]
