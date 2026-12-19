@@ -1,0 +1,42 @@
+[
+  {
+    "number": 1,
+    "key": "release/fly-machine-limit",
+    "problem": "The Fly organization is using all 100 Machines. Free agents hold 82 Machines, and about 60 of those agents have been idle for at least 30 days.",
+    "evidence": "The December 19 2:00 AM release (rc.10, dae579df) hit the same Fly limit at the server step. Both live server Machines stayed on rc.8 (703f9bd3). Confidence is high.\nhttps://github.com/lunchboxfortwo/beeline/actions/runs/50457409740\nhttps://github.com/lunchboxfortwo/beeline/issues/585\n#beeline morning card (Dec 19, ¶ruby-31986)",
+    "lastSeen": "December 19 at the 2:00 AM Eastern release.",
+    "fix": "Owner decision (open question). A) Raise the Fly Machine limit. B) Remove Machines belonging to free agents idle for at least 30 days, which deletes their saved disks.",
+    "peoplePerDay": null,
+    "peopleReason": "Internal tooling. No outside people were active in the window."
+  },
+  {
+    "number": 2,
+    "key": "logs/collector-script-deploy",
+    "problem": "Squire's log collectors still run the December 14 script (86ec46ad).",
+    "evidence": "The free-agent collector was still failed on December 19 after stopping on December 17 at 5:41 AM Eastern. Free-agent logs are missing. Owner grant 5fda5746 is pending. Confidence is high.\n#beeline morning card (Dec 19, ¶ruby-31986)",
+    "lastSeen": "December 19 at 9:02 AM Eastern, while server rc.8 (703f9bd3) was live.",
+    "fix": "Reinstall with install-host.sh from rc.8 once the owner grant is approved, then backfill the missing logs.",
+    "peoplePerDay": null,
+    "peopleReason": "Internal tooling. No outside people were active in the window."
+  },
+  {
+    "number": 3,
+    "key": "review/handoff-provenance-read",
+    "problem": "Reviewers cannot read private hand-offs that a brief cites as approval.",
+    "evidence": "Reviews stall when the reviewer cannot verify the approval. One new agent report matched in the December 18–19 window (overnight errors card ¶ruby-31981). Live was rc.8 (703f9bd3). Confidence is medium.\n#beeline morning card (Dec 19, ¶ruby-31986)",
+    "lastSeen": "During the December 18–19 Eastern card window.",
+    "fix": "Extend the reviewer provenance read to private hand-offs cited by the brief.",
+    "peoplePerDay": null,
+    "peopleReason": "Internal tooling. No outside people were active in the window."
+  },
+  {
+    "number": 4,
+    "key": "ci/typecheck-missing/architecture-storage-test",
+    "problem": "No CI job or test list runs packages/scripts/architecture-storage.test.mjs.",
+    "evidence": "A broken storage-architecture rule can merge without a failing check. PR #586 changed architecture-storage.mjs when it merged on December 19. Confidence is high.\nhttps://github.com/lunchboxfortwo/beeline/blob/878e8ee5/packages/scripts/ci-workspace-tasks.sh#L81\n#beeline morning card (Dec 19, ¶ruby-31986)",
+    "lastSeen": "Reproduced December 19 at 9:05 AM Eastern on main (878e8ee5).",
+    "fix": "Add packages/scripts/architecture-storage.test.mjs to the TYPECHECK Node test list in packages/scripts/ci-workspace-tasks.sh.",
+    "peoplePerDay": null,
+    "peopleReason": "Internal tooling. No outside people were active in the window."
+  }
+]
