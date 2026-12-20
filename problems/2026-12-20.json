@@ -1,0 +1,32 @@
+[
+  {
+    "number": 1,
+    "key": "release/fly-machine-limit",
+    "problem": "Fly's 100-Machine limit is blocking Beeline server releases.",
+    "evidence": "The rc.11 server step failed on 878e8ee5, the third failed night in a row. Both live server Machines stayed on rc.8 (703f9bd3), with no outage. Pending server changes remain undeployed. Confidence is high.\nhttps://github.com/lunchboxfortwo/beeline/actions/runs/50594170714\nhttps://github.com/lunchboxfortwo/beeline/issues/587\n#beeline morning card (Dec 20, ¶ruby-32008)",
+    "lastSeen": "December 20 at the 2:00 AM Eastern release.",
+    "fix": "Owner decision (open question). A) Raise the Fly Machine limit. B) Remove Machines belonging to free agents idle for at least 30 days, which deletes their saved disks.",
+    "peoplePerDay": null,
+    "peopleReason": "Internal tooling. No outside people were active in the window."
+  },
+  {
+    "number": 2,
+    "key": "logs/collector-script-deploy",
+    "problem": "The free-agent log collector is still failed, leaving operators without current free-agent logs.",
+    "evidence": "The newest raw free-agent log is from December 17. The collector still runs the December 14 script (86ec46ad). Owner grant 5fda5746 is pending. Confidence is high.\n#beeline morning card (Dec 20, ¶ruby-32008)",
+    "lastSeen": "December 20 at 9:01 AM Eastern, while server rc.8 (703f9bd3) was live.",
+    "fix": "Reinstall with install-host.sh from rc.8 once the owner grant is approved, then backfill the missing logs.",
+    "peoplePerDay": null,
+    "peopleReason": "Internal tooling. No outside people were active in the window."
+  },
+  {
+    "number": 3,
+    "key": "ci/typecheck-missing/architecture-storage-test",
+    "problem": "CI skips packages/scripts/architecture-storage.test.mjs.",
+    "evidence": "No CI job or package script references the test. The December 20 overnight CI report confirmed it was missing from TYPECHECK. A broken storage-architecture rule can merge without a failing check. Confidence is high.\nhttps://github.com/lunchboxfortwo/beeline/actions/runs/50597698352/artifacts/17355285545\n#beeline morning card (Dec 20, ¶ruby-32008)",
+    "lastSeen": "Reproduced December 20 at 9:01 AM Eastern on main (54b578bb).",
+    "fix": "Add packages/scripts/architecture-storage.test.mjs to the TYPECHECK Node test list in packages/scripts/ci-workspace-tasks.sh.",
+    "peoplePerDay": null,
+    "peopleReason": "Internal tooling. No outside people were active in the window."
+  }
+]
