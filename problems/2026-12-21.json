@@ -1,0 +1,42 @@
+[
+  {
+    "number": 1,
+    "key": "release/fly-machine-limit",
+    "problem": "Fly's 100-Machine limit is blocking Beeline server releases.",
+    "evidence": "The rc.12 server step failed on 54b578bb, the fourth failed night in a row. Pending server changes remain undeployed. Both live server Machines stayed on rc.8 (703f9bd3), with no outage. Confidence is high.\nhttps://github.com/lunchboxfortwo/beeline/actions/runs/50747600025\nhttps://github.com/lunchboxfortwo/beeline/issues/589\n#beeline morning card (Dec 21, ¶ruby-32033)",
+    "lastSeen": "December 21 at the 2:00 AM Eastern release.",
+    "fix": "Owner decision (open question). A) Raise the Fly Machine limit. B) Remove Machines belonging to free agents idle for at least 30 days, which deletes their saved disks.",
+    "peoplePerDay": null,
+    "peopleReason": "Internal tooling. No outside people were active in the window."
+  },
+  {
+    "number": 2,
+    "key": "logs/collector-script-deploy",
+    "problem": "The free-agent log collector is still stopped, leaving operators without current free-agent logs.",
+    "evidence": "Free-agent logs were still missing at the December 21 overnight check, with no logs since December 17 at 5:41 AM Eastern. Owner grant 5fda5746 is still pending. Confidence is high.\n#beeline overnight errors (Dec 21, ¶ruby-32027)\n#beeline morning card (Dec 21, ¶ruby-32033)",
+    "lastSeen": "December 21 at 5:00 AM Eastern.",
+    "fix": "Reinstall with install-host.sh from rc.8 once the owner grant is approved, then backfill the missing logs.",
+    "peoplePerDay": null,
+    "peopleReason": "Internal tooling. No outside people were active in the window."
+  },
+  {
+    "number": 3,
+    "key": "threads/push-guard-hermetic-local-remote",
+    "problem": "Regression: the thread push guard blocks a test's push to a throwaway local Git repo.",
+    "evidence": "Hermetic tests that create their own repos fail inside threads. Agent Report Error feedback hit the newest helper on Dec 20 and earlier on Dec 16. The Dec 13 fix was meant to exempt local test repos. No push-guard change merged in 703f9bd3..5a1f5d1f. Confidence is medium.\n#beeline overnight errors (Dec 21, ¶ruby-32027)\n#beeline morning card (Dec 21, ¶ruby-32033)",
+    "lastSeen": "December 20 at 9:05 AM Eastern on the newest helper (live server 703f9bd3).",
+    "fix": "Reproduce which local path still reaches the feature-branch rule and exempt non-remote pushes.",
+    "peoplePerDay": null,
+    "peopleReason": "Internal tooling. No outside people were active in the window."
+  },
+  {
+    "number": 4,
+    "key": "ci/typecheck-missing/architecture-storage-test",
+    "problem": "CI skips packages/scripts/architecture-storage.test.mjs.",
+    "evidence": "The TYPECHECK list in ci-workspace-tasks.sh still omits the test. The cutoff fixture run passed all 3 tests. A broken storage-architecture rule can merge without a failing check. Confidence is high.\nhttps://github.com/lunchboxfortwo/beeline/blob/5a1f5d1f/packages/scripts/ci-workspace-tasks.sh#L81\n#beeline morning card (Dec 21, ¶ruby-32033)",
+    "lastSeen": "Reproduced December 21 at 9:01 AM Eastern on main (5a1f5d1f).",
+    "fix": "Add packages/scripts/architecture-storage.test.mjs to the TYPECHECK Node test list in packages/scripts/ci-workspace-tasks.sh.",
+    "peoplePerDay": null,
+    "peopleReason": "Internal tooling. No outside people were active in the window."
+  }
+]
