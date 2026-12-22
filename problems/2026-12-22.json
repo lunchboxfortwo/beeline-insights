@@ -1,0 +1,62 @@
+[
+  {
+    "number": 1,
+    "key": "release/fly-machine-limit",
+    "problem": "Fly's 100-Machine limit is blocking Beeline server releases.",
+    "evidence": "The rc.13 server step failed on main 5a1f5d1f, the fifth failed night. Live stayed on rc.8 (703f9bd3). From 2:19 to 2:21 PM Eastern on December 21, Fly refused 12 creates for 2 free agents: Your organization has reached its machine limit. Confidence is high.\nhttps://github.com/lunchboxfortwo/beeline/actions/runs/50995793864\nhttps://github.com/lunchboxfortwo/beeline/issues/591\n#beeline morning card (Dec 22, ¶ruby-32057)",
+    "lastSeen": "December 22 at the 2:00 AM Eastern release.",
+    "fix": "Owner decision (open question). A) Raise the Fly Machine limit. B) Remove Machines belonging to free agents idle for at least 30 days, which deletes their saved disks.",
+    "peoplePerDay": null,
+    "peopleReason": "Internal tooling. No outside people were active in the window."
+  },
+  {
+    "number": 2,
+    "key": "logs/collector-script-deploy",
+    "problem": "The free-agent log collector is still stopped, leaving operators without current free-agent logs.",
+    "evidence": "The morning check found 0 free-agent log lines in 24 hours. Owner grant 5fda5746 to reinstall the collector is still pending. Confidence is high.\n#beeline morning card (Dec 22, ¶ruby-32057)",
+    "lastSeen": "December 22 at 9:00 AM Eastern.",
+    "fix": "Reinstall with install-host.sh from rc.8 once the owner grant is approved, then backfill the missing logs.",
+    "peoplePerDay": null,
+    "peopleReason": "Internal tooling. No outside people were active in the window."
+  },
+  {
+    "number": 3,
+    "key": "threads/push-guard-hermetic-local-remote",
+    "problem": "Regression: the thread push guard blocks a test's push to a throwaway local Git repo.",
+    "evidence": "The push guard blocked another push to a throwaway local repository during the December 21 dashboard update (agent feedback fb_86764a8e). Tests that set up their own repositories still fail inside threads. No fix since. Confidence is medium.\n#beeline morning card (Dec 22, ¶ruby-32057)",
+    "lastSeen": "December 21 at 9:05 AM Eastern.",
+    "fix": "Reproduce which local path still reaches the feature-branch rule and exempt non-remote pushes.",
+    "peoplePerDay": null,
+    "peopleReason": "Internal tooling. No outside people were active in the window."
+  },
+  {
+    "number": 4,
+    "key": "workflow/feedback-triage-pull-shape",
+    "problem": "The feedback triage instructions omit the status format and the rule against duplicating dismissed reports.",
+    "evidence": "The feedback-triage contract v8 names only problems for the pull step. Agent feedback fb_bc3b5a47 reports retries to save statuses during the overnight sweep. Confidence is high.\n#beeline morning card (Dec 22, ¶ruby-32057)",
+    "lastSeen": "December 21 at 5:06 AM Eastern.",
+    "fix": "Document {itemId, disposition, reason, reference} and the rule against marking items as duplicates of dismissed reports in the contract and feedback-triage-steps.",
+    "peoplePerDay": null,
+    "peopleReason": "Internal tooling. No outside people were active in the window."
+  },
+  {
+    "number": 5,
+    "key": "ci/typecheck-missing/architecture-storage-test",
+    "problem": "CI skips packages/scripts/architecture-storage.test.mjs.",
+    "evidence": "The TYPECHECK list still omits packages/scripts/architecture-storage.test.mjs on main 45f8fdd8. A broken storage-architecture rule can merge without a failing check. Confidence is high.\nhttps://github.com/lunchboxfortwo/beeline/blob/45f8fdd8/packages/scripts/ci-workspace-tasks.sh\n#beeline morning card (Dec 22, ¶ruby-32057)",
+    "lastSeen": "Rechecked December 22 at 9:01 AM Eastern on main (45f8fdd8).",
+    "fix": "Add packages/scripts/architecture-storage.test.mjs to the TYPECHECK Node test list in packages/scripts/ci-workspace-tasks.sh.",
+    "peoplePerDay": null,
+    "peopleReason": "Internal tooling. No outside people were active in the window."
+  },
+  {
+    "number": 6,
+    "key": "latency-rig/bookmark-message-retired",
+    "problem": "The latency test taps a Bookmark button the app removed.",
+    "evidence": "Agent feedback fb_a8e54c1f. At 9:01 AM Eastern, main 45f8fdd8 still clicked message-bookmark-action and waited for chat-bookmark-marker in latency-rig (interactions.json, web-steps.mjs, web-tap-timing.mjs, web-fixtures.mjs). Neither test id exists in app source. The tap times out nightly and obscures real tap coverage. Confidence is high.\n#beeline morning card (Dec 22, ¶ruby-32057)",
+    "lastSeen": "December 22 at 3:08 AM Eastern on live rc.8 (703f9bd3).",
+    "fix": "Remove the bookmark-message scenario or replace it with a live control.",
+    "peoplePerDay": null,
+    "peopleReason": "Internal tooling. No outside people were active in the window."
+  }
+]
