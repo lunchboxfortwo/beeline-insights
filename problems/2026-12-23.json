@@ -1,0 +1,71 @@
+[
+  {
+    "number": 1,
+    "key": "delivery/scheduled-reply-not-seen",
+    "problem": "A person asked for a scheduled briefing after the agent had posted it as a reply to the scheduler message. The person did not get the briefing they asked for.",
+    "evidence": "On live rc.8 (703f9bd3), the agent said a run was in flight when none was. The person's untagged follow-up got no answer. The next briefing again posted as a reply to the scheduler message at 4:01 PM Eastern on December 22. The person had not written again as of the morning card. Confidence is medium on the cause.\n¶ruby-32087\n#beeline ↳scheduled-reply-lost",
+    "lastSeen": "One person was affected on December 22. The next scheduled reply posted that day at 4:01 PM Eastern on live rc.8 (703f9bd3).",
+    "fix": "Check whether the room view shows agent replies to scheduler messages and whether those replies are included in the agent's next-turn context. Fix whichever path drops the reply.",
+    "peoplePerDay": 1
+  },
+  {
+    "number": 2,
+    "key": "release/helper-arm-runner-unassigned",
+    "problem": "GitHub could not assign the hosted ARM Mac runner for two nights in a row, so the release skipped helper publication.",
+    "evidence": "The ARM build was canceled before GitHub assigned a runner on candidate 45f8fdd8. Confidence is high.\n¶ruby-32087\n#beeline ↳route-arm-helper\nhttps://github.com/lunchboxfortwo/beeline/actions/runs/51271496935/job/158387820066",
+    "lastSeen": "December 23 at 2:34 AM Eastern on candidate 45f8fdd8.",
+    "fix": "Reuse the self-hosted-first ARM path from .github/workflows/mac-helpers.yml in the unified release.",
+    "peoplePerDay": null,
+    "peopleReason": "CI only. Runner logs cannot measure user impact."
+  },
+  {
+    "number": 3,
+    "key": "release/fly-machine-limit",
+    "problem": "Fly's Machine limit is blocking Beeline server releases and new free agents.",
+    "evidence": "The December 23 rc.14 server step failed on main 45f8fdd8, the sixth failed night in a row. Live stayed on rc.8 (703f9bd3). Confidence is high.\n¶ruby-32087\n#beeline ↳release-corner\nhttps://github.com/lunchboxfortwo/beeline/actions/runs/51271496935\nhttps://github.com/lunchboxfortwo/beeline/issues/593",
+    "lastSeen": "December 23 overnight release on main 45f8fdd8.",
+    "fix": "Open question for the owner. Raise the Fly Machine limit or remove Machines belonging to free agents idle for at least 30 days, which deletes their saved disks.",
+    "peoplePerDay": null,
+    "peopleReason": "The release failure has no measured outside-user count."
+  },
+  {
+    "number": 4,
+    "key": "threads/push-guard-hermetic-local-remote",
+    "problem": "The thread push guard blocks test pushes to throwaway local Git repos, causing tests that create their own repos to fail inside threads.",
+    "evidence": "The daily workflow test hit the guard again on December 22, the fourth hit since the December 13 fix. Confidence is medium.\n¶ruby-32087\n#beeline ↳hermetic-push-guard",
+    "lastSeen": "December 22 at 9:05 AM Eastern.",
+    "fix": "Reproduce which local path still reaches the feature-branch rule and exempt non-remote pushes.",
+    "peoplePerDay": null,
+    "peopleReason": "Internal test tooling. The report contains no outside-user measurement."
+  },
+  {
+    "number": 5,
+    "key": "logs/collector-script-deploy",
+    "problem": "The free-agent log collector is still stopped, leaving operators without current free-agent logs.",
+    "evidence": "The 9:00 AM Eastern check on December 23 found zero free-agent log lines in the preceding 24 hours. The owner grant to reinstall the collector is still pending. Confidence is high.\n¶ruby-32087\n#beeline ↳collector-script-deploy",
+    "lastSeen": "December 23 at 9:00 AM Eastern on live rc.8 (703f9bd3).",
+    "fix": "Reinstall with install-host.sh from rc.8 once the owner grant is approved, then backfill the missing logs.",
+    "peoplePerDay": null,
+    "peopleReason": "Internal observability tooling. The collector check contains no outside-user measurement."
+  },
+  {
+    "number": 6,
+    "key": "ci/typecheck-missing/architecture-storage-test",
+    "problem": "CI skips the storage architecture tests, so a broken storage rule can merge without a failing check.",
+    "evidence": "Nightly TYPECHECK passed on main 45f8fdd8 with architecture-storage.test.mjs still absent from the task list. Confidence is high.\n¶ruby-32087\n#beeline ↳storage-test-ci\nhttps://github.com/lunchboxfortwo/beeline/blob/45f8fdd8/packages/scripts/ci-workspace-tasks.sh",
+    "lastSeen": "December 23 at 2:49 AM Eastern on main 45f8fdd8.",
+    "fix": "Add packages/scripts/architecture-storage.test.mjs to the TYPECHECK Node test list in packages/scripts/ci-workspace-tasks.sh.",
+    "peoplePerDay": null,
+    "peopleReason": "CI only. The check contains no outside-user measurement."
+  },
+  {
+    "number": 7,
+    "key": "latency-rig/bookmark-message-retired",
+    "problem": "The latency rig waits for removed app controls, so those steps time out and the run misses tap measurements.",
+    "evidence": "Two more rig steps waited on removed screen elements in the December 23 run. Both fresh fixture batches also timed out on the retired Bookmark selector before collecting a sample. Confidence is high.\n¶ruby-32087\n#beeline ↳latency-rig-bookmark",
+    "lastSeen": "December 23 latency run on live rc.8 (703f9bd3).",
+    "fix": "Remove the bookmark-message scenario or replace it with a live control. Update the other steps to use controls that still exist.",
+    "peoplePerDay": null,
+    "peopleReason": "Synthetic test fixtures contain no real user events."
+  }
+]
