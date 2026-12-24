@@ -1,0 +1,51 @@
+[
+  {
+    "number": 1,
+    "key": "release/fly-machine-limit",
+    "problem": "Fly's Machine limit is blocking Beeline server releases, keeping merged changes from going live.",
+    "evidence": "The December 24 rc.14 release failed at the server step for the seventh consecutive night. Both Machines still serve live rc.8 (703f9bd3). Morning main was d8922c2d. Confidence is high.\n¶ruby-32109\n#beeline ↳release-corner\nhttps://github.com/lunchboxfortwo/beeline/actions/runs/51531752282\nhttps://github.com/lunchboxfortwo/beeline/issues/595",
+    "lastSeen": "The December 24 overnight release started at 2:00 AM Eastern on candidate 45f8fdd8.",
+    "fix": "Open question for the owner. Raise the Fly Machine limit or remove Machines belonging to free agents idle for at least 30 days, which deletes their saved disks.",
+    "peoplePerDay": null,
+    "peopleReason": "There was no outage because both Machines still serve rc.8."
+  },
+  {
+    "number": 2,
+    "key": "review/handoff-provenance-read",
+    "problem": "Reviewers cannot verify private approvals cited in briefs, so reviews stall.",
+    "evidence": "Two more agent reports in the December 23–24 window described the same private approval read failure. All reports on this item came from agents in that window. Confidence is high.\n¶ruby-32109\n#beeline ↳handoff-provenance-read",
+    "lastSeen": "December 23 on live rc.8 (703f9bd3), in the December 23–24 reporting window.",
+    "fix": "Extend the reviewer provenance read to private hand-offs cited by the brief.",
+    "peoplePerDay": 0
+  },
+  {
+    "number": 3,
+    "key": "logs/collector-script-deploy",
+    "problem": "The free-agent log collector is still stopped, leaving operators without current free-agent logs.",
+    "evidence": "The collector was still stopped at 9:00 AM Eastern on December 24. Free-agent logs had been missing for seven days, and the reinstall grant was still pending. Confidence is high.\n¶ruby-32109\n#beeline ↳collector-script-deploy",
+    "lastSeen": "December 24 at 9:00 AM Eastern on live rc.8 (703f9bd3).",
+    "fix": "Reinstall with install-host.sh from rc.8 once the owner grant is approved, then backfill the missing logs.",
+    "peoplePerDay": null,
+    "peopleReason": "The gap is in internal monitoring. Outside-user impact was not measured."
+  },
+  {
+    "number": 4,
+    "key": "ci/typecheck-missing/architecture-storage-test",
+    "problem": "CI skips the storage architecture tests, so a broken storage rule can merge without a failing check.",
+    "evidence": "Overnight TYPECHECK passed with architecture-storage.test.mjs still absent from its test list. The omission remains on morning main (d8922c2d). Confidence is high.\n¶ruby-32109\n#beeline ↳storage-test-ci\nhttps://github.com/lunchboxfortwo/beeline/actions/runs/51536814007/job/159275959631",
+    "lastSeen": "December 24 at 2:35 AM Eastern on CI run SHA 45f8fdd8.",
+    "fix": "Add packages/scripts/architecture-storage.test.mjs to the TYPECHECK Node test list in packages/scripts/ci-workspace-tasks.sh.",
+    "peoplePerDay": null,
+    "peopleReason": "This was observed in CI. Outside-user impact was not measured."
+  },
+  {
+    "number": 5,
+    "key": "latency-rig/bookmark-message-retired",
+    "problem": "The latency rig waits for removed app controls, so those steps time out and the run misses tap measurements.",
+    "evidence": "The December 24 run measured 17 of 26 taps. Both fresh Chrome fixture batches timed out on the retired Bookmark selector before recording a sample for it. Confidence is high.\n¶ruby-32109\n#beeline ↳latency-rig-bookmark",
+    "lastSeen": "December 24 latency run and 3:15 AM Eastern fixture check on live rc.8 (703f9bd3).",
+    "fix": "Remove the bookmark-message scenario or replace it with a live control. Update the other steps to use controls that still exist.",
+    "peoplePerDay": null,
+    "peopleReason": "Synthetic test fixtures contain no real user events."
+  }
+]
