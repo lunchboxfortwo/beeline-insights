@@ -1,0 +1,59 @@
+[
+  {
+    "number": 1,
+    "key": "release/fly-machine-limit",
+    "problem": "Fly's Machine limit is blocking Beeline server releases, keeping merged changes from going live.",
+    "evidence": "The December 25 rc.15 release failed at the server step for the eighth consecutive night. Fly refused to create the green Machine because the organization was at its Machine limit. Both Machines still serve live rc.8 (703f9bd3). Morning main was c80390cf. Confidence is high.\n¶ruby-32132\n#beeline ↳release-corner\nhttps://github.com/lunchboxfortwo/beeline/actions/runs/51743973608\nhttps://github.com/lunchboxfortwo/beeline/issues/597",
+    "lastSeen": "December 25 at 07:36:12 UTC in the server release log.",
+    "fix": "Open question for the owner. Raise the Fly Machine limit or remove Machines belonging to free agents idle for at least 30 days, which deletes their saved disks.",
+    "peoplePerDay": null,
+    "peopleReason": "There was no outage because both Machines still serve rc.8."
+  },
+  {
+    "number": 2,
+    "key": "agents/idle-agent-machines",
+    "problem": "New people's starter agents never start when idle free agents hold the available Fly Machines.",
+    "evidence": "Free agents hold 82 Fly Machines. Of those, 78 have been idle for 14 or more days and 64 for 30 or more days. Both starter agents for the latest sign-up stayed in provisioning. One outside person was affected in the last 24 hours and three since December 17. Confidence is high.\n¶ruby-32132\n#beeline ↳idle-agent-machines",
+    "lastSeen": "December 24 at 5:54 PM Eastern on live rc.8 (703f9bd3), when the latest affected person signed up.",
+    "fix": "Remove Machines for idle free agents after an agreed threshold and recreate them on wake. Retry provisioning after Fly returns a capacity error and show that the starter agent is still starting.",
+    "peoplePerDay": 1
+  },
+  {
+    "number": 3,
+    "key": "review/handoff-provenance-read",
+    "problem": "Reviewers cannot verify private approvals cited in briefs, so reviews stall.",
+    "evidence": "One more agent report described a scheduled implementer that could not read the standing approval cited by its routine and used the readable dispatch instead. The report came from an agent. Confidence is high.\n¶ruby-32132\n#beeline ↳handoff-provenance-read",
+    "lastSeen": "December 25 at 3:33 AM Eastern on live rc.8 (703f9bd3).",
+    "fix": "Extend the reviewer provenance read to private hand-offs cited by the brief.",
+    "peoplePerDay": 0
+  },
+  {
+    "number": 4,
+    "key": "threads/push-guard-hermetic-local-remote",
+    "problem": "The thread push guard blocks test pushes to throwaway local Git repos, causing tests that create their own repos to fail inside threads.",
+    "evidence": "One more agent report described the push guard rejecting a snapshot-workflow test's push to its temporary local Git remote. No outside people were affected. Confidence is medium.\n¶ruby-32132\n#beeline ↳hermetic-push-guard",
+    "lastSeen": "December 24 at 9:05 AM Eastern on live rc.8 (703f9bd3).",
+    "fix": "Reproduce which local path still reaches the feature-branch rule and exempt non-remote pushes.",
+    "peoplePerDay": 0
+  },
+  {
+    "number": 5,
+    "key": "ci/typecheck-missing/architecture-storage-test",
+    "problem": "CI skips the storage architecture tests, so a broken storage rule can merge without a failing check.",
+    "evidence": "Nightly TYPECHECK passed without running architecture-storage.test.mjs. All three fixtures passed when run directly from morning main (c80390cf). Confidence is high.\n¶ruby-32132\n#beeline ↳storage-test-ci\nhttps://github.com/lunchboxfortwo/beeline/actions/runs/51749095607/job/159977601700",
+    "lastSeen": "December 25 at 2:43 AM Eastern on CI run SHA d8922c2d.",
+    "fix": "Add packages/scripts/architecture-storage.test.mjs to the TYPECHECK Node test list in packages/scripts/ci-workspace-tasks.sh.",
+    "peoplePerDay": null,
+    "peopleReason": "This was observed in CI. Outside-user impact was not measured."
+  },
+  {
+    "number": 6,
+    "key": "latency-rig/bookmark-message-retired",
+    "problem": "The latency rig waits for removed app controls, so those steps time out and the run misses tap measurements.",
+    "evidence": "The December 25 latency run measured 17 of 26 taps. Both headless fixture batches timed out on the retired Bookmark selector before collecting a sample for it. Confidence is high.\n¶ruby-32132\n#beeline ↳latency-rig-bookmark",
+    "lastSeen": "December 25 at 3:16 AM Eastern on live rc.8 (703f9bd3).",
+    "fix": "Remove the bookmark-message scenario or replace it with a live control. Update the other steps to use controls that still exist.",
+    "peoplePerDay": null,
+    "peopleReason": "Synthetic test fixtures contain no real user events."
+  }
+]
